@@ -46,6 +46,8 @@
         .qtn-app .qsx-filtercard { display: block !important; }
         .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
         .qtn-app .qrg-cust select[id$="lstitems"] { width: 275px !important; box-sizing: border-box; }
+        /* Grid sized to its columns (no empty band on the right), centred in its card. */
+        .qtn-app table[id$="gvwItems"] { margin-left: auto !important; margin-right: auto !important; }
     </style>
 
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
@@ -145,7 +147,7 @@
                     <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Purchase Rates</div>
                     <div class="qs-card__body" id="qsxRepBody">
                             <dxwgv:ASPxGridView ID="gvwItems" runat="server" AutoGenerateColumns="False" KeyFieldName="ItemId"
-                                SettingsPager-PageSize="10" ClientInstanceName="gvwItems" Width="100%" CssClass="qfu-grid">
+                                SettingsPager-PageSize="10" ClientInstanceName="gvwItems" Width="1192px" CssClass="qfu-grid">
                                 <Columns>
                                     <dxwgv:GridViewDataTextColumn Caption="S.No" VisibleIndex="0" Width="40">
                                         <HeaderStyle HorizontalAlign="Center" />

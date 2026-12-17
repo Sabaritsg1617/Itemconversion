@@ -121,6 +121,56 @@
                 .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] input[type="button"]:last-child {
                     background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%) !important;
                 }
+
+        /* ── Night mode: dark rows with light text (the rules above keep rows white, so the
+           theme's light text was unreadable), same dark surfaces as the rest of the page. ── */
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] {
+            background: #0e1626 !important; border-color: #223052 !important;
+        }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] td { border-color: #1c2846 !important; }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvHeader"] {
+            background: #1d4ed8 !important; border-color: rgba(255, 255, 255, .12) !important;
+        }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFilterRow"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFilterRow"] td,
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvDataRow"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvDataRow"] td,
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvEmptyDataRow"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvEmptyDataRow"] td {
+            background: #0e1626 !important; color: #dbe4f3 !important;
+        }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvDataRowAlt"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvDataRowAlt"] td { background: #121c31 !important; }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvDataRowHover"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvDataRowHover"] td { background: #172544 !important; }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFocusedRow"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFocusedRow"] td,
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvSelectedRow"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvSelectedRow"] td {
+            background: #1e3a6e !important; color: #ffffff !important;
+        }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFooter"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFooter"] td { background: #1d4ed8 !important; }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFilterBar"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvPagerBottomPanel"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvPagerTopPanel"] {
+            background: #0b1220 !important; color: #93c5fd !important; border-color: #223052 !important;
+        }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFilterBar"] a { color: #60a5fa !important; }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvFilterRow"] input[type="text"] {
+            background: #0b1220 !important; color: #e2e8f0 !important; border-color: #2c3c63 !important;
+        }
+        /* View blue, Remove red (the theme's primary gradient turns near-black in night mode). */
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] [class*="dxbButton"],
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] button,
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] input[type="button"] {
+            background: #2563eb !important; color: #ffffff !important;
+        }
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] [class*="dxbButton"]:last-child,
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] button:last-child,
+        html[data-theme="dark"] .qtn-app [id$="gv_ViewFiles"] [class*="dxgvCommandColumn"] input[type="button"]:last-child {
+            background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%) !important;
+        }
     </style>
 
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">

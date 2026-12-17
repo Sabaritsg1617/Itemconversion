@@ -389,3 +389,19 @@ html.qsx-report body #qsxContent { overflow: visible !important; }
 }
 #processMessage br { display: none; }
 #processMessage img { display: block; margin: 0 auto; }
+/* Month / year pickers (click the month bar): same look as the days - light cells, light-blue
+   hover, steel-blue selected, faded years outside the decade. */
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td:is([class*="Month"], [class*="Year"], [class*="Decade"], [class*="Century"], [class*="FastNav"]):not([class*="Header"]):not([class*="Footer"]):not([class*="WeekNumber"]):not([class*="OtherMonth"]):not([class*="dxeCalendarDay"]):not([class*="Selected"]):not([class*="Hover"]):not([class*="Today"]):not([class*="Current"]) {
+    background: #f7fafd !important; background-image: none !important; color: #1d3b5a !important;
+    border: 1px solid #e1eaf3 !important; border-radius: 6px; cursor: pointer;
+}
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td:is([class*="Month"], [class*="Year"], [class*="Decade"], [class*="Century"], [class*="FastNav"]):not([class*="Header"]):not([class*="Footer"]):not([class*="OtherMonth"]):not([class*="dxeCalendarDay"]):not([class*="Selected"]):not([class*="Hover"]):not([class*="Today"]):not([class*="Current"]):hover,
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td[class*="Hover"]:not([class*="Header"]):not([class*="Footer"]) {
+    background: #eff6ff !important; border-color: #bfdbfe !important; color: #1d3b5a !important;
+}
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td:is([class*="Selected"], [class*="Today"], [class*="Current"]):is([class*="Month"], [class*="Year"], [class*="Decade"], [class*="Century"], [class*="FastNav"]):not([class*="Header"]):not([class*="Footer"]):not([class*="dxeCalendarDay"]),
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td[class*="Selected"]:not([class*="Header"]):not([class*="Footer"]) {
+    background: #24598c !important; border-color: #24598c !important; color: #fff !important;
+}
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td[class*="Selected"] * { color: #fff !important; }
+[id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td:is([class*="Year"], [class*="Decade"], [class*="Century"])[class*="Other"] { color: #b6c4d3 !important; }

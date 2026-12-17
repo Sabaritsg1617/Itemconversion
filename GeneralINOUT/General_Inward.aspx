@@ -145,6 +145,12 @@
             .qtn-app .qsx-headcard .qsx-head-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
         }
 
+        /* Narrower form, centred, like Job Card: less empty space at the sides of the cards. */
+        #qsxFitRoot > .qsx-page.qtn-app { max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important; }
+        /* Narrower label column (150px -> 120px) so the labels and boxes in both columns move left. */
+        .qtn-app .qsx-headcard .qs-card__body,
+        .qtn-app .qs-card__body { --qs-col-label: 120px; }
+
         /* Flat solid grid headers. */
         .qtn-app .grd_head, .qtn-app td.grd_head, .qtn-app th.grd_head {
             background: #2563eb !important;

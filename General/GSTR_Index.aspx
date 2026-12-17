@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="VB" MasterPageFile="~/General/MasterPage.master" AutoEventWireup="false" CodeFile="GSTR_Index.aspx.vb" Inherits="General_GSTR_Index" %>
+﻿<%@ Page Title="GSTR" Language="VB" MasterPageFile="~/General/MasterPage.master" AutoEventWireup="false" CodeFile="GSTR_Index.aspx.vb" Inherits="General_GSTR_Index" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
      <br />

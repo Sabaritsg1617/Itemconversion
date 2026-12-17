@@ -1,4 +1,4 @@
-<%@ Page Language="VB" MasterPageFile="~/General/MasterPage.master" AutoEventWireup="false" CodeFile="WebSales_Index.aspx.vb" Inherits="General_WebSales_Index" title="Untitled Page" %>
+<%@ Page Language="VB" MasterPageFile="~/General/MasterPage.master" AutoEventWireup="false" CodeFile="WebSales_Index.aspx.vb" Inherits="General_WebSales_Index" title="Web Sales" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 <br />
 <table border="0" cellpadding="0" cellspacing="0" width="75%" align="center" class="bor_table" bgcolor="#ebf3fb">

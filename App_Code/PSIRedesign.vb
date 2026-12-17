@@ -299,7 +299,8 @@ Public NotInheritable Class PSIRedesign
         "~/Admin/GSTRFiling.aspx",
         "~/Reports/RP_GSTR2BDetails.aspx",
         "~/FA_Reports/RP_GSTR2B_Missing_Vouchers.aspx",
-        "~/Admin/GSTR1FilingReport.aspx"
+        "~/Admin/GSTR1FilingReport.aspx",
+        "~/Reports/RP_VoucherUploadRegister.aspx"
     }
 
     Private Sub New()

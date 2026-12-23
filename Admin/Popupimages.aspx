@@ -9,7 +9,8 @@
     <script src="../js/DarkTheme.js?v=1" type="text/javascript"></script>
     <title>
 
-    </title>      
+    </title>
+    <link href="../css/grid-theme.css?v=1" rel="stylesheet" type="text/css" />
 </head>
 <%--<body style="overflow-x:hidden">--%>
     <body >

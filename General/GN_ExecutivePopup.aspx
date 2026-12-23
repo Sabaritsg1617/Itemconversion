@@ -9,7 +9,7 @@
 		<meta name="CODE_LANGUAGE" content="Visual Basic .NET 7.1">
 		<meta name="vs_defaultClientScript" content="JavaScript">
 		<meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5">
-		<LINK href="../css/stylz.css?v=5" type="text/css" rel="stylesheet">
+		<LINK href="../css/stylz.css?v=6" type="text/css" rel="stylesheet">
 		<LINK href="../css/psi-redesign.css?v=10" type="text/css" rel="stylesheet">
 		<script language='javascript' src="../js/PurchaseorderVer8.js"></script>
 		<style type="text/css">

@@ -725,7 +725,7 @@ Public Class CustomerService
                 dtGST.Rows.Add(dr)
 
                 dr = dtGST.NewRow
-                dr("Name") = "registered Date"
+                dr("Name") = "Registered Date"
                 dr("Value") = DirectCast(parsejson("data").Item("rgdt"), Newtonsoft.Json.Linq.JValue).Value
                 dtGST.Rows.Add(dr)
 
@@ -889,7 +889,7 @@ Public Class CustomerService
                 dtGST.Rows.Add(dr)
 
                 dr = dtGST.NewRow
-                dr("Name") = "registered Date"
+                dr("Name") = "Registered Date"
                 dr("Value") = DirectCast(parsejson("data").Item("rgdt"), Newtonsoft.Json.Linq.JValue).Value
                 dtGST.Rows.Add(dr)
 
@@ -1169,7 +1169,7 @@ Public Class CustomerService
                 dtGST.Rows.Add(dr)
 
                 dr = dtGST.NewRow
-                dr("Name") = "registered Date"
+                dr("Name") = "Registered Date"
                 dr("Value") = DirectCast(parsejson("data").Item("rgdt"), Newtonsoft.Json.Linq.JValue).Value
                 dtGST.Rows.Add(dr)
 

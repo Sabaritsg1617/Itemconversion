@@ -15,31 +15,28 @@
          Original markup: Company.aspx.bak_predesign. All control IDs unchanged. -->
     <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
     <style type="text/css">
-        .qtn-app .qsx-cmp-card { max-width: 1180px; margin-left: auto; margin-right: auto; }
-        .qtn-app .qsx-cmp-card .qs-card__body { --qs-col-label: 130px; padding: 14px 22px 18px; }
-        .qtn-app .qsx-cmp-grid {
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: start;
-        }
-        @media (max-width: 900px) { .qtn-app .qsx-cmp-grid { grid-template-columns: minmax(0, 1fr); } }
+        /* -- SEPARATE PANELS (same as Customer.aspx): every section is its own card with a blue
+           title bar. The outer card only holds them, so it is made invisible.
+           (:not(#_a) raises the specificity over psi-redesign.css.) -- */
+        .qtn-app .qsx-cmp-card:not(#_a) { max-width: none; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .qtn-app .qsx-cmp-card:not(#_a) > .qs-card__body { padding: 0; }
+        .qtn-app .qsx-cmp-card .qs-card__body { --qs-col-label: 118px; }
+        .qtn-app .qsx-cmp-panel { margin: 0; box-sizing: border-box; min-width: 0; }
+        .qtn-app .qsx-cmp-panel > .qs-card__body { padding: 11px 16px; }
+        .qtn-app .qsx-cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+        .qtn-app .qsx-cmp-wide { grid-column: 1 / -1; }
+        @media (max-width: 1100px) { .qtn-app .qsx-cmp-grid { grid-template-columns: minmax(0, 1fr); } }
 
-        /* sub-section titles inside the card */
-        .qtn-app .qsx-cmp-sub {
-            display: flex; align-items: center; gap: 8px; margin: 10px 0 6px;
-            font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #24598c;
-        }
-        .qtn-app .qsx-cmp-sub::after { content: ""; flex: 1 1 auto; height: 1px; background: #d6e2ee; }
-
-        /* rows: label | control, equal height */
-        .qtn-app .qsx-cmp-card .qs-form-row { min-height: 42px; align-items: center; box-sizing: border-box; }
+        /* rows: label | control, equal height; boxes fill the panel */
+        .qtn-app .qsx-cmp-card .qs-form-row { min-height: 34px; padding-top: 0; padding-bottom: 0; border: 0; align-items: center; box-sizing: border-box; }
         .qtn-app .qsx-cmp-card .qs-form-row__label { justify-content: flex-end; text-align: right; }
+        .qtn-app .qsx-cmp-card .qs-form-row__label .qs-label { padding-right: 0; }  /* in line with the Address labels */
         .qtn-app .qsx-cmp-card .qs-form-row__ctrl input[type="text"],
-        .qtn-app .qsx-cmp-card .qs-form-row__ctrl select { width: 100% !important; max-width: 420px; height: 26px; box-sizing: border-box; }
+        .qtn-app .qsx-cmp-card .qs-form-row__ctrl select { width: 100% !important; height: 26px; box-sizing: border-box; }
         .qtn-app .qsx-cmp-card .qs-form-row__ctrl input[disabled] { font-weight: 700; color: #1e293b; }
-        .qtn-app .qsx-cmp-card .qsx-cmp-pair { display: flex; align-items: center; gap: 8px; max-width: 420px; }
+        .qtn-app .qsx-cmp-card .qsx-cmp-pair { display: flex; align-items: center; gap: 8px; }
         .qtn-app .qsx-cmp-card .qsx-cmp-pair input[type="text"] { flex: 1 1 0; min-width: 0; width: auto !important; }
         .qtn-app .qsx-cmp-card .qsx-cmp-pair span { color: #64748b; }
-        .qtn-app .qsx-cmp-card .qsx-cmp-short input[type="text"],
-        .qtn-app .qsx-cmp-card .qsx-cmp-short select { max-width: 240px; }
 
         /* Communication Details user control (shared by other masters, so it is
            restyled here instead of edited): same label | control rows. */
@@ -49,9 +46,8 @@
         .qtn-app .qsx-cmp-comm > table > tbody { display: block; width: 100% !important; }
         .qtn-app .qsx-cmp-comm tr:not(:has(> td.lbl)) { display: none; }
         .qtn-app .qsx-cmp-comm tr:has(> td.lbl) {
-            display: grid; grid-template-columns: var(--qs-col-label) minmax(0, 1fr) auto minmax(0, 1fr);
-            column-gap: 8px; align-items: center; min-height: 42px; box-sizing: border-box;
-            border-top: 1px solid var(--qs-border-soft, #eef2f7);
+            display: grid; grid-template-columns: var(--qs-col-label) minmax(0, 1fr) 68px minmax(0, 1fr);
+            column-gap: 8px; align-items: center; min-height: 34px; box-sizing: border-box;
         }
         .qtn-app .qsx-cmp-comm td { display: block; padding: 0 !important; width: auto !important; min-width: 0; }
         .qtn-app .qsx-cmp-comm td[colspan="3"] { grid-column: 2 / -1; }
@@ -61,9 +57,7 @@
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
             padding-right: var(--qs-gap-sm) !important;
         }
-        .qtn-app .qsx-cmp-comm td.lbl[align="right"] { padding-left: 12px !important; }
         .qtn-app .qsx-cmp-comm input[type="text"] { width: 100% !important; height: 26px; box-sizing: border-box; }
-        .qtn-app .qsx-cmp-comm td[colspan="3"] input[type="text"] { max-width: 420px; }
 
         /* txtbox_name is not in the theme's input list, so Name / Address1 /
            Address2 / Email / Contact Person kept the old look; style it the same. */
@@ -105,11 +99,11 @@
         <input id="hid_id" type="hidden" runat="server" />
 
         <div class="qs-card qs-gap qsx-headcard qsx-cmp-card">
-            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Company Details</div>
+            
             <div class="qs-card__body">
                 <div class="qsx-cmp-grid">
                     <!-- Left: name + communication details -->
-                    <div class="qsx-col">
+                    <div class="qs-card qsx-cmp-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Communication Details</div><div class="qs-card__body">
                         <div class="qs-form-row">
                             <div class="qs-form-row__label"><span class="qs-label">Name</span></div>
                             <div class="qs-form-row__ctrl">
@@ -117,15 +111,13 @@
                                     Width="328"></asp:TextBox>
                             </div>
                         </div>
-                        <div class="qsx-cmp-sub">Communication Details</div>
                         <div class="qsx-cmp-comm">
                             <usrctrl:communicationdetails ID="ctrlcommunicationdetails" runat="server"></usrctrl:communicationdetails>
                         </div>
-                    </div>
+                    </div></div>
 
                     <!-- Right: registration details -->
-                    <div class="qsx-col">
-                        <div class="qsx-cmp-sub">Registration Details</div>
+                    <div class="qs-card qsx-cmp-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Registration Details</div><div class="qs-card__body">
                         <div class="qs-form-row">
                             <div class="qs-form-row__label"><span class="qs-label">TIN No / CST</span></div>
                             <div class="qs-form-row__ctrl">
@@ -179,7 +171,7 @@
                                 <asp:TextBox id="txtProvisional" runat="server" CssClass="txtbox_no" onkeypress="return PrecessKeyAlfaNumerics(this,event)" Width="156" MaxLength="15" TabIndex="23"></asp:TextBox>
                             </div>
                         </div>
-                    </div>
+                    </div></div>
                 </div>
             </div>
         </div>

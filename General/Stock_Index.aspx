@@ -179,7 +179,27 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
+                                                                <a href="../Reports/RP_StockoutSP_Reg_DevEx.aspx" class="lbl_index">Stock Out Stock Point
+                                                                    Register New</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td height="10">
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
                                                                 <a href="../Reports/RP_StockinSP_Reg.aspx" class="lbl_index">Stock In Stock Point Register</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td height="10">
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <a href="../Reports/RP_StockinSP_Reg_DevEx.aspx" class="lbl_index">Stock In Stock Point
+                                                                    Register New</a>
                                                             </td>
                                                         </tr>
                                                         <tr>

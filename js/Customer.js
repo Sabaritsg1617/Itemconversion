@@ -298,6 +298,14 @@ function fnEnlargeSave() {
     window.open("../FA/IMAGEDownloader.aspx?&PImgURL=" + hid_PImgURL.value, '_blank', 'noopener, noreferrer');
 
 }
+function fnpdfview() {
+    fnElements();
+    window.open("../Sales/SOPDFViewer.aspx?Guid=" + hidSessionId.value + "&ImgID=0&Form=1&Rowwindex=0");
+}
+function fnpdfdownload() {
+    fnElements();
+    window.open("../Purchase/PRPDFDownload.aspx?hidGUID=" + hidSessionId.value);
+}
     function FnChkGSTChanged()
            {
          
@@ -337,8 +345,20 @@ function fnEnlargeSave() {
               return true;
            }
        
-    function fnvalidate()
-    { 
+    // True while the GST Number Verification pop-up is on the screen
+function fnGSTPopUpOpen()
+{
+    var pnlGST = document.getElementById(ctrlBasestr + "pnlGSTVerification");
+    return pnlGST != null && pnlGST.style.display != "none" && pnlGST.offsetWidth > 0;
+}
+
+function fnvalidate()
+{
+        if (fnGSTPopUpOpen())
+        {
+            alert("Please click Accept or Cancel in the GST Number Verification pop-up first.");
+            return false;
+        } 
         var strerrmsg="";
         if(fnRestrictSplChars()==false)
             return false;
@@ -1022,15 +1042,28 @@ function fnEnlargeSave() {
         fnDelDisErr("Customer", result, "Deletion", "Deleted",lblMsg  );
     }
 
-    function fnclear()
+    // Locks / unlocks the fields under the tabs; the tab headings still work
+function fnLockForm(locked)
+{
+    var body = Tabs.querySelector(".ajax__tab_body") || Tabs;
+    body.inert = locked;
+}
+
+function fnclear()
     {
         fnElements();
         BtnManageimg.style.display="none";
         ImgBtnItem = document.getElementById(ctrlBaseCtrlTab1+"ImgBtnItem");
-        if (ImgBtnItem != null)
-            ImgBtnItem.style.display = "none";
-        if (DivIMG != null)
-            DivIMG.style.display = "none";
+        if (ModeFlag != true)   // the photo stays on the form after a save
+        {
+            if (ImgBtnItem != null)
+                ImgBtnItem.style.display = "none";
+            if (DivIMG != null)
+                DivIMG.style.display = "none";
+            var DivPDF = document.querySelector('[id$="_DivPDF"]');
+            if (DivPDF != null)
+                DivPDF.style.display = "none";
+        }
         if(ModeFlag==false)
         {
             txt_id.value="0";
@@ -1079,9 +1112,11 @@ function fnEnlargeSave() {
             divdt.style.display="none";
             divActive.style.display="none";
             CboPropertyGroup.disabled=false;
+            CboPropertyGroup.value="-1";  // Reset: back to Select; LoadProperties() below then clears the list
             divForm17.disabled=false;
             txtAppliedFromDate.value="";
             Tabs.style.display="table-cell";
+            fnLockForm(false);
 //            BtnSaveCredit.style.display="table-cell";
             ListBox.innerHTML="";
             GSTINListBox.innerHTML="";
@@ -1131,25 +1166,10 @@ function fnEnlargeSave() {
         if(ModeFlag==true)
         {
        
-            Tabs.style.display="none";
-            for(i=0;i<gv_ID.rows.length;i++)
-            {
-                gv_ID.rows(i).cells(gv_ID.rows(i).cells.length-1).style.display="none";
-                gv_ID.rows(i).cells(gv_ID.rows(i).cells.length-2).style.display="none";
-            }
-            gv_ID.disabled=true;
-            var divaadd=document.getElementById("divadd");
-            divadd.style.display ="none";
+            // Saved: keep the details on the screen, but locked. Saving the same screen twice could
+            // add its contact rows again, so Add / Update stay hidden until Reset or reopening it.
+            fnLockForm(true);
             fnusctrl_Clear();
-            var  GridBtnAdd =document.getElementById( pageCtrlStr + "GridView_btnAdd");
-            if(GridBtnAdd!=null)
-                GridBtnAdd.style.display="none";
-            var GridBtnUpdate =document.getElementById( pageCtrlStr + "GridView_btnUpdate");
-            if(GridBtnUpdate!=null)
-                GridBtnUpdate.style.display="none";
-            var GridBtnClear=document.getElementById( pageCtrlStr + "btnClear");
-            if(GridBtnClear!=null)
-                GridBtnClear.style.display="none";
         }      
         
     }

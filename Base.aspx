@@ -6,7 +6,7 @@
 <head id="Head1" runat="server">
     <title>Login &middot; IDEATEC</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="css/stylz.css?v=5" type="text/css" rel="stylesheet" />
+    <link href="css/stylz.css?v=6" type="text/css" rel="stylesheet" />
     <link href="css/psi-redesign.css?v=10" rel="stylesheet" type="text/css" />
     <link href="css/login.css?v=1" type="text/css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />

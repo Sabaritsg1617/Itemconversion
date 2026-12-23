@@ -3415,6 +3415,22 @@ html[data-theme="dark"] body textarea.txtbox_bold[disabled] {
   border: 1px solid #223052 !important;
   font-family: var(--qs-font);
 }
+/* Locked boxes on the master forms: their pages give them a fixed light fill.
+   (:not(#_a):not(#_b) only raises the specificity, to beat those page rules.) */
+html[data-theme="dark"] body .qtn-app :is(input[type="text"]:not([class*="dxeEditArea"]), select, textarea)[disabled]:not(#_a):not(#_b),
+html[data-theme="dark"] body .qtn-app input.txtbox_name[readonly]:not(#_a):not(#_b) {
+  background-color: #131d31 !important;
+  color: #a3aecb !important;
+  -webkit-text-fill-color: #a3aecb;
+  border: 1px solid #223052 !important;
+  opacity: 1;
+}
+/* Section titles inside the cards (Communication / Registration Details ...) and their line */
+html[data-theme="dark"] body .qtn-app :is(.qsx-cmp-sub, .qsx-sup-sub, .qsx-cust-sub, .qsx-im-sub, .qsx-uom-conv__hd, td.subhead_communication):not(#_a):not(#_b) {
+  color: #60a5fa !important;
+  border-color: #223052 !important;
+}
+html[data-theme="dark"] body .qtn-app :is(.qsx-cmp-sub, .qsx-sup-sub, .qsx-cust-sub):not(#_a):not(#_b)::after { background: #223052 !important; }
 
 /* ── Grids: header strip like the list page (muted uppercase on surface-2) ── */
 html[data-theme="dark"] body .qsx-page .grd_head,
@@ -3596,3 +3612,45 @@ html[data-theme="dark"] .mn-panel .mn-panel_1 a:hover { background: #1e293b; col
 
 /* Menu flyout: size to its items instead of a fixed 360px */
 .mn-panel .mn-panel_1 { min-width: 0; width: max-content; min-width: 170px; }
+
+/* Validating... box (Customer / Supplier GST check): centred card with a blue spinner.
+   stylz_rept.css sizes it as 14% of its holder, which is nearly zero wide here. */
+.qtn-app div[id$="divProgress"] #processMessage {
+  position: fixed !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%);
+  width: auto !important; min-width: 170px; padding: 18px 28px !important; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: #fff !important; border: 1px solid #cfdef7; border-radius: 10px; box-shadow: 0 12px 32px rgba(15,23,42,.25);
+  z-index: 10001 !important; font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 13px; font-weight: 600; color: #1d4ed8;
+}
+/* a panel with a backdrop blur would centre the box on itself instead of on the screen */
+.qtn-app .qs-card:has(div[id$="divProgress"]):not(#_a) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.qtn-app div[id$="divProgress"] #processMessage br,
+.qtn-app div[id$="divProgress"] #processMessage img { display: none; }
+.qtn-app div[id$="divProgress"] #processMessage::after {
+  content: ""; width: 26px; height: 26px; border: 3px solid #dce8ff; border-top-color: #2563eb; border-radius: 50%;
+  animation: qsxProgressSpin .8s linear infinite;
+}
+@keyframes qsxProgressSpin { to { transform: rotate(360deg); } }
+/* dark mode: every Loading / Validating box on the redesigned pages */
+html[data-theme="dark"] body .qtn-app #processMessage {
+  background: #131d31 !important; border: 1px solid #2c3c63 !important; color: #e9edf7 !important; box-shadow: 0 12px 32px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] body .qtn-app div[id$="divProgress"] #processMessage::after { border-color: #2c3c63; border-top-color: #60a5fa; }
+
+/* GST Number Verification popup (Customer / Supplier): curved box, one even grid header.
+   The forms' ".grd_head td" rule painted dark boxes behind the two captions. */
+.qtn-app div[id$="pnlGSTVerification"] > table.bor_table {
+  border-collapse: separate !important; border-spacing: 0; border: 1px solid #bfd3f6; border-radius: 14px; overflow: hidden;
+  background: #fff; box-shadow: 0 18px 48px rgba(15,23,42,.28);
+}
+.qtn-app div[id$="pnlGSTVerification"] td.head { border-radius: 0 !important; }
+.qtn-app div[id$="pnlGSTVerification"] div[id$="PnlGrid"] { padding-top: 10px; }  /* gap between the title and the grid */
+/* headings read the same in both modes (dark grids are upper case by default) */
+.qtn-app div[id$="pnlGSTVerification"] td[class*="dxgvHeader"]:not(#_a):not(#_b),
+.qtn-app div[id$="pnlGSTVerification"] td[class*="dxgvHeader"] td:not(#_a):not(#_b) { text-transform: none !important; }
+/* Accept / Cancel: same size in both modes (dark has a 1px border, light has none) */
+.qtn-app div[id$="pnlGSTVerification"] input.btn:not(#_a):not(#_b) { padding: 5px 13px !important; min-width: 56px; border-radius: 8px !important; }
+html[data-theme="dark"] .qtn-app div[id$="pnlGSTVerification"] input.btn:not(#_a):not(#_b) { padding-top: 4px !important; padding-bottom: 4px !important; }
+.qtn-app div[id$="pnlGSTVerification"] td[class*="dxgvHeader"] :is(table, tr, td):not(#_a):not(#_b) { background: transparent !important; }
+/* the grid's status bar is always empty here */
+.qtn-app div[id$="pnlGSTVerification"] [class*="dxgvStatusBar"]:not(#_a):not(#_b) { display: none !important; }

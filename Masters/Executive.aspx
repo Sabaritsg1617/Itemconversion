@@ -15,36 +15,49 @@
          Original markup: Executive.aspx.bak_predesign. All control IDs unchanged. -->
     <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
     <style type="text/css">
-        .qtn-app .qsx-cmp-card { max-width: 1180px; margin-left: auto; margin-right: auto; }
-        .qtn-app .qsx-cmp-card .qs-card__body { --qs-col-label: 130px; padding: 14px 22px 18px; }
-        .qtn-app .qsx-cmp-grid {
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: start;
+        /* -- SEPARATE PANELS (same as Customer.aspx): every section is its own card with a blue
+           title bar. The outer card only holds them, so it is made invisible.
+           (:not(#_a) raises the specificity over psi-redesign.css.) -- */
+        .qtn-app .qsx-cmp-card:not(#_a) { max-width: none; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .qtn-app .qsx-cmp-card:not(#_a) > .qs-card__body { padding: 0; }
+        .qtn-app .qsx-cmp-panel { margin: 0; box-sizing: border-box; min-width: 0; }
+        .qtn-app .qsx-cmp-panel > .qs-card__body { padding: 11px 16px; }
+        /* Executive | Communication, then Official Details at full width */
+        .qtn-app .qsx-cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+        .qtn-app .qsx-cmp-wide { grid-column: 1 / -1; }
+        /* two fields per row; the 48px gap (14px + both panels' side padding and borders)
+           keeps them in line with the boxes in the two panels above */
+        .qtn-app .qsx-cmp-two > .qs-card__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; }
+        @media (max-width: 1100px) {
+            .qtn-app .qsx-cmp-grid { grid-template-columns: minmax(0, 1fr); }
         }
-        @media (max-width: 900px) { .qtn-app .qsx-cmp-grid { grid-template-columns: minmax(0, 1fr); } }
-
-        /* sub-section titles inside the card */
-        .qtn-app .qsx-cmp-sub {
-            display: flex; align-items: center; gap: 8px; margin: 10px 0 6px;
-            font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #24598c;
+        /* labels + boxes take 78% of the panel, centred, with equal space on the left and right */
+        .qtn-app .qsx-cmp-card .qs-card__body { --qs-col-label: 102px; }
+        @media (min-width: 901px) {
+            .qtn-app .qsx-cmp-card .qs-form-row,
+            .qtn-app .qsx-cmp-comm tr:has(> td.lbl) { width: 78%; margin-left: auto; margin-right: auto; }
         }
-        .qtn-app .qsx-cmp-sub::after { content: ""; flex: 1 1 auto; height: 1px; background: #d6e2ee; }
+        /* right half: shorter labels, so a narrower label column and wider boxes */
+        @media (min-width: 1101px) {
+            .qtn-app .qsx-cmp-comm tr:has(> td.lbl),
+            .qtn-app .qsx-cmp-card .qsx-cmp-two .qs-form-row:nth-child(even) { --qs-col-label: 70px; width: 81.5%; margin-left: 7.5%; margin-right: 11%; }
+        }
 
-        /* rows: label | control, equal height */
-        .qtn-app .qsx-cmp-card .qs-form-row { min-height: 42px; align-items: center; box-sizing: border-box; }
+        /* rows: label | control, equal height; boxes fill the panel */
+        .qtn-app .qsx-cmp-card .qs-form-row { min-height: 34px; padding-top: 0; padding-bottom: 0; border: 0; align-items: center; box-sizing: border-box; }
         .qtn-app .qsx-cmp-card .qs-form-row__label { justify-content: flex-end; text-align: right; }
+        .qtn-app .qsx-cmp-card .qs-form-row__label .qs-label { padding-right: 0; }  /* in line with the Address labels */
+        .qtn-app .qsx-cmp-card .qsx-cmp-namerow > div:not(:has(input)) { display: none; }  /* no gap when Active? is not shown */
         .qtn-app .qsx-cmp-card .qs-form-row__ctrl input[type="text"],
         .qtn-app .qsx-cmp-card .qs-form-row__ctrl input[type="password"],
-        .qtn-app .qsx-cmp-card .qs-form-row__ctrl select { width: 100% !important; max-width: 420px; height: 26px; box-sizing: border-box; }
-        .qtn-app .qsx-cmp-card .qsx-cmp-short input[type="text"],
-        .qtn-app .qsx-cmp-card .qsx-cmp-short input[type="password"],
-        .qtn-app .qsx-cmp-card .qsx-cmp-short select { max-width: 240px; }
+        .qtn-app .qsx-cmp-card .qs-form-row__ctrl select { width: 100% !important; height: 26px; box-sizing: border-box; }
         .qtn-app .qsx-cmp-card .qsx-cmp-namerow { display: flex; align-items: center; gap: 12px; }
         .qtn-app .qsx-cmp-card .qsx-cmp-namerow input[type="text"] { flex: 1 1 auto; }
         .qtn-app .qsx-cmp-card .qsx-cmp-namerow .lblchkbox { white-space: nowrap; }
 
         /* Joined On / Discontinue: date box + calendar button on one line */
         .qtn-app .qsx-cmp-card .qsx-cmp-date { display: flex; align-items: center; gap: 8px; }
-        .qtn-app .qsx-cmp-card .qsx-cmp-date input[type="text"] { flex: 0 0 auto; width: 180px !important; max-width: 180px; }
+        .qtn-app .qsx-cmp-card .qsx-cmp-date input[type="text"] { flex: 1 1 auto; min-width: 0; }
         .qtn-app .qsx-cmp-card .qsx-cmp-date div[id$="divdt"], .qtn-app .qsx-cmp-card .qsx-cmp-date div[id$="div1"] { position: static !important; display: inline-flex; }
         .qtn-app .qsx-cmp-card .qsx-cmp-date .btn { height: 26px; padding: 0 10px; }
 
@@ -58,9 +71,8 @@
         .qtn-app .qsx-cmp-comm > table > tbody { display: block; width: 100% !important; }
         .qtn-app .qsx-cmp-comm tr:not(:has(> td.lbl)) { display: none; }
         .qtn-app .qsx-cmp-comm tr:has(> td.lbl) {
-            display: grid; grid-template-columns: var(--qs-col-label) minmax(0, 1fr) auto minmax(0, 1fr);
-            column-gap: 8px; align-items: center; min-height: 42px; box-sizing: border-box;
-            border-top: 1px solid var(--qs-border-soft, #eef2f7);
+            display: grid; grid-template-columns: var(--qs-col-label) minmax(0, 1fr) 68px minmax(0, 1fr);
+            column-gap: 8px; align-items: center; min-height: 34px; box-sizing: border-box;
         }
         .qtn-app .qsx-cmp-comm td { display: block; padding: 0 !important; width: auto !important; min-width: 0; }
         .qtn-app .qsx-cmp-comm td[colspan="3"] { grid-column: 2 / -1; }
@@ -69,9 +81,7 @@
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
             padding-right: var(--qs-gap-sm) !important;
         }
-        .qtn-app .qsx-cmp-comm td.lbl[align="right"] { padding-left: 12px !important; }
         .qtn-app .qsx-cmp-comm input[type="text"] { width: 100% !important; height: 26px; box-sizing: border-box; }
-        .qtn-app .qsx-cmp-comm td[colspan="3"] input[type="text"] { max-width: 420px; }
 
         /* txtbox_name is not in the theme's input list; style it the same */
         .qtn-app input.txtbox_name {
@@ -116,11 +126,11 @@
                 </div>
 
                 <div class="qs-card qs-gap qsx-headcard qsx-cmp-card">
-                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Executive Details</div>
+                    
                     <div class="qs-card__body">
                         <div class="qsx-cmp-grid">
                             <!-- Left: name, login + communication details -->
-                            <div class="qsx-col">
+                            <div class="qs-card qsx-cmp-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Executive Details</div><div class="qs-card__body">
                                 <div class="qs-form-row">
                                     <div class="qs-form-row__label"><span class="qs-label">Name</span></div>
                                     <div class="qs-form-row__ctrl">
@@ -152,15 +162,17 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="qsx-cmp-sub">Communication Details</div>
+                            </div></div>
+
+                            <!-- Right: communication details -->
+                            <div class="qs-card qsx-cmp-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Communication Details</div><div class="qs-card__body">
                                 <div class="qsx-cmp-comm">
                                     <usrctrl:communicationdetails ID="ctrlcommunicationdetails" runat="server"></usrctrl:communicationdetails>
                                 </div>
-                            </div>
+                            </div></div>
 
-                            <!-- Right: official details -->
-                            <div class="qsx-col">
-                                <div class="qsx-cmp-sub">Official Details</div>
+                            <!-- Below, full width: official details, two fields per row -->
+                            <div class="qs-card qsx-cmp-panel qsx-cmp-wide qsx-cmp-two"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Official Details</div><div class="qs-card__body">
                                 <div class="qs-form-row qsx-cmp-short">
                                     <div class="qs-form-row__label"><span class="qs-label">Department</span></div>
                                     <div class="qs-form-row__ctrl">
@@ -203,7 +215,7 @@
                                         </asp:UpdatePanel>
                                     </div>
                                 </div>
-                            </div>
+                            </div></div>
                         </div>
                     </div>
                 </div>

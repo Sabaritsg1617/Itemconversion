@@ -10,33 +10,61 @@
         .qtn-app .qsx-mfp-card .qs-card__body { padding: 14px 22px 18px; display: flex; justify-content: center; }
 
         /* grid: same skin as the report grids / Form Property list */
-        .qtn-app .qfu-grid { border: 1px solid #d6e2ee !important; border-radius: 8px; overflow: hidden; font-size: 15px; font-family: var(--qs-font); width: 640px !important; max-width: 100%; }
+        .qtn-app .qfu-grid { border: 1px solid #bfd3f6 !important; border-radius: 8px; overflow: hidden; font-size: 15px; font-family: var(--qs-font); width: 640px !important; max-width: 100%; }
         .qtn-app .qfu-grid td[class*="dxgvHeader"] {
             background: #24598c !important; background-image: none !important; color: #fff !important;
             font-size: 14px; font-weight: 600; padding: 10px 14px !important; border-color: #3a6d9e !important;
             text-transform: none;
         }
         .qtn-app .qfu-grid td[class*="dxgvHeader"] td { color: #fff !important; }
-        .qtn-app .qfu-grid tr[class*="dxgvDataRow"] > td { padding: 6px 14px !important; line-height: 22px; border-color: #e3ebf3 !important; vertical-align: middle; }
-        .qtn-app .qfu-grid tr[class*="dxgvDataRow"], .qtn-app .qfu-grid tr[class*="dxgvDataRow"] > td { background-color: #ffffff !important; }
-        .qtn-app .qfu-grid tr[class*="dxgvDataRowAlt"], .qtn-app .qfu-grid tr[class*="dxgvDataRowAlt"] > td { background-color: #e8f1fb !important; }
-        .qtn-app .qfu-grid tr[class*="dxgvDataRow"]:hover > td { background-color: #fff2d6 !important; }
-        .qtn-app .qfu-grid tr[class*="dxgvDataRow"] > td:first-child { font-weight: 700; color: #24598c; }
+        .qtn-app .qfu-grid tr[class*="dxgvDataRow"] > td { padding: 6px 14px !important; line-height: 22px; border-color: #c9dafa !important; vertical-align: middle; }
+        /* rows: light tints of the header's blue (dark mode colours are in grid-theme.css) */
+        .qtn-app .qfu-grid tr[class*="dxgvDataRow"], .qtn-app .qfu-grid tr[class*="dxgvDataRow"] > td { background-color: #f3f7ff !important; }
+        .qtn-app .qfu-grid tr[class*="dxgvDataRowAlt"], .qtn-app .qfu-grid tr[class*="dxgvDataRowAlt"] > td { background-color: #dce8ff !important; }
+        .qtn-app .qfu-grid tr[class*="dxgvDataRow"]:hover > td { background-color: #c5d8ff !important; }
+        .qtn-app .qfu-grid tr[class*="dxgvDataRow"] > td:first-child { font-weight: 700; color: #1d4ed8 !important; }
         .qtn-app .qfu-grid [class*="dxgvEmptyDataRow"] > td { background: #fff !important; color: #6b819a !important; }
 
-        /* wider Form Property Group column and combo; larger combo text */
-        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"] { width: 140px !important; height: 26px; }
-        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"] input { font-size: 12px !important; }
-        /* Form Property Group combo keeps the DevExpress look (as in the original page);
-           only the arrow button takes the grid header's steel blue */
-        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"] {
-            background: #24598c !important; background-image: none !important; border-color: #1d4e7e !important;
+        /* Form Property Group dropdown: same look as the Role Selection list on Customer
+           (white rounded box, plain arrow). It is a DevExpress combo, so the box is a
+           table and the arrow is its button cell. */
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"] {
+            width: 150px !important; height: 26px; box-sizing: border-box; margin: 0 auto;
+            border: 1.5px solid var(--qs-border) !important; border-radius: var(--qs-r-sm) !important;
+            border-collapse: separate !important; border-spacing: 0 !important; overflow: hidden;
+            background: var(--qs-surface-raised) !important; box-shadow: var(--qs-shadow-inset); padding: 0 !important;
         }
-        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"]:hover,
-        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"][class*="Pressed"] {
-            background: #1d4e7e !important;
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"]:focus-within { border-color: var(--qs-accent) !important; box-shadow: var(--qs-focus-ring); }
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"] td { background: transparent !important; border: 0 !important; }
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"] input {
+            font-family: var(--qs-font) !important; font-size: var(--qs-fs-sm) !important; font-weight: 400 !important;
+            color: var(--qs-text) !important; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 0 0 8px !important;
         }
-        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) { border-color: #24598c !important; }
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"] td[class*="dxeButtonEditButton"] {
+            width: 22px !important; min-width: 22px; padding: 0 !important; cursor: pointer;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none' stroke='%231e293b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 3.2 5 6.8 8.5 3.2'/%3E%3C/svg%3E") no-repeat center !important;
+        }
+        html[data-theme="dark"] .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"] td[class*="dxeButtonEditButton"] {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none' stroke='%23e9edf7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 3.2 5 6.8 8.5 3.2'/%3E%3C/svg%3E") !important;
+        }
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"] td[class*="dxeButtonEditButton"] > * { visibility: hidden; }
+        /* locked rows (group already saved) */
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeDisabled"] { background: #ffffff !important; }
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeDisabled"] input { color: #64748b !important; -webkit-text-fill-color: #64748b; }
+        .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeDisabled"] td[class*="dxeButtonEditButton"] { opacity: .35; cursor: default; }
+        html[data-theme="dark"] .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeDisabled"] { background: #131d31 !important; }
+        html[data-theme="dark"] .qtn-app .qfu-grid table[id*="cmbFormPropertyGroup"][class*="dxeDisabled"] input { color: #a3aecb !important; -webkit-text-fill-color: #a3aecb; }
+        /* the opened list */
+        [id*="cmbFormPropertyGroup_DDD_PW"] .dxpc-mainDiv, [id*="cmbFormPropertyGroup_DDD"] [class*="dxeListBox"]:not([class*="dxeListBoxItem"]) {
+            background: var(--qs-surface-raised) !important; border-color: var(--qs-border) !important;
+        }
+        [id*="cmbFormPropertyGroup_DDD"] td[class*="dxeListBoxItem"] {
+            font-family: var(--qs-font) !important; font-size: var(--qs-fs-sm) !important; font-weight: 400 !important;
+            color: var(--qs-text) !important; padding: 4px 8px !important; border: 0 !important;
+        }
+        [id*="cmbFormPropertyGroup_DDD"] td[class*="dxeListBoxItemHover"], [id*="cmbFormPropertyGroup_DDD"] td[class*="dxeListBoxItemSelected"] {
+            background: #2563eb !important; color: #fff !important;
+        }
     </style>
 
     <br />

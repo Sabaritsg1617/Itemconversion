@@ -2634,8 +2634,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>0</FooterRequired>
-      <SessionDtName>SessMulItem</SessionDtName>
-      <SessionDelIdName>SessMulItemDel</SessionDelIdName>
+      <SessionDtName>SessMulItem_dc82a793-7e7a-485d-b590-5256237909aa</SessionDtName>
+      <SessionDelIdName>SessMulItemDel_dc82a793-7e7a-485d-b590-5256237909aa</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>Id</KeyColumn>
       <DisHead>0_Code,1_Display Name</DisHead>
@@ -4834,8 +4834,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessItemConversion_be75653f-d60a-42d7-9e50-b0a0e0c45978</SessionDtName>
-      <SessionDelIdName>SessItemConversionID_be75653f-d60a-42d7-9e50-b0a0e0c45978</SessionDelIdName>
+      <SessionDtName>SessItemConversion</SessionDtName>
+      <SessionDelIdName>SessItemConversionID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>ItemConversionDetailID</KeyColumn>
       <DisHead>

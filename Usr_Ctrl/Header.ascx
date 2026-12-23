@@ -333,6 +333,18 @@
     </div>
 
 </nav>
+<script type="text/javascript">
+// The browser draws an opened <select> list above everything on the page, so it would cover the
+// menu whatever the z-index. Close an open list when the pointer reaches the menu.
+(function () {
+    var bar = document.querySelector('nav.mn-bar');
+    if (!bar) return;
+    bar.addEventListener('mouseover', function () {
+        var el = document.activeElement;
+        if (el && el.tagName === 'SELECT' && el.size <= 1) el.blur();   // leaving the box closes its list
+    });
+})();
+</script>
 
 <%-- Scroll-to-top button + freeze/theme init (safe on every page; null-guarded) --%>
 <button type="button" id="qsxToTop" class="qsx-totop" title="Move to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="Move to top"><i class="ti ti-arrow-up"></i></button>

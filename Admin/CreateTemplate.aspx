@@ -273,18 +273,45 @@
             border-radius: 0 6px 6px 0 !important; box-shadow: none !important;
         }
 
-        /* View Templates button: steel blue */
+        /* Credit / Debit dropdown in the grid's blue (#2563eb and its light tints) */
+        .qtn-app .qsx-dept-card input[type="checkbox"], .qtn-app .qsx-dept-card .multiselect-container input[type="checkbox"] { accent-color: #2563eb; }
+        .qtn-app .qsx-dept-card .btn-group > button.multiselect .caret { border-top-color: #2563eb; }
+        .qtn-app .qsx-dept-card .multiselect-container { border-color: #bfd3f6; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter .input-group-addon,
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter button.multiselect-clear-filter { background: #e3edff !important; color: #2563eb !important; border-color: #bfd3f6 !important; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter input.multiselect-search { border-color: #bfd3f6 !important; }
+        .qtn-app .qsx-dept-card .multiselect-container > li > a:hover > label { background: #f3f7ff; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.active > a, .qtn-app .qsx-dept-card .multiselect-container > li.active > a > label { background: #e3edff; color: #1d4ed8; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-all > a > label { background: linear-gradient(90deg, #2563eb, #60a5fa) !important; color: #fff; border-bottom: 0; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-all input[type="checkbox"] { accent-color: #1d4ed8; }
+        /* dark mode */
+        html[data-theme="dark"] .qtn-app .qsx-dept-card :is(select[id$="cboVoucherType"], input[id$="txtName"], .btn-group > button.multiselect):not(#_a) { background: #0e1626 !important; color: #e9edf7 !important; border-color: #223052 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container { background: #0e1626; border-color: #223052; }
+        html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter :is(.input-group-addon, button.multiselect-clear-filter, input.multiselect-search):not(#_a) { background: #131d31 !important; color: #a3aecb !important; border-color: #223052 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container > li > a > label { color: #e9edf7; }
+        html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container > li > a:hover > label { background: #131d31; }
+        html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container > li.active > a, html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container > li.active > a > label { background: #172a52; color: #e9edf7; }
+        html[data-theme="dark"] .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-all > a > label { background: #131d31 !important; color: #60a5fa; }
+
+        /* View Templates button: same blue as the panel header */
         .qtn-app .qsx-dept-card input[id$="btnView"] {
             width: auto !important; height: 28px; padding: 0 14px; border-radius: var(--qs-r-sm);
-            background: #24598c !important; color: #fff !important; border: 1px solid #1d4e7e !important;
+            background: linear-gradient(90deg, #2563eb, #60a5fa) !important; color: #fff !important; border: 1px solid #2563eb !important;
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; cursor: pointer;
         }
-        .qtn-app .qsx-dept-card input[id$="btnView"]:hover { background: #1d4e7e !important; }
+        .qtn-app .qsx-dept-card input[id$="btnView"]:hover { background: linear-gradient(90deg, #1d4ed8, #3b82f6) !important; }
         .qtn-app .qsx-dept-card span[id$="lblerrmsg"]:empty { display: none; }
         .qtn-app .qsx-dept-card span[id$="lblerrmsg"] { display: block; text-align: center; margin-top: 6px; font-family: var(--qs-font); font-weight: 600; }
 
+        /* message popups (SweetAlert): OK button in the same blue (it is purple by default) */
+        .swal2-container .swal2-popup .swal2-actions button.swal2-confirm { background: linear-gradient(90deg, #2563eb, #60a5fa) !important; }
+        .swal2-container .swal2-popup .swal2-actions button.swal2-confirm:hover { background: linear-gradient(90deg, #1d4ed8, #3b82f6) !important; }
+        .swal2-container .swal2-popup .swal2-actions button.swal2-confirm:focus { box-shadow: 0 0 0 3px rgba(37, 99, 235, .35) !important; }
+
         /* Templates grid */
         .qtn-app .qsx-dept-card .qsx-ct-grid { display: flex; justify-content: center; margin-top: 10px; }
+        /* no box when the list has no rows, or only hidden columns */
+        .qtn-app .qsx-dept-card .qsx-ct-grid:not(:has(tr:is(.grd_content, .grd_altcolrs) > td:not(.hiddencol))) { display: none; }
         .qtn-app .qsx-dept-card .grd_head, .qtn-app .qsx-dept-card .grd_head td, .qtn-app .qsx-dept-card .grd_head th {
             background: #24598c !important; background-image: none !important; color: #fff !important; border-color: #3a6d9e !important;
             font-family: var(--qs-font); font-size: 12px; font-weight: 600;

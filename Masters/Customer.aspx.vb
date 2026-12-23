@@ -848,6 +848,7 @@ Partial Public Class Masters_Customer
             Hvrimg.Src = Nothing
             ImgBtnItem.Visible = False
             DivIMG.Visible = False
+            DivPDF.Visible = False
             UplImage.Update()
             pnlHidden.Update()
             ImgBtnItem.Style.Add("display", "none")
@@ -1116,6 +1117,7 @@ Partial Public Class Masters_Customer
 
             strparam = dbac.fn_concat("TransRefID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, hid_id.Value, 1)
             strparam &= dbac.fn_concat("TransModID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, hid_ModID.Value, 0)
+            DivPDF.Visible = False
             strSQL = "USP_S_ImagePDFViewer"
             ds = dbac.fn_sp_DataSet(strSQL, strparam, 300)
             Session("TBLPRIMARY" + "_" + hidGID.Value) = ds.Tables(0)
@@ -1129,7 +1131,7 @@ Partial Public Class Masters_Customer
                     ImgBtnItem.Visible = False
                     DivIMG.Visible = False
                     'BtnPdfItem.Visible = True
-
+                    PDFViewer()
                 Else
                     ImageViewer()
                     'ImgBtnItem.Visible = True
@@ -1146,9 +1148,20 @@ Partial Public Class Masters_Customer
             If Not Page.IsPostBack Then
                 ImageViewer()
             End If
-            'PDFViewer()
+            ' the PDF symbol is only for customers with a PDF and no image
+            If DivIMG.Visible Then DivPDF.Visible = False
         Catch ex As Exception
 
         End Try
+    End Sub
+
+    ' Loads the attached PDF for the view / download pages and shows its symbol (same as Item Master)
+    Private Sub PDFViewer()
+        Dim strparam As String
+        strparam = dbac.fn_concat("TransRefID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, hid_id.Value, 1)
+        strparam &= dbac.fn_concat("TransModID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, hid_ModID.Value, 0)
+        Dim ds As DataSet = dbac.fn_sp_DataSet("USP_S_ImagePDFViewerSET", strparam, 300)
+        Session("TBLPDF" + "_" + hidGID.Value) = ds.Tables(0)
+        DivPDF.Visible = (ds.Tables(0).Rows.Count > 0)
     End Sub
 End Class

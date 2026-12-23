@@ -10,36 +10,40 @@
 
     <script language='javascript' src="../js/UsrCtrl.js"></script>
 
-    <!-- Redesign: same look as Masters/Supplier.aspx (qsx header + compact centred card).
+    <!-- Redesign: same look as Masters/Supplier.aspx (qsx header + panels).
          Original markup: Branch.aspx.bak_predesign. All control IDs unchanged. -->
     <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
     <style type="text/css">
-        .qtn-app .qsx-sup-card { width: fit-content; min-width: 760px; max-width: 100%; margin-left: auto; margin-right: auto; box-sizing: border-box; }
-        .qtn-app .qsx-sup-card > .qs-card__body { padding: 8px 22px 18px; --qsx-cols: 100px 181px 110px 190px; }
-        .qtn-app .qsx-sup-sub {
-            display: flex; align-items: center; gap: 8px; margin: 10px 0 8px;
-            font-family: var(--qs-font); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #24598c;
-        }
-        .qtn-app .qsx-sup-sub::after { content: ""; flex: 1 1 auto; height: 1px; background: #d6e2ee; }
-        .qtn-app .qsx-sup-block { width: max-content; max-width: 100%; margin-left: auto; margin-right: auto; }
-
+        /* -- SEPARATE PANELS (same as Company.aspx): every section is its own card with a blue
+           title bar. The outer card only holds them, so it is made invisible.
+           (:not(#_a) raises the specificity over psi-redesign.css.) -- */
+        .qtn-app .qsx-sup-card:not(#_a) { max-width: none; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .qtn-app .qsx-sup-card:not(#_a) > .qs-card__body { padding: 0; }
+        .qtn-app .qsx-sup-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+        @media (max-width: 1100px) { .qtn-app .qsx-sup-panels { grid-template-columns: minmax(0, 1fr); } }
+        .qtn-app .qsx-sup-panel { margin: 0; box-sizing: border-box; min-width: 0; --qsx-cols: 100px minmax(0, 1fr) 68px minmax(0, 1fr); }
+        .qtn-app .qsx-sup-panel--reg { --qsx-cols: 100px minmax(0, 1fr) 108px minmax(0, 1fr); }
+        .qtn-app .qsx-sup-panel > .qs-card__body { padding: 11px 16px; }
         /* label | box grid (Name, Registration Details) */
-        .qtn-app .qsx-cr-grid { display: grid; grid-template-columns: var(--qsx-cols); column-gap: 10px; row-gap: 8px; align-items: center; }
+        .qtn-app .qsx-cr-grid { display: grid; grid-template-columns: var(--qsx-cols); column-gap: 10px; row-gap: 0; align-items: center; }
         .qtn-app .qsx-cr-span3 { grid-column: 2 / -1; }
         .qtn-app .qsx-cr-l, .qtn-app .qsx-cr-l span {
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
         }
         .qtn-app .qsx-cr-l { text-align: right; line-height: 1.25; white-space: nowrap; }
-        .qtn-app .qsx-cr-c { min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 28px; }
+        /* the code shows the Stock Point label as table-cell, which would push it to the left */
+        .qtn-app .qsx-cr-l span[id$="lblStockPoint"]:not([style*="none"]) { display: inline !important; }
+        .qtn-app .qsx-cr-c { min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 34px; }
         .qtn-app .qsx-cr-c input[type="text"], .qtn-app .qsx-cr-c select { width: 100% !important; height: 26px; box-sizing: border-box; }
         .qtn-app .qsx-cr-pair input[type="text"] { flex: 1 1 0; }
         .qtn-app .qsx-cr-pair > span { color: #64748b; }
         .qtn-app .qsx-cr-c input[id$="txtName"] { flex: 1 1 auto; }
+        .qtn-app .qsx-cr-c #divActive:not(:has(input)) { display: none; }
         .qtn-app .qsx-sup-card .lblchkbox { white-space: nowrap; }
         .qtn-app .qsx-sup-card .lblchkbox label {
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
         }
-        .qtn-app .qsx-sup-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+        .qtn-app .qsx-sup-card input[type="checkbox"] { accent-color: #2563eb; vertical-align: middle; }
         .qtn-app .qsx-sup-card .qsx-sup-msg:empty { display: none; }
 
         /* Communication Details user control: same label | box rows */
@@ -47,7 +51,7 @@
         .qtn-app .qsx-sup-comm tr:not(:has(> td.lbl)) { display: none; }
         .qtn-app .qsx-sup-comm tr:has(> td.lbl) {
             display: grid; grid-template-columns: var(--qsx-cols); column-gap: 10px; align-items: center;
-            min-height: 26px; margin-bottom: 8px; width: max-content;
+            min-height: 34px; box-sizing: border-box;
         }
         .qtn-app .qsx-sup-comm td { display: block; padding: 0 !important; width: auto !important; min-width: 0; }
         .qtn-app .qsx-sup-comm td[colspan="3"] { grid-column: 2 / -1; }
@@ -96,10 +100,10 @@
                 </div>
 
                 <div class="qs-card qs-gap qsx-sup-card">
-                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Branch Details</div>
                     <div class="qs-card__body">
-                        <!-- Name + Communication Details -->
-                        <div class="qsx-sup-block">
+                      <div class="qsx-sup-panels">
+                        <!-- Left: name + communication details -->
+                        <div class="qs-card qsx-sup-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Communication Details</div><div class="qs-card__body">
                             <div class="qsx-cr-grid">
                                 <div class="qsx-cr-l">Name</div>
                                 <div class="qsx-cr-c qsx-cr-span3">
@@ -110,15 +114,13 @@
                                             Text="Active?"></asp:CheckBox></div>
                                 </div>
                             </div>
-                            <div class="qsx-sup-sub">Communication Details</div>
                             <div class="qsx-sup-comm">
                                 <usrctrl:communicationdetails ID="ctrlcommunicationdetails" runat="server"></usrctrl:communicationdetails>
                             </div>
-                        </div>
+                        </div></div>
 
-                        <!-- Registration Details -->
-                        <div class="qsx-sup-block">
-                            <div class="qsx-sup-sub">Registration Details</div>
+                        <!-- Right: registration details -->
+                        <div class="qs-card qsx-sup-panel qsx-sup-panel--reg"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Registration Details</div><div class="qs-card__body">
                             <div class="qsx-cr-grid">
                                 <div class="qsx-cr-l">TIN No / CST</div>
                                 <div class="qsx-cr-c qsx-cr-span3 qsx-cr-pair">
@@ -192,7 +194,8 @@
                                 <asp:TextBox ID="txtCode" TabIndex="18" runat="server" MaxLength="2" CssClass="txtbox_no"
                                     Width="75" Enabled="False"></asp:TextBox>
                             </div>
-                        </div>
+                        </div></div>
+                      </div>
                         <asp:Label ID="lblerrmsg" runat="server" CssClass="qsx-sup-msg"></asp:Label>
                     </div>
                 </div>

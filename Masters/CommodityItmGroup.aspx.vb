@@ -16,6 +16,10 @@ Partial Class Masters_CommodityItmGroup
             If Not Page.IsPostBack Then
                 sb_ModuleDet()
                 sb_Rights()
+                ' The module table may have no proper page title for this form
+                If String.IsNullOrEmpty(Me.Title) OrElse Me.Title.Trim() = "" OrElse Me.Title.Trim() = "Untitled Page" Then
+                    Me.Title = "Commodity Item Group Master"
+                End If
                 db_loaddropdown()
             End If
         Catch ex As Exception

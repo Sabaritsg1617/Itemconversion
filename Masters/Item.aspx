@@ -108,7 +108,9 @@
     <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
     <style type="text/css">
         /* Buttons in the header: AMDVC + Manage Image on one line */
-        .qtn-app .qsx-header__actions [id$="UpdatePanelCtrl"] { display: flex; align-items: center; gap: 10px; }
+        .qtn-app .qsx-header__actions [id$="UpdatePanelCtrl"] { display: flex; align-items: flex-start; gap: 0; }
+        /* no row spacing in the toolbar tables, so its buttons start at the very top like Manage Image */
+        .qtn-app .qsx-header__actions [id$="UpdatePanelCtrl"] table { border-collapse: separate; border-spacing: 2px 0; }
 
         .qtn-app .qsx-item-card { max-width: 1010px; margin-left: auto; margin-right: auto; }
         .qtn-app .qsx-item-card .qs-card__body { padding: 10px 24px 20px; }
@@ -248,6 +250,99 @@
         .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] tr.grd_content > td, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] tr.grd_altcolrs > td { padding: 5px 8px; font-size: var(--qs-fs-sm); }
         /* Item Description */
         .qtn-app .qsx-item-card textarea[id$="txtItemDescription"] { border-radius: var(--qs-r-sm); resize: both; }
+
+        /* -- SEPARATE PANELS (same as Customer.aspx): every section is its own card with a blue
+           title bar. The outer card only holds them, so it is made invisible. The old tables have
+           fixed widths, so those are stretched here. (:not(#_a) raises the specificity.) -- */
+        .qtn-app .qsx-item-card:not(#_a) { max-width: none; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .qtn-app .qsx-item-card:not(#_a) > .qs-card__body { padding: 0; }
+        .qtn-app .qsx-item-panel { margin: 0; height: 100%; box-sizing: border-box; min-width: 0; text-align: left; }
+        .qtn-app .qsx-item-card .qsx-item-panel > .qs-card__body { padding: 12px 16px; }
+        .qtn-app .qsx-item-panel:focus-within { position: relative; z-index: 45; }  /* the Base PartNo list opens over the next panel */
+        .qtn-app .qsx-item-card table[width="950"], .qtn-app .qsx-item-panel > .qs-card__body > table { width: 100% !important; }
+        .qtn-app table.qsx-item-main > tbody > tr > td[height] { height: 0 !important; padding: 0; line-height: 0; font-size: 0; }
+        .qtn-app table.qsx-item-main table[width="950"] > tbody > tr > td[height="20"] { height: 14px; padding: 0; line-height: 0; font-size: 0; }
+        /* two halves: Item | Tax, Properties | Attributes */
+        .qtn-app .qsx-item-card table[width="950"]:has(> tbody > tr > td > .qsx-item-main1, > tbody > tr > td > .qsx-item-prop),
+        .qtn-app .qsx-item-card table[width="950"]:has(> tbody > tr > td > .qsx-item-main1, > tbody > tr > td > .qsx-item-prop) > tbody { display: block; }
+        .qtn-app .qsx-item-card tr:has(> td > .qsx-item-main1), .qtn-app .qsx-item-card tr:has(> td > .qsx-item-prop) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+        .qtn-app .qsx-item-card td:has(> .qsx-item-panel) { display: block; width: auto; min-width: 0; padding: 0 !important; }
+        /* no attribute groups: the code hides the Attributes box, so hide its panel too */
+        .qtn-app .qsx-item-card td:has(> .qsx-item-prop div[id$="pnlAttrMain"][style*="none"]) { display: none; }
+        @media (max-width: 1100px) { .qtn-app .qsx-item-card tr:has(> td > .qsx-item-main1), .qtn-app .qsx-item-card tr:has(> td > .qsx-item-prop) { grid-template-columns: minmax(0, 1fr); } }
+
+        /* Item Details: label | box | label | box | checkbox */
+        .qtn-app .qsx-item-main1 table[width="500"], .qtn-app .qsx-item-main1 table[width="500"] > tbody { display: block; width: 100% !important; }
+        .qtn-app .qsx-item-main1 table[width="500"] > tbody > tr { display: block; }
+        .qtn-app .qsx-item-main1 table[width="500"] > tbody > tr > td { display: block; width: auto; min-width: 0; padding-left: 0; }
+        .qtn-app .qsx-item-main1 table[width="500"] > tbody > tr:has(> td[height="5"]:empty) { display: none; }
+        .qtn-app .qsx-item-main1 table[width="500"] > tbody > tr:has(> td.lbl), .qtn-app .qsx-item-main1 table[width="500"] > tbody > tr:has(input[id$="chkConsolidateditems"]):not(:has(table)) {
+            display: grid; grid-template-columns: 100px minmax(0, 1fr) 105px minmax(0, 1fr) 74px; column-gap: 0; align-items: center; min-height: 34px;
+        }
+        .qtn-app .qsx-item-main1 td.lbl { height: auto !important; }
+        .qtn-app .qsx-item-main1 td:has(> input.txtbox_name) { grid-column: 2 / -1; }
+        .qtn-app .qsx-item-main1 td:has(> select[id$="cboAlternativeUOM"]) { grid-column: 4 / -1; }
+        .qtn-app .qsx-item-main1 td:has(input[id$="chkConsolidateditems"]):not(:has(table)) { grid-column: 2 / -1; }
+        .qtn-app .qsx-item-main1 td > :is(input.txtbox_name, select.txtbox) { width: 100% !important; box-sizing: border-box; }
+        .qtn-app .qsx-item-main1 td > .lblchkbox, .qtn-app .qsx-item-main1 div[id="divActive"] { padding-left: 6px; }
+        .qtn-app .qsx-item-main1 td:has(> .lblchkbox > input[id$="chkConsolidateditems"]) > .lblchkbox { padding-left: 0; }
+        /* Multiple Items grid: starts 38px in and runs to the right edge of the fields below;
+           Display Name takes all the spare width */
+        .qtn-app .qsx-item-card .qsx-item-main1 div[id$="THIRDLEVEL_UpdatePanelSecond"] { margin-left: 38px !important; }
+        .qtn-app .qsx-item-card .qsx-item-main1 [id*="THIRDLEVEL"] table:not(#_a) { width: 100% !important; }
+        .qtn-app .qsx-item-card .qsx-item-main1 [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > *:has(input[id*="txt_DisplayName"]) { width: 100%; }
+        .qtn-app .qsx-item-card .qsx-item-main1 [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] input[id*="txt_DisplayName"]:not(#_a) { width: 100% !important; }
+        html[data-theme="dark"] .qtn-app .qsx-item-card .qsx-item-main1 [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] :is(input[id*="txt_Code"], input[id*="txt_DisplayName"]):not(#_a) { background: #0e1626 !important; border-color: #223052 !important; color: #e9edf7; }
+        /* Base PartNo search box and its list */
+        .qtn-app .qsx-item-main1 td:has(> div input[id$="txtBPartNo_txtsearch"]) > div { position: relative; }
+        .qtn-app .qsx-item-main1 div > table:has(input[id$="txtBPartNo_txtsearch"]) { width: 100%; }
+        .qtn-app .qsx-item-main1 td > div:has(> select[id$="txtBPartNo_lstitems"]) { width: 100%; }
+        .qtn-app .qsx-item-main1 :is(input[id$="txtBPartNo_txtsearch"], select[id$="txtBPartNo_lstitems"]) { width: 100% !important; box-sizing: border-box; }
+
+        /* Tax Details */
+        .qtn-app .qsx-item-tax table[width="450"] { width: 100% !important; }
+        .qtn-app .qsx-item-tax div[id$="pnlTaxArea"] { width: 100% !important; height: auto !important; max-height: 206px; box-sizing: border-box; }
+        /* item image / PDF: at the right of the tax grid, only when there is one */
+        .qtn-app .qsx-item-media:not(:has(.show-image)) { display: none; }
+        .qtn-app .qsx-item-tax > .qs-card__body:has(.show-image) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
+        .qtn-app .qsx-item-media { display: flex; flex-direction: column; gap: 10px; }
+        .qtn-app .qsx-item-media .show-image { float: none; margin: 0; width: 100px !important; box-sizing: border-box; }
+        .qtn-app .qsx-item-media .show-image img { display: block; max-height: 130px; object-fit: contain; }
+        .qtn-app .qsx-item-tax table[id$="gvwVAT"] { width: 100% !important; }
+        .qtn-app .qsx-item-tax table[id$="gvwVAT"] select.txtbox { width: 100% !important; box-sizing: border-box; }
+
+        /* Properties | Attributes: the title bar replaces the old one; rows: label | box | [hint] */
+        .qtn-app .qsx-item-prop tr:has(> td.subhead_item), .qtn-app .qsx-item-prop tr:has(> td[height]:only-child:empty) { display: none; }
+        .qtn-app .qsx-item-prop :is(table[width="400"], table[width="450"], table[width="403"]) { width: 100% !important; }
+        .qtn-app .qsx-item-card .qsx-item-prop table.bor_table { border: 0 !important; border-radius: 0; box-shadow: none; background: transparent !important; overflow: visible; }
+        .qtn-app .qsx-item-prop br, .qtn-app .qsx-item-prop :is(div[id*="_pnlspace"], div[id*="_pnlaspace"]) { display: none !important; }
+        .qtn-app .qsx-item-prop :is(div[id*="_pnlProperty"], div[id*="_pnlAttribute"]):not([style*="none"]) { display: block !important; margin: 0 0 8px; }
+        .qtn-app .qsx-item-prop :is(div[id*="_divdd"], div[id*="_divnum"], div[id*="_divtxt"], div[id*="_pnlDD"], div[id*="_pnlNum"], div[id*="_pnlTxt"]):not([style*="none"]) { display: block !important; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlProperty"] > table td:nth-child(1) { width: 0 !important; padding: 0; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlProperty"] > table td:nth-child(2) { width: 100px !important; padding: 0 10px 0 0; box-sizing: border-box; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlProperty"] > table td:nth-child(3) { width: auto !important; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlProperty"] > table td:nth-child(4) { width: 74px; padding: 0 0 0 8px; box-sizing: border-box; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlAttribute"] > table td:nth-child(1) { width: 100px !important; padding: 0 10px 0 0; box-sizing: border-box; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlAttribute"] > table td:nth-child(2) { width: auto !important; }
+        .qtn-app .qsx-item-card .qsx-item-prop div[id*="_pnlAttribute"] > table td:nth-child(3) { width: 74px; padding: 0 0 0 8px; box-sizing: border-box; }
+        .qtn-app .qsx-item-card .qsx-item-prop :is(div[id*="_pnlProperty"], div[id*="_pnlAttribute"]) :is(select.txtbox, input.txtbox) { width: 100% !important; }
+
+        /* Branch Details, Item Description: full width */
+        .qtn-app .qsx-item-branch div[id$="pnlBrnch"] { width: 100% !important; height: auto !important; max-height: 255px; box-sizing: border-box; }
+        .qtn-app .qsx-item-branch table[id$="gvwBranch"] { width: 100% !important; }
+        .qtn-app .qsx-item-branch table[id$="gvwBranch"] input.txtbox { width: 100% !important; min-width: 60px; box-sizing: border-box; }
+        .qtn-app .qsx-item-desc td.lbl { width: 100px; box-sizing: border-box; vertical-align: top; padding-top: 6px; }
+        .qtn-app .qsx-item-desc td:has(> textarea) { width: auto; }
+        .qtn-app .qsx-item-desc textarea { width: 100% !important; max-width: 100%; box-sizing: border-box; resize: vertical !important; }
+        .qtn-app .qsx-item-card input[type="checkbox"] { accent-color: #2563eb; }
+        /* the two grids: one light border, dark lines in dark mode */
+        .qtn-app .qsx-item-card :is(div[id$="pnlTaxArea"], div[id$="pnlBrnch"]).bor_table { border: 0 !important; box-shadow: none; background: transparent; }
+        .qtn-app .qsx-item-card :is(table[id$="gvwVAT"], table[id$="gvwBranch"]) { border: 1px solid #cfdef7 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-item-card :is(table[id$="gvwVAT"], table[id$="gvwBranch"]),
+        html[data-theme="dark"] .qtn-app .qsx-item-card :is(table[id$="gvwVAT"], table[id$="gvwBranch"]) > tbody > tr > td { border-color: #223052 !important; }
+        /* Base PartNo list: same font and row spacing as the other dropdowns */
+        .qtn-app .qsx-item-card select[id$="lstitems"] { font-family: var(--qs-font) !important; font-size: var(--qs-fs-sm) !important; color: var(--qs-text); padding: 0; }
+        .qtn-app .qsx-item-card select[id$="lstitems"] option { padding: 4px 12px; font-weight: normal; text-align: left; }
     </style>
     <asp:HiddenField ID="hid_SngMlt" runat="server" />
     <asp:HiddenField ID="hid_valuechanged" runat="server" />
@@ -296,7 +391,6 @@
                 </div>
 
                 <div class="qs-card qs-gap qsx-item-card">
-                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Item Details</div>
                     <div class="qs-card__body">
             <table border="0" cellpadding="0" cellspacing="0" width="950" align="center" class="qsx-item-main">
                 <tr>
@@ -321,7 +415,7 @@
                                     <table border="0" cellpadding="0" cellspacing="0" width="950">
                                         <tr>
                                             <!--Left-->
-                                            <td width="500" valign="top">
+                                            <td width="500" valign="top"><div class="qs-card qsx-item-panel qsx-item-main1"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Item Details</div><div class="qs-card__body">
                                                 <table border="0" cellpadding="0" cellspacing="0" width="500">
                                                     <tr>
                                                         <td>
@@ -431,10 +525,10 @@
                                                         </td>
                                                     </tr>
                                                 </table>
-                                            </td>
+                                            </div></div></td>
                                             <!--End Left-->
                                             <!--Right-->
-                                            <td width="450" valign="top">
+                                            <td width="450" valign="top"><div class="qs-card qsx-item-panel qsx-item-tax"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Tax Details</div><div class="qs-card__body">
                                                 <table border="0" cellpadding="0" cellspacing="0" width="450">
                                                     <tr>
                                                         <td width="450" valign="top">
@@ -484,7 +578,45 @@
                                                         </td>
                                                     </tr>
                                                 </table>
-                                            </td>
+                                            <!-- item image / PDF (shown only when there is one) -->
+<div class="qsx-item-media">
+<asp:UpdatePanel ID="UplImage" runat="server" UpdateMode="Conditional">
+                                                    <ContentTemplate>
+                                                        <asp:HiddenField ID="hid_Imght" runat="server" />
+                                                        <asp:HiddenField ID="hid_ImgWidth" runat="server" />
+                                                        <input id="hid_PImgURL" type="hidden" runat="server" />
+                                                        <asp:ImageButton ID="ImgBtnItem" runat="server" CssClass="hiddencol" Visible="False" OnClientClick="fnEnlargeView();"
+                                                            ToolTip="Click to Zoom Image"></asp:ImageButton>
+                                                        <div class="show-image" id="DivIMG" runat="server" visible="false" style="width: 70px">
+                                                            <img id="Hvrimg" runat="server" style="width: 100%; height: 100%">
+                                                                <%-- <input class="update" type="button" id="btnhvrimgdownload" style="width: 60px" value="Download" onclick="fnEnlargeSave();" />
+                                                                                <br />
+                                                                                <input class="delete" type="button" id="btnhvrimgview" style="width: 50px" value="View" onclick="fnEnlargeView();" />--%>
+                                                                <asp:ImageButton ID="btnhvrimgdownload" runat="server" CssClass="download" ImageUrl="~/images/downloaded.png" OnClientClick="fnEnlargeSave();" ToolTip="Click here to Download the image" />
+
+                                                                <asp:ImageButton ID="btnhvrimgview" runat="server" CssClass="preview" ImageUrl="~/images/view.png" OnClientClick="fnEnlargeView();" ToolTip="Click here to view the image" />
+                                                            </img>
+                                                        </div>
+                                                    </ContentTemplate>
+                                                </asp:UpdatePanel>
+<asp:UpdatePanel ID="UpnlPdf" runat="server" UpdateMode="Conditional">
+                                                    <ContentTemplate>
+                                                        <%--        <asp:ImageButton ID="BtnPdfItem" runat="server" Visible="False" ImageUrl="~/images/download.png"   Width="50" Height="50"
+                                                                ToolTip="Click here to Dowload the pdf"></asp:ImageButton>--%>
+                                                        <div class="show-image" id="DivPDF" runat="server" visible="false" style="width: 70px">
+
+                                                            <img src="../images/download.png" style="width: 100%"> <%--<input class="update" type="button" id="btnhvrpdfdownload" style="width: 60px" value="Download" onclick="fnpdfdownload();" />
+                                                                                    <br />
+                                                                                    <input class="delete" type="button" id="btnhvrpdfview" style="width: 50px" value="View" onclick="fnpdfview();" />--%>
+                                                                <asp:ImageButton ID="btnhvrpdfdownload" runat="server" CssClass="download" ImageUrl="~/images/downloaded.png" OnClientClick="fnpdfdownload();" ToolTip="Click here to Download the pdf" />
+                                                                <asp:ImageButton ID="btnhvrpdfview" runat="server" CssClass="preview" ImageUrl="~/images/view.png" OnClientClick="fnpdfview();" ToolTip="Click here to view the pdf" />
+                                                            </img>
+
+                                                        </div>
+                                                    </ContentTemplate>
+                                                </asp:UpdatePanel>
+</div>
+</div></div></td>
                                             <!--End Right-->
                                         </tr>
                                     </table>
@@ -500,7 +632,7 @@
                                     <table border="0" cellpadding="0" cellspacing="0" width="950">
                                         <tr>
                                             <!--Left-->
-                                            <td width="500" valign="top">
+                                            <td width="500" valign="top"><div class="qs-card qsx-item-panel qsx-item-prop"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Properties</div><div class="qs-card__body">
                                                 <table cellspacing="0" cellpadding="0" width="400" align="center" border="0">
                                                     <tbody>
                                                         <tr>
@@ -865,10 +997,10 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
-                                            </td>
+                                            </div></div></td>
                                             <!--End Left-->
                                             <!--Right-->
-                                            <td width="450" valign="top">
+                                            <td width="450" valign="top"><div class="qs-card qsx-item-panel qsx-item-prop"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Attributes</div><div class="qs-card__body">
                                                 <table cellspacing="0" cellpadding="0" width="450" align="center" border="0">
                                                     <tbody>
                                                         <tr>
@@ -1232,7 +1364,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
-                                            </td>
+                                            </div></div></td>
                                             <!--End Right-->
                                         </tr>
                                     </table>
@@ -1247,7 +1379,7 @@
                                 <td>
                                     <table border="0" cellpadding="0" cellspacing="0" width="950">
                                         <tr>
-                                            <td align="left" style="padding-left: 50px;">
+                                            <td align="left" style="padding-left: 50px;"><div class="qs-card qsx-item-panel qsx-item-branch"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Branch Details</div><div class="qs-card__body">
                                                 <asp:Panel ID="pnlBrnch" runat="server" CssClass="bor_table" ScrollBars="auto" Height="255" Width="849">
                                                     <asp:UpdatePanel ID="pnlBranch" UpdateMode="Conditional" runat="server">
                                                         <ContentTemplate>
@@ -1339,7 +1471,7 @@
                                                         </ContentTemplate>
                                                     </asp:UpdatePanel>
                                                 </asp:Panel>
-                                            </td>
+                                            </div></div></td>
                                         </tr>
                                     </table>
                                 </td>
@@ -1349,55 +1481,14 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <table border="0" cellpadding="0" cellspacing="0" width="500">
+                                    <div class="qs-card qsx-item-panel qsx-item-desc"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Item Description</div><div class="qs-card__body"><table border="0" cellpadding="0" cellspacing="0" width="500">
                                         <tr>
                                             <td class="lbl" width="100">Item Description</td>
                                             <td width="400">
                                                 <asp:TextBox ID="txtItemDescription" CssClass="txtbox" runat="server" Height="60px" TextMode="MultiLine" Width="308" TabIndex="38"></asp:TextBox></td>
-                                        
-                                     
-                                            <td style="padding-left:150px;">
-                                                <asp:UpdatePanel ID="UplImage" runat="server" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <asp:HiddenField ID="hid_Imght" runat="server" />
-                                                        <asp:HiddenField ID="hid_ImgWidth" runat="server" />
-                                                        <input id="hid_PImgURL" type="hidden" runat="server" />
-                                                        <asp:ImageButton ID="ImgBtnItem" runat="server" CssClass="hiddencol" Visible="False" OnClientClick="fnEnlargeView();"
-                                                            ToolTip="Click to Zoom Image"></asp:ImageButton>
-                                                        <div class="show-image" id="DivIMG" runat="server" visible="false" style="width: 70px">
-                                                            <img id="Hvrimg" runat="server" style="width: 100%; height: 100%">
-                                                                <%-- <input class="update" type="button" id="btnhvrimgdownload" style="width: 60px" value="Download" onclick="fnEnlargeSave();" />
-                                                                                <br />
-                                                                                <input class="delete" type="button" id="btnhvrimgview" style="width: 50px" value="View" onclick="fnEnlargeView();" />--%>
-                                                                <asp:ImageButton ID="btnhvrimgdownload" runat="server" CssClass="download" ImageUrl="~/images/downloaded.png" OnClientClick="fnEnlargeSave();" ToolTip="Click here to Download the image" />
-
-                                                                <asp:ImageButton ID="btnhvrimgview" runat="server" CssClass="preview" ImageUrl="~/images/view.png" OnClientClick="fnEnlargeView();" ToolTip="Click here to view the image" />
-                                                            </img>
-                                                        </div>
-                                                    </ContentTemplate>
-                                                </asp:UpdatePanel>
-                                            </td>
-                                            <td align="center" valign="top" style="padding-top: 35px;">
-                                                <asp:UpdatePanel ID="UpnlPdf" runat="server" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <%--        <asp:ImageButton ID="BtnPdfItem" runat="server" Visible="False" ImageUrl="~/images/download.png"   Width="50" Height="50"
-                                                                ToolTip="Click here to Dowload the pdf"></asp:ImageButton>--%>
-                                                        <div class="show-image" id="DivPDF" runat="server" visible="false" style="width: 70px">
-
-                                                            <img src="../images/download.png" style="width: 100%"> <%--<input class="update" type="button" id="btnhvrpdfdownload" style="width: 60px" value="Download" onclick="fnpdfdownload();" />
-                                                                                    <br />
-                                                                                    <input class="delete" type="button" id="btnhvrpdfview" style="width: 50px" value="View" onclick="fnpdfview();" />--%>
-                                                                <asp:ImageButton ID="btnhvrpdfdownload" runat="server" CssClass="download" ImageUrl="~/images/downloaded.png" OnClientClick="fnpdfdownload();" ToolTip="Click here to Download the pdf" />
-                                                                <asp:ImageButton ID="btnhvrpdfview" runat="server" CssClass="preview" ImageUrl="~/images/view.png" OnClientClick="fnpdfview();" ToolTip="Click here to view the pdf" />
-                                                            </img>
-
-                                                        </div>
-                                                    </ContentTemplate>
-                                                </asp:UpdatePanel>
-                                            </td>
                                         </tr>
                                     </table>
-                                </td>
+                                </div></div></td>
                             </tr>
                             <!--End Bottom-->
                         </table>

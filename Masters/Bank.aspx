@@ -33,7 +33,7 @@
         .qtn-app input.txtbox_name:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
         .qtn-app input.txtbox_name[disabled] { background: #f1f5f9; font-weight: 700; }
         .qtn-app .qsx-dept-card input[id$="txtPincode"] { width: 165px !important; }
-        .qtn-app .qsx-dept-card .qsx-sel-wrap select { width: 200px !important; height: 26px; }
+        .qtn-app .qsx-dept-card .qsx-sel-wrap select { width: 330px !important; max-width: 100%; height: 26px; }
 
         /* Tighter label gap; rows share one width and sit centred in the card */
         .qtn-app .qsx-dept-card .qs-card__body .qs-form-row {

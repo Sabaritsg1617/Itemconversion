@@ -17,7 +17,7 @@
 
 </script>
 
-
+    <link href="../css/grid-theme.css?v=1" rel="stylesheet" type="text/css" />
 </head>
 <body style="background-color:#c6d8f5;border-radius:15px;width:70%;border-color:burlywood;border-width:thick">
 

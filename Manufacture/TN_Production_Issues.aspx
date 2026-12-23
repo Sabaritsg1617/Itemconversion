@@ -43,10 +43,10 @@
         .qtn-app #qsxLineBody .subgrid,
         .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] { width: 100% !important; }
         /* The data-entry row is the GridView FOOTER (rendered with grd_head).
-           Keep the column header blue; turn the entry row into a clean white strip. */
-        .qtn-app #qsxLineBody tr:has(td.grd_head input),
-        .qtn-app #qsxLineBody tr:has(td.grd_head select),
-        .qtn-app #qsxLineBody tr:has(td.grd_head textarea) > td.grd_head {
+           Keep the column header blue; turn the entry row into a clean white strip.
+           (:not(#_a):not(#_b) = outrank the shared header colour in grid-theme.css) */
+        html:not([data-theme="dark"]) .qtn-app #qsxLineBody tr:not(#_a):not(#_b):has(> td.grd_head :is(input, select, textarea)),
+        html:not([data-theme="dark"]) .qtn-app #qsxLineBody tr:not(#_a):not(#_b):has(> td.grd_head :is(input, select, textarea)) > td {
             background: #ffffff !important; background-image: none !important;
             color: #1f2937 !important; border-top: 1px solid #e6ecf7 !important;
             padding: 8px 6px !important; vertical-align: middle !important;

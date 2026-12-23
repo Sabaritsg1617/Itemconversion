@@ -67,22 +67,32 @@
         /* Reference strip: Module | Voucher No : C250 | Customer Name : ... */
         .qtn-app .qsx-im-ref {
             display: flex; align-items: center; flex-wrap: wrap; gap: 10px 26px; padding: 10px 14px; margin-bottom: 14px;
-            background: #f4f8fd; border: 1px solid #d6e2ee; border-radius: 10px; font-family: var(--qs-font); font-size: 13px; color: var(--qs-text);
+            background: #f3f7ff; border: 1px solid #cfdef7; border-radius: 10px; font-family: var(--qs-font); font-size: 13px; color: var(--qs-text);
         }
-        .qtn-app .qsx-im-ref span[id$="LblTransName"] { font-weight: 700; color: #24598c; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+        .qtn-app .qsx-im-ref span[id$="LblTransName"] { font-weight: 700; color: #1d4ed8; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
         .qtn-app .qsx-im-ref .qsx-im-pair { display: inline-flex; align-items: baseline; gap: 6px; }
-        .qtn-app .qsx-im-ref .qsx-im-pair span:first-child { font-weight: 600; color: var(--qs-text-label); }
+        .qtn-app .qsx-im-ref .qsx-im-pair span:first-child { font-weight: 600; color: #1d4ed8; }
         .qtn-app .qsx-im-ref .qsx-im-pair span:last-child { font-weight: 600; color: var(--qs-text); }
+
+        /* Dark mode: same blues, readable on navy */
+        html[data-theme="dark"] .qtn-app .qsx-im-ref { background: #131d31; border-color: #223052; }
+        html[data-theme="dark"] .qtn-app .qsx-im-ref span[id$="LblTransName"],
+        html[data-theme="dark"] .qtn-app .qsx-im-ref .qsx-im-pair span:first-child,
+        html[data-theme="dark"] .qtn-app .qsx-im-sec .qsx-im-sub { color: #60a5fa; }
+        html[data-theme="dark"] .qtn-app .qsx-im-upload input[type="file"] { background: #0e1626; border-color: #35549a; color: #e9edf7; }
+        html[data-theme="dark"] .qtn-app .qsx-im-sec table[id*="gv"] td a { color: #60a5fa; }
+        html[data-theme="dark"] .qtn-app .qsx-im-sec table[id*="gv"] td a[id*="lnkdelete"] { color: #fb7185; }
+        html[data-theme="dark"] .qtn-app .qsx-im-sec table[id*="gv"] tr > td { border-color: #223052 !important; }
 
         /* Upload row: file picker + Upload button */
         .qtn-app .qsx-im-upload { display: flex; align-items: center; justify-content: center; gap: 12px; }
         .qtn-app .qsx-im-upload input[type="file"] {
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
-            border: 1.5px dashed #9fb7d0; border-radius: 8px; background: #fff; padding: 6px 10px; width: 360px;
+            border: 1.5px dashed #93b4f8; border-radius: 8px; background: #fff; padding: 6px 10px; width: 360px;
         }
         .qtn-app .qsx-im-upload input[type="file"]::file-selector-button {
-            margin-right: 10px; padding: 4px 12px; border: 1px solid #1d4e7e; border-radius: 6px;
-            background: #24598c; color: #fff; font-family: var(--qs-font); font-weight: 600; cursor: pointer;
+            margin-right: 10px; padding: 4px 12px; border: 0; border-radius: 6px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa); color: #fff; font-family: var(--qs-font); font-weight: 600; cursor: pointer;
         }
         .qtn-app .qsx-im-upload a[id$="LkbtnUpload"] {
             display: inline-flex; align-items: center; height: 32px; padding: 0 18px; border-radius: 6px;
@@ -106,7 +116,7 @@
         .qtn-app .qsx-im-sec { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--qs-border-soft); text-align: center; }
         .qtn-app .qsx-im-sec .qsx-im-sub {
             display: block; margin-bottom: 8px; font-family: var(--qs-font); font-size: 12px; font-weight: 700;
-            letter-spacing: .05em; text-transform: uppercase; color: #24598c;
+            letter-spacing: .05em; text-transform: uppercase; color: #1d4ed8;
         }
         .qtn-app .qsx-im-sec table[id*="gv"] {
             margin: 0 auto; border: 1px solid #d6e2ee !important; border-collapse: separate; border-spacing: 0;
@@ -128,10 +138,10 @@
         .qtn-app .qsx-im-sec table[id*="gv"] tr > th:last-child { border-right: 0 !important; }
         .qtn-app .qsx-im-sec .grd_content > td { background: #fff !important; }
         .qtn-app .qsx-im-sec .grd_altcolrs > td { background: #e8f1fb !important; }
-        .qtn-app .qsx-im-sec td a { color: #24598c; font-weight: 600; text-decoration: none; }
+        .qtn-app .qsx-im-sec td a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
         .qtn-app .qsx-im-sec td a:hover { text-decoration: underline; }
         .qtn-app .qsx-im-sec td a[id*="lnkdelete"] { color: #b42318; }
-        .qtn-app .qsx-im-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+        .qtn-app .qsx-im-card input[type="checkbox"] { accent-color: #2563eb; vertical-align: middle; }
 
         /* Image thumbnails: rounded tiles */
         .qtn-app .qsx-im-sec table[id$="DTLImageList"] { margin: 0 auto; width: auto !important; border-collapse: separate; border-spacing: 10px; }
@@ -139,6 +149,10 @@
             border: 1px solid #d6e2ee !important; border-radius: 10px; background: #fff; padding: 8px !important;
             box-shadow: 0 1px 3px rgba(15, 23, 42, .06); font-family: var(--qs-font); font-size: 12px; color: #15803d;
         }
+        /* No border lines around the thumbnails */
+        .qtn-app .qsx-im-sec table[id$="DTLImageList"],
+        .qtn-app .qsx-im-sec table[id$="DTLImageList"] td { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+        html[data-theme="dark"] .qtn-app .qsx-im-sec table[id$="DTLImageList"] td span { color: #34d399 !important; }
         /* The code-behind sets RepeatColumns = 9, so the list pads each row with empty filler cells: hide them */
         .qtn-app .qsx-im-sec table[id$="DTLImageList"] td:empty { display: none; }
         .qtn-app .qsx-im-sec table[id$="DTLImageList"] td input[type="image"] { border-radius: 6px; display: block; margin: 0 auto 6px; }

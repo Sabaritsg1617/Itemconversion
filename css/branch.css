@@ -94,10 +94,10 @@ body.br-body form { width: 100%; display: flex; justify-content: center; }
 .br-field {
   display: flex;
   align-items: center;
-  gap: 10px;
+  position: relative;
   border: 1.5px solid var(--br-border);
   border-radius: 12px;
-  padding: 0 6px 0 14px;
+  padding: 0;
   background: #f8fafc;
   transition: border-color .15s, box-shadow .15s, background .15s;
 }
@@ -106,7 +106,8 @@ body.br-body form { width: 100%; display: flex; justify-content: center; }
   background: #fff;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
 }
-.br-field > i { color: var(--br-muted); font-size: 18px; flex: 0 0 auto; }
+/* Icon sits over the select so the select spans the whole box and its list opens flush with it. */
+.br-field > i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--br-muted); font-size: 18px; pointer-events: none; z-index: 1; }
 .br-field select,
 .br-field select.txtbox {
   flex: 1 1 auto;
@@ -119,6 +120,8 @@ body.br-body form { width: 100%; display: flex; justify-content: center; }
   color: var(--br-text);
   box-shadow: none !important;
   cursor: pointer;
+  padding: 0 6px 0 42px;
+  border-radius: 12px;
   width: 100%;
   min-width: 0;
 }

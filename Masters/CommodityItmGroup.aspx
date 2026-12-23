@@ -1,5 +1,5 @@
 <%@ Page Language="VB" MasterPageFile="~/General/MasterPage.master" AutoEventWireup="false"
-    CodeFile="CommodityItmGroup.aspx.vb" Inherits="Masters_CommodityItmGroup" Title="Untitled Page" %>
+    CodeFile="CommodityItmGroup.aspx.vb" Inherits="Masters_CommodityItmGroup" Title="Commodity Item Group Master" %>
 
 <%@ Register Assembly="DevExpress.Web.v19.2, Version=19.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a"
     Namespace="DevExpress.Web" TagPrefix="dxtc" %>
@@ -34,30 +34,30 @@
         .qtn-app .qsx-hsn-card span.error_msg:empty { display: none; }
         .qtn-app .qsx-hsn-card span.error_msg { display: block; margin-bottom: 8px; text-align: center; font-family: var(--qs-font); font-weight: 600; }
 
-        /* DevExpress grid in steel blue */
+        /* DevExpress grid in the theme blue */
         .qtn-app .qsx-hsn-grid { display: flex; justify-content: center; }
-        .qtn-app .qsx-hsn-grid table[id$="gvwComodity"] { border: 1px solid #d6e2ee !important; border-radius: 10px; overflow: hidden; font-family: var(--qs-font); font-size: 12px; }
+        .qtn-app .qsx-hsn-grid table[id$="gvwComodity"] { border: 1px solid #cfdef7 !important; border-radius: 10px; overflow: hidden; font-family: var(--qs-font); font-size: 12px; }
         .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] {
-            background: #24598c !important; background-image: none !important; color: #fff !important;
-            border-color: #3a6d9e !important; font-family: var(--qs-font); font-size: 12px; font-weight: 600; padding: 8px 10px !important;
+            background: #2563eb !important; background-image: none !important; color: #fff !important;
+            border-color: #5b8def !important; font-family: var(--qs-font); font-size: 12px; font-weight: 600; padding: 8px 10px !important;
         }
         .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] a,
         .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] span { color: #fff !important; }
         .qtn-app .qsx-hsn-grid [class*="dxgvGroupPanel"] {
-            background: #f4f8fd !important; background-image: none !important; color: var(--qs-text-3) !important;
-            border-color: #d6e2ee !important; font-family: var(--qs-font); font-size: 12px;
+            background: #f3f7ff !important; background-image: none !important; color: var(--qs-text-3) !important;
+            border-color: #cfdef7 !important; font-family: var(--qs-font); font-size: 12px;
         }
         .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterRow"] > td { background: #fff !important; border-color: #e3ebf3 !important; padding: 6px 8px !important; }
         .qtn-app .qsx-hsn-grid tr[class*="dxgvDataRow"] > td { background: #fff; border-color: #e3ebf3 !important; padding: 6px 10px !important; }
         .qtn-app .qsx-hsn-grid tr[class*="dxgvDataRow"]:nth-child(even) > td { background: #e8f1fb; }
         .qtn-app .qsx-hsn-grid tr[class*="dxgvDataRow"]:hover > td { background: #dbeafe; }
         .qtn-app .qsx-hsn-grid [class*="dxgvFooter"] td,
-        .qtn-app .qsx-hsn-grid tr[class*="dxgvFooter"] { background: #e8f1fb !important; background-image: none !important; border-color: #d6e2ee !important; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFooter"] { background: #e8f1fb !important; background-image: none !important; border-color: #cfdef7 !important; }
         .qtn-app .qsx-hsn-grid [class*="dxgvFilterBar"] td,
         .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterBar"] { background: #f8fafc !important; background-image: none !important; border-color: #e3ebf3 !important; font-family: var(--qs-font); font-size: 12px; }
-        .qtn-app .qsx-hsn-grid [class*="dxgvFilterBar"] a { color: #24598c !important; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvFilterBar"] a { color: #2563eb !important; }
         .qtn-app .qsx-hsn-grid [class*="dxgvEmptyDataRow"] td { color: var(--qs-text-3); font-family: var(--qs-font); }
-        .qtn-app .qsx-hsn-grid [class*="dxgvCommandColumn"] a { color: #24598c; font-weight: 600; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvCommandColumn"] a { color: #2563eb; font-weight: 600; }
 
         /* DevExpress editors (filter row + edit form): theme box, field fills the cell */
         .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterRow"] > td > table[class*="dxe"],
@@ -82,9 +82,9 @@
         .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:focus-within,
         .qtn-app .qsx-hsn-grid table[class*="dxeMemo"]:focus-within { border-color: var(--qs-accent) !important; box-shadow: var(--qs-focus-ring); }
 
-        /* Dropdown arrow button in steel blue (same as Module Form Property) */
+        /* Dropdown arrow button in the theme blue (same as Module Form Property) */
         .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"] {
-            background: #24598c !important; background-image: none !important; border-color: #1d4e7e !important;
+            background: #2563eb !important; background-image: none !important; border-color: #1d4ed8 !important;
             width: 22px !important; min-width: 22px; max-width: 22px; padding: 0 3px !important;
         }
         /* Only the dropdown arrow (the last button) is kept; the extra blank button cell before it is hidden */
@@ -95,12 +95,12 @@
         .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] > tbody > tr > td:not([class*="dxeButtonEditButton"]) { width: 100% !important; }
         .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] input[class*="dxeEditArea"] { width: 100% !important; min-width: 0; }
         .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"]:hover,
-        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButtonPressed"] { background: #1d4e7e !important; }
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButtonPressed"] { background: #1d4ed8 !important; }
 
         /* Edit / New form: soft panel, theme captions, Update / Cancel as buttons */
         .qtn-app .qsx-hsn-grid tr[class*="dxgvEditFormDisplayRow"] > td,
         .qtn-app .qsx-hsn-grid td[class*="dxgvEditForm"] {
-            background: #f4f8fd !important; background-image: none !important; border-color: #d6e2ee !important; padding: 14px 18px !important;
+            background: #f3f7ff !important; background-image: none !important; border-color: #cfdef7 !important; padding: 14px 18px !important;
         }
         .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCaption"] {
             background: transparent !important; font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600;
@@ -120,17 +120,60 @@
         .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a,
         .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a[class*="dxgvCommandColumnItem"] {
             display: inline-block; margin-left: 8px; padding: 5px 16px; border-radius: 6px;
-            background: #24598c; color: #fff !important; text-decoration: none !important;
+            background: #2563eb; color: #fff !important; text-decoration: none !important;
             font-family: var(--qs-font); font-size: 12px; font-weight: 600;
         }
-        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a:hover { background: #1d4e7e; }
-        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a:last-child { background: #fff; color: #24598c !important; border: 1px solid #24598c; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a:hover { background: #1d4ed8; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a:last-child { background: #fff; color: #2563eb !important; border: 1px solid #2563eb; }
 
         /* Pager */
         .qtn-app .qsx-hsn-grid [class*="dxgvPagerBottomPanel"],
         .qtn-app .qsx-hsn-grid [class*="dxpLite"], .qtn-app .qsx-hsn-grid [class*="dxpControl"] { background: #fff !important; background-image: none !important; font-family: var(--qs-font); font-size: 12px; }
-        .qtn-app .qsx-hsn-grid [class*="dxpCurrentPageNumber"] { background: #24598c !important; color: #fff !important; border-radius: 4px; padding: 1px 6px; }
-        .qtn-app .qsx-hsn-grid [class*="dxpPageNumber"], .qtn-app .qsx-hsn-grid [class*="dxpButton"] { color: #24598c !important; }
+        .qtn-app .qsx-hsn-grid [class*="dxpCurrentPageNumber"] { background: #2563eb !important; color: #fff !important; border-radius: 4px; padding: 1px 6px; }
+        .qtn-app .qsx-hsn-grid [class*="dxpPageNumber"], .qtn-app .qsx-hsn-grid [class*="dxpButton"] { color: #2563eb !important; }
+
+        /* Header filter buttons: plain white arrow instead of the old grey icon */
+        .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] img[class*="HeaderFilter"] { width: 16px !important; height: 16px !important; border-radius: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 12px no-repeat !important; }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] img[class*="HeaderFilter"]:hover,
+        .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] img[class*="HeaderFilterActive"] { background-color: rgba(255, 255, 255, .3) !important; }
+
+        .qtn-app .qsx-hsn-grid [class*="dxp-current"] { background: #2563eb !important; color: #fff !important; border-radius: 4px; }
+
+        /* Row being edited: light blue panel; Update filled, Cancel outlined */
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] > td { background: #f3f7ff !important; border-color: #cfdef7 !important; }
+        /* labels centred on the same line as their values */
+        .qtn-app .qsx-hsn-grid td[class*="dxflCaptionCell"] { vertical-align: middle !important; padding: 0 6px 0 0 !important; }
+        /* labels, name and code box in the same font as the grid rows */
+        .qtn-app .qsx-hsn-grid td[class*="dxflCaptionCell"] :is(span, label),
+        .qtn-app .qsx-hsn-grid td[class*="dxflNestedControlCell"] > span,
+        .qtn-app .qsx-hsn-grid td[class*="dxflNestedControlCell"] input[class*="dxeEditArea"] {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important; font-size: 13px !important; font-weight: 400 !important; line-height: 18px !important;
+        }
+        .qtn-app .qsx-hsn-grid td[class*="dxflCaptionCell"] :is(span, label),
+        .qtn-app .qsx-hsn-grid td[class*="dxflNestedControlCell"] > span { color: #2b2f38 !important; white-space: nowrap; display: block; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a { background: linear-gradient(90deg, #2563eb, #60a5fa) !important; border: 1px solid transparent !important; color: #fff !important; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a:hover { background: linear-gradient(90deg, #1d4ed8, #3b82f6) !important; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Cancel"] { background: #fff !important; border-color: #93b4f8 !important; color: #1d4ed8 !important; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Cancel"] * { color: #1d4ed8 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] table:is([class*="dxeTextBox"], [class*="dxeButtonEdit"]) { background: #0b1220 !important; border-color: #2c3c63 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Cancel"] { background: #0e1626 !important; border-color: #2c3c63 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Cancel"] * { color: #a3aecb !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid table[class*="dxgvEditFormTable"] :is(td, span, label):not(a *):not(#_a) { color: #cbd5ee !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid :is(table, tr, td, div)[class*="dxgvFilterBar"]:not(#_a),
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid [class*="dxgvFilterBar"] :is(table, tr, td):not(#_a) { background: #0e1626 !important; border-color: #223052 !important; }
+        /* dark: Update button and dropdown arrow in navy, like Search on the list pages and the filter row */
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Update"] { background: #172a52 !important; border-color: #35549a !important; color: #e9edf7 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Update"]:hover { background: #1d3a6b !important; border-color: #60a5fa !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] a[data-args*="Cancel"]:hover { border-color: #60a5fa !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"] { background: #1c2946 !important; border-color: #2c3c63 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid tr[class*="dxgvEditForm"] table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"]:hover { background: #1d3a6b !important; }
+        /* opened Commodity Code list: row font; dark colours in dark mode */
+        .qtn-app .qsx-hsn-grid td[class*="dxeListBoxItem"] { font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important; font-size: 13px !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid [class*="dxdd-list"],
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid table[class*="dxeListBox"] { background: #131d31 !important; border-color: #2c3c63 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid td[class*="dxeListBoxItem"]:not(#_a):not(#_b) { background: transparent !important; color: #e9edf7 !important; border-color: transparent !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid td[class*="dxeListBoxItemHover"]:not(#_a):not(#_b) { background: #1c2946 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-hsn-grid td[class*="dxeListBoxItemSelected"]:not(#_a):not(#_b) { background: #1d3a6b !important; color: #fff !important; }
     </style>
 
     <asp:HiddenField ID="hidTaxAreaID" runat="server" />
@@ -183,7 +226,7 @@
                     Width="700px" OnCellEditorInitialize="grid_CellEditorInitialize">
                     <SettingsEditing Mode="EditForm" NewItemRowPosition="Bottom" />
                     <Columns>
-                        <dxwgv:GridViewCommandColumn Caption="Edit" ShowEditButton="true"  VisibleIndex="0" Width="20">
+                        <dxwgv:GridViewCommandColumn Caption="Edit" ShowEditButton="true"  VisibleIndex="0" Width="60">
 
                         </dxwgv:GridViewCommandColumn>
                         <dxwgv:GridViewDataColumn FieldName="CommodityDetailID" Caption="CommodityDetailID"
@@ -207,7 +250,7 @@
                             </CellStyle>
                         </dxwgv:GridViewDataColumn>
                         <dxwgv:GridViewDataComboBoxColumn Width="60" PropertiesComboBox-TextField="Commoditycode"
-                            PropertiesComboBox-ValueField="CommodityID" FieldName="Commoditycode" Caption="ComodityCode"
+                            PropertiesComboBox-ValueField="CommodityID" FieldName="Commoditycode" Caption="Commodity Code"
                             VisibleIndex="1">
                             <PropertiesComboBox EnableSynchronization="False">
                                 <ClientSideEvents EndCallback="OnEndCallback" />

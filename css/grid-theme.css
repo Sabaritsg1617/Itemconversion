@@ -1,0 +1,225 @@
+/* =====================================================================
+   GRID THEME - one look for every grid in the project.
+   Colour = the Purchase Order grid (blue gradient, white text), rounded edges.
+
+   Reaches the pages through @import in stylz.css and GridStyle.css (plus a
+   direct link on the few popups that load neither), so change grid colours
+   HERE, not in the pages.
+
+   - The gradient is painted on the ROW and the cells are transparent, so it
+     runs once across the whole header instead of restarting in every column.
+   - :not(#_a):not(#_b) matches everything; it only raises the specificity so
+     this file beats the older per-page header colours.
+   - Dark theme uses the Purchase Order's dark header strip instead (section 7).
+   ===================================================================== */
+
+:root { --grid-head: linear-gradient(90deg, #2563eb 0%, #3b82f6 60%, #60a5fa 100%); --grid-radius: 10px; }
+
+/* ---- 1. Header and total rows: GridView, DataGrid, IdeaGrid, DevExpress ---- */
+html:not([data-theme="dark"]) :is(
+    tr.grd_head, tr:has(> .grd_head), tr.serh_sub_head, tr.lbl_grid:first-child,
+    tr:has(> th[scope="col"]:not([abbr])), .auto-grid > thead > tr,
+    tr[id*="DXHeadersRow"], tr[class*="dxgvFooter"]
+):not(table.qsx-ordersummary tr):not(#_a):not(#_b) {
+    background: var(--grid-head) !important;
+}
+html:not([data-theme="dark"]) :is(
+    tr.grd_head, tr:has(> .grd_head), tr.serh_sub_head, tr.lbl_grid:first-child,
+    tr:has(> th[scope="col"]:not([abbr])), .auto-grid > thead > tr,
+    tr[id*="DXHeadersRow"], tr[class*="dxgvFooter"]
+):not(table.qsx-ordersummary tr):not(#_a):not(#_b) > :is(td, th) {
+    background: transparent !important;
+    color: #fff !important;
+}
+/* links and captions inside those cells */
+html:not([data-theme="dark"]) :is(tr.grd_head, tr:has(> .grd_head), tr.serh_sub_head, tr:has(> th[scope="col"]:not([abbr])))
+    :not(#_a):not(#_b):is(th a, td > a, .lbl_grid, .lbl_gridHeading, .lbl_chk, th table td) {
+    color: #fff !important;
+}
+
+/* ---- 2. DevExpress headers outside the header row (group panel, column
+        chooser, a header being dragged) are small separate chips ---- */
+html:not([data-theme="dark"]) td[class*="dxgvHeader"]:not([class*="dxgvHeaderPanel"]):not(tr[id*="DXHeadersRow"] > td):not(#_a):not(#_b) {
+    background: var(--grid-head) !important;
+    color: #fff !important;
+    border-radius: 6px;
+}
+html:not([data-theme="dark"]) :is(td[class*="dxgvHeader"], tr[class*="dxgvFooter"] > td) :is(td, a, b, span):not(#_a):not(#_b) {
+    color: #fff !important;
+}
+html:not([data-theme="dark"]) tr[id*="DXHeadersRow"] > td[class*="dxgvHeader"]:not(#_a):not(#_b) {
+    border-color: rgba(255, 255, 255, .25) !important;
+}
+
+/* ---- 3. Customer / Supplier / Executive popups: one header cell ---- */
+html:not([data-theme="dark"]) td.dbgridhead:not(#_a):not(#_b) {
+    background: var(--grid-head) !important;
+    color: #fff !important;
+}
+td.dbgridhead { border-radius: var(--grid-radius) var(--grid-radius) 0 0; }
+
+/* ---- 4. Scrolling lists: the header stays in view as one row ---- */
+html:not([data-theme="dark"]) :is(.srch table.srch-grid tr.grd_head, .auto-grid > thead > tr, .auto-grid tr.grd_head, .ugr-gridwrap tr.lbl_grid:first-child):not(#_a):not(#_b) {
+    position: sticky; top: 0; z-index: 3;
+}
+html:not([data-theme="dark"]) :is(.srch table.srch-grid tr.grd_head, .auto-grid > thead > tr, .auto-grid tr.grd_head, .ugr-gridwrap tr.lbl_grid:first-child):not(#_a):not(#_b) > :is(td, th) {
+    position: static;
+}
+
+/* ---- 5. Rounded edges ---- */
+[class*="dxgvControl"]:not(#_a):not(#_b) {
+    border-radius: var(--grid-radius) !important;
+    overflow: hidden !important;
+}
+table:has(> :is(tbody, thead) > :is(tr.grd_head, tr.serh_sub_head, tr.lbl_grid:first-child, tr:has(> .grd_head), tr:has(> th[scope="col"]:not([abbr])))):not(.qsx-ordersummary):not(#_a):not(#_b) {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border-radius: var(--grid-radius) !important;
+}
+/* Cut the corners of the first and last ROW rather than clipping the table:
+   clipping the table would cut off the item-search list that opens inside a
+   grid. Rows holding inputs are left alone for the same reason. */
+:is(tr.grd_head, tr.serh_sub_head, tr.lbl_grid, tr:has(> .grd_head), tr:has(> th[scope="col"]:not([abbr]))):first-child:not(table.qsx-ordersummary tr):not(:has(select, textarea, input[type="text"])) {
+    clip-path: inset(0 round var(--grid-radius) var(--grid-radius) 0 0);
+}
+table:has(> :is(tbody, thead) > :is(tr.grd_head, tr.serh_sub_head, tr.lbl_grid:first-child, tr:has(> .grd_head), tr:has(> th[scope="col"]:not([abbr])))):not(.qsx-ordersummary) > tbody:last-child > tr:last-child:not(:first-child):not(:has(select, textarea, input[type="text"])) {
+    clip-path: inset(0 round 0 0 var(--grid-radius) var(--grid-radius));
+}
+.srch-gridwrap, .ugr-gridwrap { border-radius: var(--grid-radius); }
+
+/* ---- 6. Older grids: light lines instead of the browser's black ones.
+        :where() keeps this weak, so any page's own borders still win. ---- */
+:where(table[rules="all"]:has(> :is(tbody, thead) > :is(tr.grd_head, tr.serh_sub_head, tr.lbl_grid:first-child, tr:has(> .grd_head), tr:has(> th[scope="col"]:not([abbr]))))) {
+    border: 1px solid rgba(96, 130, 180, .35);
+}
+:where(table[rules="all"]:has(> :is(tbody, thead) > :is(tr.grd_head, tr.serh_sub_head, tr.lbl_grid:first-child, tr:has(> .grd_head), tr:has(> th[scope="col"]:not([abbr])))) > * > tr > :is(td, th)) {
+    border: 0 solid rgba(96, 130, 180, .3);
+    border-bottom-width: 1px;
+}
+
+/* ---- 7. Dark theme: the Purchase Order grid's dark header strip, on every grid
+        of the redesigned forms. Search lists and the scrolling grids keep their
+        own dark header because their cells, not the row, stay in view. ---- */
+html[data-theme="dark"] { --grid-head: #131d31; }
+html[data-theme="dark"] .qsx-page :is(tr.grd_head, tr:has(> .grd_head), tr.lbl_grid:first-child, tr:has(> th[scope="col"]:not([abbr]))):not(:is(.srch, .auto-grid, .ugr-gridwrap, .qsx-ordersummary) tr):not(#_a):not(#_b) {
+    background: #131d31 !important;
+}
+html[data-theme="dark"] .qsx-page :is(tr.grd_head, tr:has(> .grd_head), tr.lbl_grid:first-child, tr:has(> th[scope="col"]:not([abbr]))):not(:is(.srch, .auto-grid, .ugr-gridwrap, .qsx-ordersummary) tr):not(#_a):not(#_b) > :is(td, th) {
+    background: transparent !important;
+    color: #6b789b !important;
+    border-color: #223052 !important;
+}
+html[data-theme="dark"] .qsx-page :is(tr.grd_head, tr:has(> .grd_head)):not(:is(.srch, .auto-grid, .ugr-gridwrap) tr):not(#_a):not(#_b) > :is(td, th) td {
+    background: transparent !important;
+    color: #6b789b !important;
+}
+html[data-theme="dark"] .qsx-page table:has(> :is(tbody, thead) > :is(tr.grd_head, tr:has(> .grd_head))):not(.qsx-ordersummary):not(#_a):not(#_b) {
+    border-color: #223052 !important;
+}
+
+/* ---- 8. Dark theme: DevExpress report grids, in the Purchase Order's dark colours.
+        #0e1626 / #111a2c rows, #131d31 strips, #223052 lines, #e9edf7 text. ---- */
+html[data-theme="dark"] .qsx-page :is([class*="dxgvControl"], [class*="dxgvTable"]):not(#_a):not(#_b) {
+    background: #0e1626 !important; border-color: #223052 !important; color: #e9edf7 !important;
+}
+/* headings (in the header row, the group panel and the column chooser) */
+html[data-theme="dark"] :is(.qsx-page, [id*="_custwindow" i]) td[class*="dxgvHeader"]:not([class*="dxgvHeaderPanel"]):not(#_a):not(#_b) {
+    background: #131d31 !important; color: #6b789b !important; border-color: #223052 !important;
+}
+html[data-theme="dark"] :is(.qsx-page, [id*="_custwindow" i]) td[class*="dxgvHeader"] :is(td, a, b, span):not(#_a):not(#_b) {
+    background-color: transparent !important; color: #6b789b !important;
+}
+/* rows */
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvDataRow"], [class*="dxgvEmptyDataRow"], [class*="dxgvDetailRow"], [class*="dxgvEditForm"], [class*="dxgvInlineEditRow"]):not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvDataRow"], [class*="dxgvEmptyDataRow"], [class*="dxgvDetailRow"], [class*="dxgvEditForm"], [class*="dxgvInlineEditRow"]):not(#_a):not(#_b) > td {
+    background: #111a2c !important; color: #e9edf7 !important; border-color: #223052 !important;
+}
+html[data-theme="dark"] .qsx-page tr[class*="dxgvDataRowAlt"]:not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page tr[class*="dxgvDataRowAlt"]:not(#_a):not(#_b) > td { background: #0e1626 !important; }
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvDataRow"]:hover, [class*="dxgvDataRowHover"]):not(#_a):not(#_b) > td { background: #16223b !important; }
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvFocusedRow"], [class*="dxgvSelectedRow"]):not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvFocusedRow"], [class*="dxgvSelectedRow"]):not(#_a):not(#_b) > td { background: #1d3a6b !important; color: #fff !important; }
+html[data-theme="dark"] .qsx-page tr[class*="dxgvDataRow"] a:not([class*="dxbButton"]):not(#_a):not(#_b) { color: #7db0ff !important; }
+/* group rows, totals */
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvGroupRow"], [class*="dxgvFooter"], [class*="dxgvGroupFooter"]):not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page tr:is([class*="dxgvGroupRow"], [class*="dxgvFooter"], [class*="dxgvGroupFooter"]):not(#_a):not(#_b) > td {
+    background: #131d31 !important; color: #e9edf7 !important; border-color: #223052 !important;
+}
+/* strips round the rows: group panel, filter bar, pager, status bar */
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] :is([class*="dxgvGroupPanel"], [class*="dxgvFilterBar"], [class*="dxgvPagerBottomPanel"], [class*="dxgvPagerTopPanel"], [class*="dxgvStatusBar"], [class*="dxgvHeaderPanel"], [class*="dxgvTitlePanel"]):not(#_a):not(#_b) {
+    background: #0e1626 !important; color: #a3aecb !important; border-color: #223052 !important;
+}
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] [class*="dxgvFilterBar"] :is(a, span, td):not(#_a):not(#_b) { color: #7db0ff !important; }
+/* the empty strip beside the headings when the rows scroll */
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] :is([class*="dxgvHSDC"], [class*="dxgvCSD"], [class*="dxgvFSDC"]):not(#_a):not(#_b) { background: #0e1626 !important; border-color: #223052 !important; }
+/* page buttons */
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] [class*="dxpLite"]:not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] :is([class*="dxp-num"], [class*="dxp-button"], [class*="dxp-summary"], [class*="dxp-ellip"]):not(#_a):not(#_b) {
+    background-color: transparent !important; color: #a3aecb !important; border-color: #2c3c63 !important;
+}
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] [class*="dxp-current"]:not(#_a):not(#_b) { background: #2563eb !important; color: #fff !important; border-color: #2563eb !important; }
+/* filter boxes under the headings */
+html[data-theme="dark"] .qsx-page tr[class*="dxgvFilterRow"]:not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page tr[class*="dxgvFilterRow"]:not(#_a):not(#_b) > td { background: #131d31 !important; border-color: #223052 !important; }
+html[data-theme="dark"] .qsx-page tr[class*="dxgvFilterRow"] :is(table[class*="dxeTextBox"], table[class*="dxeButtonEdit"]):not(#_a):not(#_b) { background: #0b1220 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] .qsx-page tr[class*="dxgvFilterRow"] :is(table[class*="dxeTextBox"], table[class*="dxeButtonEdit"]) td:not([class*="dxeButton"]):not(#_a):not(#_b) { background: transparent !important; }
+html[data-theme="dark"] .qsx-page tr[class*="dxgvFilterRow"] td[class*="dxeButton"]:not(#_a):not(#_b) { background-color: #1c2946 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] .qsx-page .qfu-grid tr[class*="dxgvFilterRow"] table[class*="dxeButtonEdit"] td[class*="dxeButton"]:not(#_a):not(#_b) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237db0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") !important;
+}
+html[data-theme="dark"] .qsx-page tr[class*="dxgvFilterRow"] input:not(#_a):not(#_b) { background: #0b1220 !important; color: #e9edf7 !important; border-color: #2c3c63 !important; }
+/* buttons above the grid */
+html[data-theme="dark"] .qsx-page .qrg-gridtools [class*="dxbButton"]:not(#_a):not(#_b) { background: #131d31 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] .qsx-page .qrg-gridtools [class*="dxbButton"]:not(#_a):not(#_b),
+html[data-theme="dark"] .qsx-page .qrg-gridtools [class*="dxbButton"] *:not(#_a):not(#_b) { color: #7db0ff !important; }
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] ::-webkit-scrollbar-track { background: #0e1626; }
+html[data-theme="dark"] .qsx-page [class*="dxgvControl"] ::-webkit-scrollbar-thumb { background: #2c3c63; border-color: #0e1626; }
+
+/* popups opened from a grid: column chooser, filter builder, heading filter list, calendar */
+html[data-theme="dark"] :is([id*="_custwindow" i], [id*="_DXPFCForm_PW"], [id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]):is([class*="dxpcLite"], .dxpclW):not(#_a):not(#_b),
+html[data-theme="dark"] :is([id*="_custwindow" i], [id*="_DXPFCForm_PW"], [id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]) :is(.dxpc-mainDiv, .dxpc-content, .dxpc-contentWrapper, .dxpc-footer, [class*="dxgvFilterBuilder"], [class*="dxgvHFDRP"], [class*="ButtonPanel"], table[class*="dxeListBox"], div[class*="dxeListBox"], table[class*="dxeCalendar"], td[class*="dxeCalendarDay"], td[class*="dxeCalendarWeekNumber"], td[class*="dxeCalendarFooter"]):not([class*="Selected"]):not(#_a):not(#_b) {
+    background: #0e1626 !important; color: #e9edf7 !important; border-color: #2c3c63 !important;
+}
+html[data-theme="dark"] :is([id*="_custwindow" i], [id*="_DXPFCForm_PW"]) .dxpc-header:not(#_a):not(#_b),
+html[data-theme="dark"] [id*="_DXFREditor"][id*="_DDD"] td[class*="dxeCalendarHeader"]:not(#_a):not(#_b) { background: #131d31 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] :is([id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]) [class*="dxeListBoxItem"]:not([class*="Selected"]):not([class*="Hover"]):not(#_a):not(#_b) { background: #0e1626 !important; color: #e9edf7 !important; }
+html[data-theme="dark"] :is([id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]) :is([class*="dxeListBoxItemHover"], td[class*="dxeCalendarDay"]:not([class*="DayHeader"]):not([class*="Selected"]):hover):not(#_a):not(#_b) { background: #16223b !important; color: #e9edf7 !important; }
+html[data-theme="dark"] :is([id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]) :is([class*="dxeListBoxItemSelected"], td[class*="dxeCalendarSelected"]):not(#_a):not(#_b) { background: #2563eb !important; color: #fff !important; }
+html[data-theme="dark"] [id*="_DXFREditor"][id*="_DDD"] table[class*="dxeCalendar"] td:is([class*="dxeCalendarOtherMonth"], [class*="dxeCalendarWeekNumber"]):not([class*="Selected"]):not(#_a):not(#_b) { color: #56638a !important; }
+html[data-theme="dark"] [id*="_DXFREditor"][id*="_DDD"] td[class*="dxeCalendarWeekend"]:not([class*="Selected"]):not([class*="OtherMonth"]):not(#_a):not(#_b) { color: #fb923c !important; }
+html[data-theme="dark"] [id*="_DXFREditor"][id*="_DDD"] td:is([class*="Month"], [class*="Year"], [class*="Decade"], [class*="Century"], [class*="FastNav"]):not([class*="Header"]):not([class*="Footer"]):not([class*="Selected"]):not([class*="dxeCalendarDay"]):not(#_a):not(#_b) { background: #131d31 !important; color: #e9edf7 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] :is([id*="_DXPFCForm_PW"], [id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]) [class*="dxbButton"]:not([id$="FCOKBTN"]):not(#_a):not(#_b) { background: #131d31 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] :is([id*="_DXPFCForm_PW"], [id*="_DXHFP_PW"], [id*="_DXFREditor"][id*="_DDD"]) [class*="dxbButton"] *:not(#_a):not(#_b) { color: #e9edf7 !important; }
+html[data-theme="dark"] :is([id*="_DXPFCForm_PW"], [id*="_DXHFP_PW"]) :is(input[type="text"], table[class*="dxeTextBox"], table[class*="dxeButtonEdit"]):not(#_a):not(#_b) { background: #0b1220 !important; color: #e9edf7 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] [id*="_DXPFCForm_PW"] .dxfc-tree a:not([class*="dxfcGroupType"]):not(#_a):not(#_b) { color: #7db0ff !important; background: transparent !important; }
+html[data-theme="dark"] [id*="_DXPFCForm_DXPFC_"] .dxm-popup:not(#_a):not(#_b) { background: #0e1626 !important; border-color: #2c3c63 !important; color: #e9edf7 !important; }
+html[data-theme="dark"] [id*="_DXPFCForm_DXPFC_"] .dxm-popup :is(.dxm-item, a, span):not(#_a):not(#_b) { color: #e9edf7 !important; }
+html[data-theme="dark"] [id*="_DXPFCForm_DXPFC_"] .dxm-hovered:not(#_a):not(#_b) { background: #16223b !important; }
+
+/* ---- 9. Property / attribute entry lists (Customer, Form, Item, Ledger): a plain
+        table whose first row is the header. The side panel's own small titles
+        (Max Length / Precision / Values) also use .lblmsg1 and are left alone. ---- */
+#qsxIABody td[width="75%"] > table > tbody > tr:first-child:not(#_a):not(#_b) {
+    background: var(--grid-head) !important;
+    clip-path: inset(0 round 8px);
+}
+#qsxIABody td[width="75%"] > table > tbody > tr:first-child:not(#_a):not(#_b) > td.lblmsg1 {
+    background: transparent !important; color: #fff !important;
+}
+html[data-theme="dark"] #qsxIABody td[width="75%"] > table > tbody > tr:first-child:not(#_a):not(#_b) > td.lblmsg1 { color: #6b789b !important; }
+/* dark: the pages' light row stripes, dim numbers and light side panel */
+html[data-theme="dark"] #qsxIABody td[width="75%"] tr:has(> td.lblmsg_sno):not(#_a):not(#_b) > td { background: transparent !important; }
+html[data-theme="dark"] #qsxIABody td[width="75%"] tr:has(> td.lblmsg_sno):nth-child(4n+3):not(#_a):not(#_b) > td { background: #111a2c !important; }
+html[data-theme="dark"] #qsxIABody td.lblmsg_sno:not(#_a):not(#_b) { color: #e9edf7 !important; }
+html[data-theme="dark"] #qsxIABody :is(#maxlength, #precision, #values) { background: #111a2c !important; border-color: #223052 !important; }
+html[data-theme="dark"] #qsxIABody :is(#maxlength, #precision, #values) td.lblmsg1 { color: #60a5fa !important; }
+/* saved rows (the scripts mark them "cyan") and the row being edited ("yellow"):
+   tints of the grid's blue. The scripts read their own inline colour, not this. */
+#qsxIABody :is(input, select)[style*="cyan" i]:not(#_a):not(#_b) { background: #e3edff !important; border-color: #93b4f8 !important; color: #1e3a8a !important; }
+#qsxIABody :is(input, select)[style*="yellow" i]:not(#_a):not(#_b) { background: #f3f7ff !important; border-color: #93b4f8 !important; color: #1e3a8a !important; box-shadow: 0 0 0 2px rgba(37, 99, 235, .08) !important; }
+html:not([data-theme="dark"]) #qsxIABody :is(#maxlength, #precision, #values):not(#_a) { background: #eef4ff !important; border-color: #bfd3f6 !important; }
+html:not([data-theme="dark"]) #qsxIABody :is(#maxlength, #precision, #values) td.lblmsg1:not(#_a) { color: #2563eb !important; }
+html[data-theme="dark"] #qsxIABody :is(input, select)[style*="cyan" i]:not(#_a):not(#_b) { background: #172a52 !important; border-color: #35549a !important; color: #e9edf7 !important; }
+html[data-theme="dark"] #qsxIABody :is(input, select)[style*="yellow" i]:not(#_a):not(#_b) { background: #1d3a6b !important; border-color: #60a5fa !important; color: #fff !important; }
+/* the opened list stays white; it would otherwise take the box's tint */
+html:not([data-theme="dark"]) #qsxIABody select:not(#_a):not(#_b) option { background: #fff !important; color: #1e293b !important; }

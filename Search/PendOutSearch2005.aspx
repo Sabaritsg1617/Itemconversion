@@ -23,7 +23,7 @@
 <head>
     <title><%=Session("companynm")%></title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="../css/stylz.css?v=5" rel="stylesheet" type="text/css" />
+    <link href="../css/stylz.css?v=6" rel="stylesheet" type="text/css" />
     <link href="../css/psi-redesign.css?v=10" rel="stylesheet" type="text/css" />
     <link href="../css/SearchStyle.css" rel="stylesheet" type="text/css" />
     <link href="../css/GridStyle.css" rel="stylesheet" type="text/css" />

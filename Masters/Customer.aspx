@@ -13,7 +13,7 @@
 <%@ Register Assembly="System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Namespace="System.Web.UI" TagPrefix="cc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
 
-    <script language='JavaScript' src="../js/Customer.js?v=6.9.1" type='text/javascript'></script>
+    <script language='JavaScript' src="../js/Customer.js?v=6.9.4" type='text/javascript'></script>
 
     <script language='JavaScript' src="../js/ideavalidation.js" type='text/javascript'></script>
 
@@ -102,7 +102,7 @@
         .qtn-app .qsx-cust-card .lblchkbox label, .qtn-app .qsx-cust-card .lbl_chk label {
             font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
         }
-        .qtn-app .qsx-cust-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+        .qtn-app .qsx-cust-card input[type="checkbox"] { accent-color: #2563eb; vertical-align: middle; }  /* same blue as the grid header */
         .qtn-app .qsx-cust-card table[width="500"] > tbody > tr > td,
         .qtn-app .qsx-cust-card table[width="400"] > tbody > tr > td { padding-top: 3px; padding-bottom: 3px; }
 
@@ -153,6 +153,28 @@
         }
         .qtn-app .qsx-cust-card .grd_content > td { background: #fff; }
         .qtn-app .qsx-cust-card .grd_altcolrs > td { background: #e8f1fb; }
+        /* rounded edges: this grid's header row holds the entry boxes, so the shared
+           rounding in grid-theme.css skips it - clip the table itself instead */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] table[id$="GV_IdeaGrid"] { overflow: hidden !important; }
+        /* light border around the grid and between the saved rows (no lines between columns) */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] table[id$="GV_IdeaGrid"] { border: 1px solid #cfdef7 !important; }
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] table[id$="GV_IdeaGrid"] > tbody > tr:is(.grd_content, .grd_altcolrs) > td {
+            border: 0 solid rgba(37, 99, 235, .15) !important; border-top-width: 1px !important;
+        }
+        /* a little space between the columns, like Purchase Order */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] table[id$="GV_IdeaGrid"] > tbody > tr > th,
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] table[id$="GV_IdeaGrid"] > tbody > tr > td { padding: 4px 5px !important; }
+        /* Designation is a search box inside its own small table: without this, that table's
+           cells show the old dark blue behind the box's rounded corners */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] .grd_head td td,
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] .grd_head th td { background: transparent !important; }
+        /* Inform Management: wide enough to read "Select" (the grid XML sets 60px) */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] select[id*="dd_InformMgmt"] { width: 100px !important; }
+        /* and between Add / Clear and the grid */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] td[valign="bottom"] > table > tbody > tr > td { padding-bottom: 8px !important; }
+        /* Add / Update / Clear: 3px taller than their natural height (17px) */
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] td[valign="bottom"] .btnusrctrl,
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] td[valign="bottom"] .btnusrctrl_focus { height: 20px !important; padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box; }
         /* Registration / Approval Details grid */
         .qtn-app .qsx-cust-card { --qsx-cust-cols: 100px 160px 66px 160px; }
         .qtn-app .qsx-cust-reg { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 48px; align-items: start; padding: 0; }
@@ -200,6 +222,9 @@
         /* GST Bill Type / Ledger Group: inline Height="20" -> same height as Branch / Country */
         .qtn-app .qsx-cr-c select[id$="DDLGSTBillType"], .qtn-app .qsx-cr-c select[id$="DDLLedgerGroup"], .qtn-app .qsx-cr-c select[id$="DDLKindAttention"] { height: 26px !important; }
         .qtn-app .qsx-cr-c select[id$="DDLKindAttention"] { width: 140px !important; }
+        /* Ideatec Incharge and Designation search lists: same font and row spacing as the Ledger Group list */
+        .qtn-app .qsx-cust-card select[id$="lstitems"] { font-family: var(--qs-font) !important; font-size: var(--qs-fs-sm) !important; color: var(--qs-text); padding: 0; }
+        .qtn-app .qsx-cust-card select[id$="lstitems"] option { padding: 4px 12px; font-weight: normal; text-align: left; }
         /* a little space between Kind Attention (last row) and the bottom of the form */
         .qtn-app .qsx-cr-c:has(select[id$="DDLKindAttention"]),
         .qtn-app .qsx-cr-c:has(select[id$="DDLKindAttention"]) ~ * { margin-bottom: 16px; }
@@ -250,12 +275,13 @@
             width: 516px !important; margin: 18px 0 0 15px !important; border-collapse: separate; border-spacing: 0;  /* left edge unchanged, right edge extended */
         }
         .qtn-app .qsx-cust-card td.subhead_item {
-            background: #24598c !important; background-image: none !important; color: #fff !important;
+            background: var(--grid-head, #2563eb) !important; color: #fff !important;  /* grid gradient, from grid-theme.css */
             font-family: var(--qs-font); font-size: 12px !important; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
             padding: 8px 14px !important; border: 0 !important; border-radius: 10px 10px 0 0; height: auto !important;
         }
         .qtn-app .qsx-cust-card table#TABLE1 {
-            width: 100% !important; border: 1px solid #d6e2ee !important; border-top: 0 !important; border-radius: 0 0 10px 10px;
+            width: 100% !important; border: 1px solid #cfdef7 !important; border-top: 0 !important; border-radius: 0 0 10px 10px;
+            border-collapse: separate !important; border-spacing: 0;  /* collapsed borders ignore the rounded corners */
             background: #fff; min-height: 220px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
         }
         .qtn-app .qsx-cust-card table#TABLE1 > tbody > tr > td { padding: 14px 10px !important; vertical-align: top; }
@@ -274,6 +300,108 @@
         .qtn-app .qsx-cust-card div[id*="_pnlProperty"] input.txtbox { width: 200px !important; max-width: 200px !important; height: 26px; box-sizing: border-box; margin: 0; }
         .qtn-app .qsx-cust-card div[id*="_pnlProperty"] .lbl_property { font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 700; color: var(--qs-text); text-transform: uppercase; }
         .qtn-app .qsx-cust-card div[id*="_pnlProperty"] .lbl_property1 { font-family: var(--qs-font); color: var(--qs-text-label); }
+
+        /* -- WIDE FRAME: the tabs fill the card and every section uses the same two halves
+           (Communication | Customer Match, Registration | Approval). The old markup has
+           fixed 900 / 500 / 400px tables, so those are stretched here. -- */
+        .qtn-app .qsx-cust-card { --qsx-cust-cols: 110px minmax(0, 1fr) 76px minmax(0, 1fr); }
+        .qtn-app table.qsx-cust-main table[width="900"] { width: 100% !important; }
+        .qtn-app .qsx-cust-card table[width="900"]:has(> tbody > tr > td[width="500"]),
+        .qtn-app .qsx-cust-card table[width="900"]:has(> tbody > tr > td[width="500"]) > tbody { display: block; width: 100%; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td { display: block; width: auto; min-width: 0; padding-left: 0 !important; }
+        /* left half: Name row and Communication Details share the same columns */
+        .qtn-app .qsx-cust-card td[width="500"] > .qs-card > .qs-card__body > table,
+        .qtn-app .qsx-cust-card td[width="500"] > .qs-card > .qs-card__body > table > tbody { display: block; width: 100% !important; }
+        .qtn-app .qsx-cust-card td[width="500"] > .qs-card > .qs-card__body > table > tbody > tr:not(:has(+ tr .qsx-cust-comm)) { display: block; }
+        .qtn-app .qsx-cust-card td[width="500"] > .qs-card > .qs-card__body > table > tbody > tr > td { display: block; width: auto; }
+        .qtn-app .qsx-cust-card td[width="500"] > .qs-card > .qs-card__body > table > tbody > tr:has(input[id$="txtName"]) { display: grid; grid-template-columns: 110px minmax(0, 1fr) 80px auto; column-gap: 10px; align-items: center; }
+        .qtn-app .qsx-cust-card tr:has(> td > input[id$="txtName"]) > td.lbl { padding-right: 0 !important; }
+        .qtn-app .qsx-cust-card tr:has(> td > input[id$="txtName"]) > td:last-child:not(:has(input)) { display: none; }
+        .qtn-app .qsx-cust-card input[id$="txtName"], .qtn-app .qsx-cust-card input[id$="txtCustomerId"] { width: 100% !important; box-sizing: border-box; }
+        .qtn-app .qsx-cust-comm tr:has(> td.lbl) { width: 100%; column-gap: 10px; }
+        /* right half: Customer Match (list 20px wider than its box, so the box shows its scroll bars) */
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="500"] { grid-column: 1; grid-row: 1; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="400"][valign="top"] { grid-column: 2; grid-row: 1; padding-left: 0 !important; }
+        .qtn-app .qsx-cust-card td[width="400"] > .qs-card > .qs-card__body > table[width="400"], .qtn-app .qsx-cust-card div[id$="Panel4"] { width: 100% !important; }
+        .qtn-app .qsx-cust-card select[id$="CustListBox"] { width: calc(100% + 20px) !important; }
+        /* customer photo: sits at the right of that half, only when there is one */
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="100"] { grid-column: 2; grid-row: 1; justify-self: end; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="100"]:not(:has(.show-image)) { display: none; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="100"] .show-image) > td[width="400"] { padding-right: 110px !important; }
+        /* Contact Details: full width; the boxes grow with the window */
+        .qtn-app .qsx-cust-card div[id$="UpdatePanelSecond"] > table { width: 100%; border-spacing: 0; }
+        .qtn-app .qsx-cust-card div[id$="UpdatePanelSecond"] > table > tbody > tr > td { padding: 0; }
+        .qtn-app .qsx-cust-card { --qsx-grow: clamp(0px, 100vw - 1290px, 330px); }
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] select[id*="dd_Title"]:not([id*="_ID"]) { width: 80px !important; }
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] :is(input[id*="txt_ContactName"], input[id*="txt_eMail"]) { width: calc(150px + var(--qsx-grow) * .28) !important; }
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] input[id*="txt_Phone"] { width: calc(150px + var(--qsx-grow) * .2) !important; }
+        .qtn-app .qsx-cust-card [id*="THIRDLEVEL"] :is(input[id$="txtsearch"], select[id$="lstitems"]) { width: calc(140px + var(--qsx-grow) * .2) !important; }
+        /* Registration | Approval */
+        .qtn-app .qsx-cust-reg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .qtn-app .qsx-cr-grid:not(.qsx-cr-grid2) { grid-template-columns: var(--qsx-cust-cols); }
+        .qtn-app .qsx-cr-pair { max-width: none; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-c { max-width: 360px; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-c input[type="text"] { width: 100% !important; max-width: 360px !important; flex: 1 1 auto; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-c :is(input[id$="txtsearch"], select[id$="lstitems"]) { width: 360px !important; max-width: 360px !important; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-c input[id$="txtApprovedDate"] { width: auto !important; min-width: 0; max-width: none !important; flex: 1 1 0; }
+        .qtn-app .qsx-cust-apcol div[id$="pnlGSTNo"] { width: 360px !important; max-width: 360px; }
+        .qtn-app .qsx-cust-apcol select[id$="GSTINListBox"] { width: 380px !important; }
+        /* Customer Property Details: centred in the wider frame */
+        .qtn-app .qsx-cust-card table[width="500"][cssclass] { margin-left: auto; margin-right: auto; }
+        /* narrow windows: one section under the other */
+        @media (max-width: 1100px) {
+            .qtn-app .qsx-cust-reg, .qtn-app .qsx-cust-card tr:has(> td[width="500"]) { grid-template-columns: minmax(0, 1fr); }
+            .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="400"][valign="top"], .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="100"] { grid-column: 1; grid-row: auto; justify-self: stretch; }
+            .qtn-app .qsx-cust-card tr:has(> td[width="100"] .show-image) > td[width="400"] { padding-right: 0 !important; }
+        }
+        /* -- SEPARATE PANELS: every section is its own card with a blue title bar, like
+           Purchase Order. The outer card and the tab frame only hold them, so both are
+           made invisible. (:not(#_a) raises the specificity over psi-redesign.css.) -- */
+        .qtn-app .qsx-cust-card:not(#_a) { max-width: none; background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .qtn-app .qsx-cust-card > .qs-section-hd { display: none; }
+        .qtn-app .qsx-cust-card:not(#_a) > .qs-card__body { padding: 0; }
+        html body .qsx-page .qsx-cust-card .ajax__tab_body:not(#_a) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .qtn-app .qsx-cust-panel { margin: 0; box-sizing: border-box; text-align: left; }
+        .qtn-app .qsx-cust-panel > .qs-card__body { padding: 14px 16px; }
+        .qtn-app .qsx-cust-panel:focus-within { position: relative; z-index: 45; }  /* its search lists open over the next panel */
+        /* 14px between panels, both ways; panels side by side are equally tall */
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) { column-gap: 14px; align-items: stretch; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) .qsx-cust-panel { height: 100%; }
+        .qtn-app .qsx-cust-reg { gap: 14px; align-items: stretch; }
+        .qtn-app .qsx-cust-card table[width="900"][cssclass] > tbody > tr > td[height]:only-child { height: 14px; padding: 0; line-height: 0; font-size: 0; }
+        /* the title bars replace the old headings and their spacer rows */
+        .qtn-app .qsx-cust-comm tr:has(td.subhead_communication) { display: none !important; }
+        .qtn-app .qsx-cust-card :is(td[width="500"], td[width="400"]) .qs-card__body > table > tbody > tr:has(> td[height]:only-child),
+        .qtn-app .qsx-cust-card td[width="400"] .qs-card__body > table > tbody > tr:has(> td.lbl_chk) { display: none !important; }
+        .qtn-app .qsx-cust-contact .lbl_gridHeading { display: none; }
+        .qtn-app .qsx-cust-card tr:has(> td > input[id$="txtName"]) { margin-bottom: 8px; }
+        .qtn-app .qsx-cust-comm tr:has(> td.lbl):last-child { margin-bottom: 0; }
+        .qtn-app .qsx-cust-card div[id$="Panel4"], .qtn-app .qsx-cust-card select[id$="CustListBox"] { height: 230px !important; }
+        /* no approval rights: the script hides the approval fields, leaving Incharge and GST match */
+        .qtn-app .qsx-cust-apcol .qsx-ap-t2, .qtn-app .qsx-cust-apcol:has(div[id$="PanelApproval"][style*="none"]) .qsx-ap-t1 { display: none; }
+        .qtn-app .qsx-cust-apcol:has(div[id$="PanelApproval"][style*="none"]) .qsx-ap-t2 { display: inline; }
+        /* photo inside the Customer Match panel */
+        .qtn-app .qsx-cust-card tr:has(> td[width="500"]) > td[width="100"] { padding: 42px 14px 0 0; z-index: 1; }
+        .qtn-app .qsx-cust-card td[width="100"] td[style*="padding-top: 35px"] { padding-top: 0 !important; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="100"] .show-image) > td[width="400"] { padding-right: 0 !important; }
+        .qtn-app .qsx-cust-card tr:has(> td[width="100"] .show-image) > td[width="400"] .qs-card__body { padding-right: 116px; }
+        @media (max-width: 1100px) { .qtn-app .qsx-cust-card tr:has(> td[width="500"]) { row-gap: 14px; } }
+        /* -- Customer Property Details: full width, two properties per row --
+           Reset shows the tabs again as a table-cell, which shrank them to their contents. */
+        .qtn-app .qsx-cust-card .ajax__tab_xp[style*="table-cell"] { display: block !important; }
+        .qtn-app .qsx-cust-card table[width="500"][cssclass], .qtn-app .qsx-cust-card table[width="470"][cssclass] { width: 100% !important; }
+        .qtn-app .qsx-cust-card table[width="500"][cssclass] > tbody > tr > td[width="30"] { display: none; }
+        .qtn-app .qsx-cust-card table[width="470"][cssclass] > tbody > tr:has(> td.lbl) { display: flex; justify-content: center; align-items: center; }  /* property group: centred */
+        .qtn-app .qsx-cust-card table[width="470"][cssclass] table:has(> tbody > tr > td.subhead_item) { width: 100% !important; margin: 14px 0 0 !important; }
+        .qtn-app .qsx-cust-card table#TABLE1 > tbody > tr > td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 6px; align-content: start; }
+        .qtn-app .qsx-cust-card table#TABLE1 div[id*="pnlspace"] { display: none !important; }
+        html[data-theme="dark"] .qtn-app .qsx-cust-card table#TABLE1:not(#_a) { border-color: #223052 !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(3) { width: auto !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(4) { width: 80px !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] :is(select.txtbox, input.txtbox) { width: 100% !important; max-width: none !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] td:nth-child(3) > div[style*="table-cell"] { display: block !important; }
+        @media (max-width: 1100px) { .qtn-app .qsx-cust-card table#TABLE1 > tbody > tr > td { grid-template-columns: minmax(0, 1fr); } }
     </style>
 
     <br />
@@ -373,7 +501,7 @@
                                                                     <td>
                                                                         <table border="0" cellpadding="0" cellspacing="0" width="900">
                                                                             <tr>
-                                                                                <td width="500" valign="top">
+                                                                                <td width="500" valign="top"><div class="qs-card qsx-cust-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Communication Details</div><div class="qs-card__body">
                                                                                     <table border="0" cellpadding="0" cellspacing="0" width="500">
                                                                                         <tr>
                                                                                             <td height="20"></td>
@@ -405,8 +533,8 @@
                                                                                             </td>
                                                                                         </tr>
                                                                                     </table>
-                                                                                </td>
-                                                                                <td width="400" valign="top">
+                                                                                </div></div></td>
+                                                                                <td width="400" valign="top"><div class="qs-card qsx-cust-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Customer Match</div><div class="qs-card__body">
                                                                                     <table border="0" cellpadding="0" cellspacing="0" width="400">
                                                                                         <tr>
                                                                                             <td height="20"></td>
@@ -426,7 +554,7 @@
                                                                                             </td>
                                                                                         </tr>
                                                                                     </table>
-                                                                                </td>
+                                                                                </div></div></td>
                                                                                 <td width="100" align="right" colspan="5">
                                                                                     <table border="0" cellpadding="0" cellspacing="0" width="100">
                                                                                         <tr>
@@ -446,6 +574,12 @@
                                                                                                                             <asp:ImageButton ID="btnhvrimgview" runat="server" CssClass="preview" ImageUrl="~/images/view.png" OnClientClick="fnEnlargeView();" ToolTip="Click here to view the image" />
                                                                                                                         </img>
                                                                                                                     </div>
+                                                                                                                    <%-- shown when the customer has a PDF and no image (same as Item Master) --%>
+                                                                                                                    <div class="show-image" id="DivPDF" runat="server" visible="false" style="width: 70px">
+                                                                                                                        <img src="../images/download.png" alt="PDF" style="width: 100%; display: block; border-radius: 50%" />
+                                                                                                                        <asp:ImageButton ID="btnhvrpdfdownload" runat="server" CssClass="download" ImageUrl="~/images/downloaded.png" OnClientClick="fnpdfdownload(); return false;" ToolTip="Click here to Download the pdf" />
+                                                                                                                        <asp:ImageButton ID="btnhvrpdfview" runat="server" CssClass="preview" ImageUrl="~/images/view.png" OnClientClick="fnpdfview(); return false;" ToolTip="Click here to view the pdf" />
+                                                                                                                    </div>
                                                                                                                 </ContentTemplate>
                                                                                                             </asp:UpdatePanel>
                                                                                                         </td>
@@ -464,7 +598,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td align="center" colspan="3">
-                                                                        <usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID>
+                                                                        <div class="qs-card qsx-cust-panel qsx-cust-contact"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Contact Details</div><div class="qs-card__body"><usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID></div></div>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -474,8 +608,8 @@
                                                                     <td>
                                                                         <!-- Registration / Approval Details: label | control grid (redesign) -->
                                                                         <div class="qsx-cust-reg">
-                                                                            <div class="qsx-cust-regcol">
-                                                                                <div class="qsx-cust-sub">Registration Details</div>
+                                                                            <div class="qsx-cust-regcol qs-card qsx-cust-panel">
+                                                                                <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Registration Details</div><div class="qs-card__body">
                                                                                 <div class="qsx-cr-grid">
                                                                                     <div class="qsx-cr-l">TIN No / CST</div>
                                                                                     <div class="qsx-cr-c qsx-cr-span3 qsx-cr-pair">
@@ -610,7 +744,7 @@
                                                                                     <div class="qsx-cr-c">
                                                                                         <div id="div3" runat="server">
                                                                                             <asp:DropDownList ID="DDLKindAttention" runat="server" CssClass="txtbox" Width="150"
-                                                                                                Height="20">
+                                                                                                Height="20" TabIndex="54">
                                                                                                 <asp:ListItem Text="Name" Value="1" Selected="True"></asp:ListItem>
                                                                                                 <asp:ListItem Text="Designation" Value="2"></asp:ListItem>
                                                                                             </asp:DropDownList>
@@ -624,11 +758,10 @@
                                                                                     <asp:TextBox ID="txtCode" runat="server" CssClass="txtbox_no" Enabled="False" Width="78"
                                                                                         TabIndex="33"></asp:TextBox>
                                                                                 </div>
-                                                                            </div>
+                                                                            </div></div>
 
-                                                                            <div class="qsx-cust-regcol qsx-cust-apcol">
+                                                                            <div class="qsx-cust-regcol qsx-cust-apcol qs-card qsx-cust-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div><span class="qsx-ap-t1">Approval Details</span><span class="qsx-ap-t2">Incharge Details</span></div><div class="qs-card__body">
                                                                                 <asp:Panel ID="PanelApproval" runat="server">
-                                                                                    <div class="qsx-cust-sub">Approval Details</div>
                                                                                     <asp:Panel ID="Panel3" runat="server">
                                                                                         <div class="qsx-cr-grid qsx-cr-grid2">
                                                                                             <div class="qsx-cr-l qsx-cr-chkl" id="div1">
@@ -651,7 +784,7 @@
                                                                                 <div class="qsx-cr-grid qsx-cr-grid2">
                                                                                     <div class="qsx-cr-l">Ideatec Incharge</div>
                                                                                     <div class="qsx-cr-c">
-                                                                                        <usrctrl:SearchList ID="usrctrlIdeatecIncharge" TabIndex="54" runat="server" DelayTime="250" ListHeight="200" UsrCtrlWidth="253" UsrCtrlMaxLength="50" WebFunctionName="GetExeData"
+                                                                                        <usrctrl:SearchList ID="usrctrlIdeatecIncharge" TabIndex="55" runat="server" DelayTime="250" ListHeight="200" UsrCtrlWidth="253" UsrCtrlMaxLength="50" WebFunctionName="GetExeData"
                                                                                             WebServiceName="CustomerService"></usrctrl:SearchList>
                                                                                     </div>
                                                                                 </div>
@@ -664,7 +797,7 @@
                                                                                             </asp:Panel>
                                                                                         </div>
                                                                                     </div>
-                                                                                </asp:Panel>
+                                                                                </asp:Panel></div>
                                                                             </div>
                                                                         </div>
                                                             </td>
@@ -674,7 +807,7 @@
                                                     </ajaxToolkit:TabPanel>
                                                     <ajaxToolkit:TabPanel runat="Server" ID="Panel2" CssClass="bor_table" HeaderText="Customer Property Details"
                                                         OnClientClick="PanelClick">
-                                                        <ContentTemplate>
+                                                        <ContentTemplate><div class="qs-card qsx-cust-panel"><div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Customer Property Details</div><div class="qs-card__body">
                                                             <table cellspacing="0" cellpadding="0" cssclass="bor_table" width="500" border="0">
                                                                 <tbody>
                                                                     <tr>
@@ -1190,7 +1323,7 @@
                                                             </td>
                                                             </tr>
                                                             </table>
-                                                        </ContentTemplate>
+                                                        </div></div></ContentTemplate>
                                                     </ajaxToolkit:TabPanel>
                                                 </ajaxToolkit:TabContainer>
                                             </div>

@@ -6,6 +6,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title></title>
+    <link href="../css/grid-theme.css?v=1" rel="stylesheet" type="text/css" />
 </head>
 <body>
     <script src="../js/BrowserPrint-3.1.250.min.js" type="text/javascript"></script>

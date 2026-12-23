@@ -22,6 +22,9 @@
         html body .qtn-app table[id$="gvwExecutivesTarget"] th { background:#2563eb !important; background-image:none !important; color:#fff !important; padding:8px 10px; border:0 !important; font-weight:700; }
         html body .qtn-app table[id$="gvwExecutivesTarget"] td { padding:6px 10px; border:0 !important; border-bottom:1px solid #eef2f7 !important; }
         html body .qtn-app table[id$="gvwExecutivesTarget"] td input[type="text"] { height:30px; border-radius:7px; text-align:right; }
+/* Executive list: fixed width, so it no longer resizes to the longest name while typing; long names wrap */
+html body .qtn-app .qsx-headcard select[id$="usrctrlExecutive_lstitems"] { width:320px !important; min-width:320px !important; max-width:none !important; box-sizing:border-box; }
+html body .qtn-app .qsx-headcard select[id$="usrctrlExecutive_lstitems"] option { white-space:normal; }
     </style>
     <div>
         <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">

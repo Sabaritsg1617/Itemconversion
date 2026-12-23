@@ -88,6 +88,8 @@ html[data-theme="dark"] .srch{
 .srch .srch-field input::placeholder{ color:var(--text-3); }
 .srch .srch-field img{ cursor:pointer; flex:0 0 auto; }
 html[data-theme="dark"] .srch .srch-field input, html[data-theme="dark"] .srch .srch-field select{ color-scheme:dark; }
+/* dark: captions that sit beside the boxes (Name, City, Image Attached) were too dim to read */
+html[data-theme="dark"] .srch .srch-field__ctl :not(input, select, option, optgroup, textarea, img, i, .srch-field__sep):not([style*="red" i]){ color:#a3aecb !important; }
 /* fallback look if the generated table could not be regrouped */
 .srch .srch-fieldsrc table{ width:100%; border-collapse:separate; border-spacing:10px 8px; }
 .srch .srch-fieldsrc td{ font-size:12px; color:var(--text-2); font-weight:600; background:none !important; border:none !important; }
@@ -106,6 +108,9 @@ html[data-theme="dark"] .srch .srch-field input, html[data-theme="dark"] .srch .
 .srch .srch-btn:active{ transform:translateY(1px); }
 .srch .srch-btn--ghost{ background:var(--surface) !important; color:var(--text-2) !important; border-color:var(--border-strong) !important; box-shadow:none !important; }
 .srch .srch-btn--ghost:hover{ color:var(--accent) !important; border-color:var(--accent) !important; filter:none; }
+/* dark: Search (and List) in navy instead of the bright blue */
+html[data-theme="dark"] .srch .srch-btn:not(.srch-btn--ghost){ background:#172a52 !important; color:#e9edf7 !important; border-color:#35549a !important; box-shadow:none !important; }
+html[data-theme="dark"] .srch .srch-btn:not(.srch-btn--ghost):hover{ background:#1d3a6b !important; border-color:#60a5fa !important; filter:none; }
 .srch .srch-btn--sm{ height:32px; padding:0 12px !important; font-size:12px !important; }
 .srch.js-on .srch-apply{ display:none !important; }     /* sort / rows apply automatically once the script runs */
 

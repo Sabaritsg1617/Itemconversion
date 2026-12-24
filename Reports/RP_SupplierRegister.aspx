@@ -39,6 +39,24 @@
         .qtn-app .qfu-grid tr[class*="dxgvSelectedRow"],
         .qtn-app .qfu-grid tr[class*="dxgvSelectedRow"] > td { background: #dbeafe !important; color: #1d3b5a !important; }
         .qtn-app .qfu-grid tr[class*="dxgvSelectedRow"] > td * { color: #1d3b5a !important; }
+        /* Row checkboxes in the grid's blue: white box when empty, blue with a white tick when ticked. */
+        .qtn-app .qfu-grid span[class*="edtCheckBox"] {
+            width: 16px !important; height: 16px !important; box-sizing: border-box;
+            border: 1.5px solid #93b4f5; border-radius: 4px; background: #fff none !important;
+        }
+        .qtn-app .qfu-grid span[class*="edtCheckBox"]:hover { border-color: #2563eb; }
+        .qtn-app .qfu-grid span[class*="edtCheckBoxChecked"] {
+            border-color: #2563eb;
+            background: #2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat !important;
+        }
+        html[data-theme="dark"] .qtn-app .qfu-grid span[class*="edtCheckBoxUnchecked"] { background-color: #131d31 !important; border-color: #4a6096; }
+        /* Heading filter arrows: plain white arrow, as on HSN/SAC Master. */
+        .qtn-app .qfu-grid td[class*="dxgvHeader"] img[class*="HeaderFilter"] {
+            width: 16px !important; height: 16px !important; border-radius: 4px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 12px no-repeat !important;
+        }
+        .qtn-app .qfu-grid td[class*="dxgvHeader"] img[class*="HeaderFilter"]:hover,
+        .qtn-app .qfu-grid td[class*="dxgvHeader"] img[class*="HeaderFilterActive"] { background-color: rgba(255, 255, 255, .3) !important; }
     </style>
 
     <asp:ScriptManager ID="ScriptManager1" runat="server">
@@ -94,7 +112,7 @@
                             </dxe:ASPxButton>
                             <asp:UpdatePanel ID="UpdatePanel2" UpdateMode="conditional" runat="server">
                                 <ContentTemplate>
-                                    <dxe:ASPxButton ID="btnInvert" runat="server" Text="Invert" AutoPostBack="false" UseSubmitBehavior="false" TabIndex="4">
+                                    <dxe:ASPxButton ID="btnInvert" runat="server" Text="Invert" AutoPostBack="true" UseSubmitBehavior="false" TabIndex="4">
                                     </dxe:ASPxButton>
                                 </ContentTemplate>
                             </asp:UpdatePanel>

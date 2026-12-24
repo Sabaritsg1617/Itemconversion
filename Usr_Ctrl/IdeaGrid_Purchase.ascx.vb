@@ -33,9 +33,9 @@ Partial Class Usr_Ctrl_IdeaGrid_Purchase
         GVIdeaGrid.FooterRow.Cells(GVIdeaGrid.Columns.Count - 1).CssClass = "viscol"
         GVIdeaGrid.HeaderRow.Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
         GVIdeaGrid.FooterRow.Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
-        gvbtnAdd.CssClass = "btn"
-        gvbtnUpdate.CssClass = "btn"
-        gvbtnClear.CssClass = "btn"
+        gvbtnAdd.CssClass = "btnusrctrl"
+        gvbtnUpdate.CssClass = "btnusrctrl"
+        gvbtnClear.CssClass = "btnusrctrl"
     End Sub
     Enum PurchaseGridIndex
         PURCHASERECEIPT = 4

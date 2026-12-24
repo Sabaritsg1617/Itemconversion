@@ -52,6 +52,9 @@
         .qtn-app .qsx-uom-grid .qsx-uom-eq { text-align: center; font-family: var(--qs-font); font-weight: 700; color: var(--qs-text-label); }
         .qtn-app .qsx-uom-grid .qsx-uom-r .label_rht { color: #24598c; }
         .qtn-app .qsx-uom-grid input.txtbox { width: 180px !important; height: 26px; box-sizing: border-box; }
+        html[data-theme="dark"] .qtn-app .qsx-uom-conv { background: #131d31; border-color: #2c3c63; }
+        html[data-theme="dark"] .qtn-app .qsx-uom-grid :is(.label, .qsx-uom-eq):not(#_a) { color: #c3cce0 !important; }
+        html[data-theme="dark"] .qtn-app .qsx-uom-grid .qsx-uom-r .label_rht:not(#_a) { color: #7db0ff !important; }
     </style>
 
 <asp:ScriptManager id="ScriptManager1" runat="server">

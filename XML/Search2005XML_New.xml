@@ -2831,7 +2831,7 @@
       <DefaultSortColumn>Item Name</DefaultSortColumn>
       <dishead>1_Sno,2_Item Code,3_Item Name</dishead>
       <BackURL>../Masters/item.aspx?SngMltid=1</BackURL>
-      <SortBy>itemcode$itemcode$ASC~Name$Item Name$ASC</SortBy>
+      <SortBy>itemcode$Item Code$ASC~Name$Item Name$ASC</SortBy>
       <SelectColumn>
         <sc url="../Masters/item.aspx" colindex="2" kf="IA00__ItemID" qs="id">
         </sc>

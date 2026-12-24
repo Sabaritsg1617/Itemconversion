@@ -1,5 +1,6 @@
 Imports System
 Imports System.Data
+Imports System.Linq
 Imports DevExpress.Web
 Imports DevExpress.XtraPrinting
 Imports DevExpress.Utils
@@ -19,6 +20,8 @@ Partial Class Reports_RP_Itemlist
             If (Session("empid") Is Nothing) Then
                 Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
             End If
+
+            lblErrMsg.Text = ""
 
             Dim hid_PartNumber As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlPartNumber"), HiddenField)
             Dim hid_ItemId As HiddenField = CType(Me.GRID.FindControl("hidItemID"), HiddenField)
@@ -71,6 +74,7 @@ Partial Class Reports_RP_Itemlist
         Try
 
             If Not Session("DS_Itemlist") Is Nothing Then
+                sb_MatchColumns(CType(Session("DS_Itemlist"), DataSet).Tables(0))
                 gvwItems.DataSource = Session("DS_Itemlist")
                 gvwItems.DataBind()
                 UpdatePanel2.Update()
@@ -80,6 +84,50 @@ Partial Class Reports_RP_Itemlist
             lblErrMsg.Text = ex.Message
         End Try
     End Sub
+
+    ' The grid stops with an error, and shows nothing, when one of its columns is not in the data.
+    ' A column returned under a similar name (ItemName for Name, ALUOM for AL UOM) is used instead;
+    ' one that is really missing is left blank and named in the message above the filter.
+    Private Sub sb_MatchColumns(ByVal dt As DataTable)
+        Dim strReturned As String = String.Join(", ", dt.Columns.Cast(Of DataColumn)().Select(Function(c) c.ColumnName).ToArray())
+        Dim strMissing As String = ""
+        Dim fields As New System.Collections.Generic.List(Of String)
+        For Each column As GridViewColumn In gvwItems.Columns
+            Dim col As GridViewDataColumn = TryCast(column, GridViewDataColumn)
+            If col IsNot Nothing Then fields.Add(col.FieldName)
+        Next
+        fields.Add(gvwItems.KeyFieldName)
+
+        For Each strField As String In fields
+            If dt.Columns.Contains(strField) Then
+                ' Contains ignores capitals but the grid does not (ItemID / ItemId), so use the grid's spelling
+                dt.Columns(strField).ColumnName = strField
+            Else
+                Dim strKey As String = fn_ColumnKey(strField)
+                Dim strNames As String() = {strKey, "item" & strKey, "display" & strKey, "itemdisplay" & strKey, strKey & "name"}
+                Dim match As DataColumn = Nothing
+                For Each strName As String In strNames
+                    For Each dc As DataColumn In dt.Columns
+                        If match Is Nothing AndAlso fn_ColumnKey(dc.ColumnName) = strName AndAlso Not fields.Contains(dc.ColumnName) Then match = dc
+                    Next
+                Next
+                If match IsNot Nothing Then
+                    match.ColumnName = strField
+                Else
+                    dt.Columns.Add(strField, GetType(String))
+                    strMissing &= IIf(strMissing = "", "", ", ") & strField
+                End If
+            End If
+        Next
+
+        If strMissing <> "" Then
+            lblErrMsg.Text = "Column not returned by RP_10441_S_Itemwise: " & strMissing & ". Columns returned: " & strReturned
+        End If
+    End Sub
+
+    Private Function fn_ColumnKey(ByVal strName As String) As String
+        Return strName.Replace(" ", "").Replace("_", "").ToLower()
+    End Function
     Sub sb_Assignvalues()
         Dim gvPIndex As Integer
         Dim GVProperties As DataList
@@ -386,7 +434,7 @@ Partial Class Reports_RP_Itemlist
                 If e.GetValue("ItemCode") = "0.00" Then
                     aItemCode.Enabled = False
                 Else
-                    aItemCode.NavigateUrl = "../Masters/Item.aspx?Id=" & e.GetValue("ItemId")
+                    aItemCode.NavigateUrl = "../Masters/Item.aspx?SngMltid=1&Id=" & e.GetValue("ItemId")
                 End If
             End If
         Catch ex As Exception

@@ -179,6 +179,14 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
+                                                                <a href="../Reports/RP_SalesOrderRegister_Tabulator.aspx" class="lbl_index">Sales Order Register - Tab</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td height="10"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
                                                                 <a href="../Reports/RP_SalesDeliveryReg.aspx" class="lbl_index">Sales Delivery Register</a>
                                                             </td>
                                                         </tr>

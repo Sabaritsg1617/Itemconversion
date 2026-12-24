@@ -32,9 +32,9 @@ Partial Class Usr_Ctrl_IdeaGRID_OtherExpenses
         GVIdeaGrid.FooterRow.Cells(GVIdeaGrid.Columns.Count - 1).CssClass = "viscol"
         GVIdeaGrid.HeaderRow.Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
         GVIdeaGrid.FooterRow.Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
-        gvbtnAdd.CssClass = "btn"
-        gvbtnUpdate.CssClass = "btn"
-        gvbtnClear.CssClass = "btn"
+        gvbtnAdd.CssClass = "btnusrctrl"
+        gvbtnUpdate.CssClass = "btnusrctrl"
+        gvbtnClear.CssClass = "btnusrctrl"
     End Sub
     Protected Sub GRID1_Load(ByVal sender As Object, ByVal e As System.EventArgs)
         Try

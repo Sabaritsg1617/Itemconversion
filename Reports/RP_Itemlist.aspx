@@ -22,7 +22,10 @@
     <style type="text/css">
         /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
         .qtn-app .qsx-filtercard { display: block !important; }
-        #qsxFitRoot > .qsx-page.qtn-app { max-width: 1100px; margin-left: auto; margin-right: auto; }
+        /* panels as wide as the menu bar; filter fields and grid stay centred inside them */
+        #qsxFitRoot > .qsx-page.qtn-app { max-width: none; margin-left: 0; margin-right: 0; padding-left: 16px !important; padding-right: 16px !important; }
+        .qtn-app .qsx-itemfilter { display: flex; justify-content: center; }
+        .qtn-app #qsxRepBody > div { max-width: 980px; margin-left: auto; margin-right: auto; }
 
         /* The shared search control (UsrCtrk_ItemSearchQuery_Stock_Property.ascx) has fixed
            853px tables and a blue background; make it fit the card instead. */
@@ -77,7 +80,12 @@
                 <tr>
                     <td>
                         <div class="qrg-err">
-                            <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+                            <%-- own panel, so a message shows after Search too --%>
+                            <asp:UpdatePanel ID="UpdatePanelErr" runat="server" UpdateMode="Always">
+                                <ContentTemplate>
+                                    <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
                         </div>
                     </td>
                 </tr>

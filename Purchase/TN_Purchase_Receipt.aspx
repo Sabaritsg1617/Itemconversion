@@ -264,7 +264,7 @@
                 <asp:ServiceReference Path="../WebService/InvoiceserviceVer1.asmx"></asp:ServiceReference>
             </Services>
             <Scripts>
-                <asp:ScriptReference Path="../js/PurchaseReceipt.js?v=9.9"></asp:ScriptReference>
+                <asp:ScriptReference Path="../js/PurchaseReceipt.js?v=9.10"></asp:ScriptReference>
                 <asp:ScriptReference Path="../js/UsrCtrl.js"></asp:ScriptReference>
             </Scripts>
         </asp:ScriptManager>

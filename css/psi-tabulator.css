@@ -1,0 +1,166 @@
+﻿/* ==========================================================================
+   psi-tabulator.css - look of the Tabulator reports (js/psiGrid.js).
+   Load after lib/tabulator-6.3.1.min.css. Colours and fonts come from the theme
+   settings (--qs-*) in css/psi-redesign.css, so the grid follows the theme,
+   light and dark. The page itself is styled by report-redesign.css.
+   ========================================================================== */
+
+/* Buttons used by the grid tools and dialogs */
+.psi-rep .btn-outline, .psi-modal .btn-outline, .psi-modal .btn-primary {
+    height: 26px; min-width: 64px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.psi-modal .btn-primary { background: var(--qs-accent, #2563eb); color: #fff; border: 0; }
+.psi-rep .btn-outline, .psi-modal .btn-outline { background: var(--qs-surface-raised, #fff); color: var(--qs-accent, #2563eb); border: 1.5px solid var(--qs-border, #bfd3f6); }
+.psi-rep .btn-outline:hover, .psi-modal .btn-outline:hover { background: color-mix(in srgb, var(--qs-accent, #2563eb) 10%, transparent); }
+
+/* Tools above the grid */
+.psi-rep .qrg-gridtools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-family: var(--qs-font, 'Segoe UI', Arial, sans-serif); }
+.psi-rep .qrg-gridtools label, .psi-rep .psi-lbl { font-size: 12px; font-weight: 600; color: var(--qs-text-2, #475569); display: inline-flex; align-items: center; gap: 6px; }
+.psi-rep .qrg-gridtools select { height: 26px; border: 1px solid var(--qs-border, #c9d7e5); border-radius: 6px; padding: 0 6px; font: inherit; font-size: 12px; background: var(--qs-surface-raised, #fff); color: var(--qs-text, #1e293b); }
+.psi-rep .qrg-gridtools input[type="checkbox"] { margin: 0; accent-color: var(--qs-accent, #2563eb); }
+.psi-rep .qrg-gridtools [hidden] { display: none; }
+.psi-rep .qrg-count { margin-left: auto; font-size: 12px; color: var(--qs-text-2, #475569); }
+.psi-rep .qrg-groupbar { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.psi-rep .qrg-groupbar .chip {
+    display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 4px 0 10px; border-radius: 13px;
+    background: color-mix(in srgb, var(--qs-accent, #2563eb) 12%, transparent); color: var(--qs-text, #1e293b); font-size: 12px; font-weight: 600;
+}
+.psi-rep .qrg-groupbar .chip button { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.psi-rep .qrg-groupbar .chip button:first-child:not(:last-child) { margin-left: -6px; }
+.psi-rep .qrg-groupbar .chip button:hover { background: var(--qs-accent, #2563eb); color: #fff; }
+
+/* Loading box */
+.psi-loading {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 26px;
+    background: var(--qs-surface-raised, #fff); border: 1px solid var(--qs-border, #d6e2ee); border-radius: 10px; box-shadow: 0 12px 32px rgba(16,50,79,.22);
+    font-weight: 600; color: var(--qs-accent, #2563eb);
+}
+.psi-loading[hidden] { display: none; }
+.psi-spinner { width: 26px; height: 26px; border: 3px solid var(--qs-border, #d6e2ee); border-top-color: var(--qs-accent, #2563eb); border-radius: 50%; animation: psi-spin .8s linear infinite; }
+@keyframes psi-spin { to { transform: rotate(360deg); } }
+
+/* Grid. Row tints are mixed from the accent colour. */
+.psi-grid, .tabulator-edit-list, .colchooser {
+    --pg-head: var(--qs-accent, #2563eb);          /* heading, totals */
+    --pg-head-text: var(--qs-text-inv, #fff);
+    --pg-head-line: color-mix(in srgb, var(--pg-head-text) 25%, var(--pg-head));
+    --pg-line: var(--qs-border-table, rgba(37,99,235,.12));
+    --pg-line-strong: var(--qs-border, rgba(37,99,235,.16));
+    --pg-link: var(--qs-accent, #2563eb);
+    --pg-text: var(--qs-text, #1e293b);
+    --pg-text-2: var(--qs-text-2, #475569);
+    --pg-row: #fff;                                /* solid: frozen columns must hide what scrolls under them */
+    --pg-alt: color-mix(in srgb, var(--pg-link) 5%, var(--pg-row));
+    --pg-hover: color-mix(in srgb, var(--pg-link) 10%, var(--pg-row));
+    --pg-group: color-mix(in srgb, var(--pg-link) 14%, var(--pg-row));
+    font-family: var(--qs-font, 'Segoe UI', system-ui, Arial, Helvetica, sans-serif);
+    font-size: var(--qs-fs-md, 13px);
+}
+/* Dark theme: PSI22 grid headings are a quiet dark strip, not the accent. */
+[data-theme="dark"] .psi-grid, [data-theme="dark"] .tabulator-edit-list, [data-theme="dark"] .colchooser {
+    --pg-head: var(--qs-surface-2, #131d31);
+    --pg-head-text: var(--qs-text-2, #a3aecb);
+    --pg-row: var(--qs-surface-1, #0e1626);
+    color-scheme: dark;
+}
+
+.psi-grid.tabulator { border: 1px solid var(--pg-line-strong); border-radius: 8px; background: var(--pg-row); font-size: var(--qs-fs-md, 13px); }
+.psi-grid input, .psi-grid select, .psi-grid button { font-family: inherit; }
+.psi-grid .tabulator-footer select, .psi-grid .tabulator-footer button { font-size: inherit; }
+.psi-grid .tabulator-tableholder .tabulator-table { background: var(--pg-row); color: var(--pg-text); }
+
+/* Headings */
+.psi-grid .tabulator-header { background: var(--pg-head); color: var(--pg-head-text); border-bottom: 1px solid var(--pg-head-line); }
+.psi-grid .tabulator-header .tabulator-col { background: var(--pg-head); border-right: 1px solid var(--pg-head-line); }
+.psi-grid .tabulator-header .tabulator-col.tabulator-sortable:hover { background: color-mix(in srgb, #000 12%, var(--pg-head)); }
+.psi-grid .tabulator-header .tabulator-col .tabulator-col-content { padding: 5px 6px; }
+.psi-grid .tabulator-header .tabulator-col .tabulator-col-title { font-weight: 600; white-space: nowrap; }
+.psi-grid .tabulator-header .tabulator-col .tabulator-header-filter input,
+.psi-grid .tabulator-header .tabulator-col .tabulator-header-filter select {
+    height: 22px; border: 1px solid var(--pg-line-strong); border-radius: 4px; padding: 0 4px;
+    font-size: var(--qs-fs-base, 12px); color: var(--pg-text); background: var(--pg-row);
+}
+.psi-grid .tabulator-header .tabulator-col .tabulator-col-sorter .tabulator-arrow { border-bottom-color: color-mix(in srgb, var(--pg-head-text) 50%, var(--pg-head)); }
+.psi-grid .tabulator-header .tabulator-col[aria-sort="ascending"] .tabulator-col-sorter .tabulator-arrow { border-bottom-color: var(--pg-head-text); }
+.psi-grid .tabulator-header .tabulator-col[aria-sort="descending"] .tabulator-col-sorter .tabulator-arrow { border-top-color: var(--pg-head-text); }
+
+/* Filter boxes / sort arrows switched off (PsiGrid.showFilters / showSort) */
+.psi-grid.psi-nofilter .tabulator-header .tabulator-header-filter { display: none; }
+.psi-grid.psi-nosort .tabulator-header .tabulator-col-sorter { display: none !important; }
+.psi-grid.psi-nosort .tabulator-header .tabulator-col .tabulator-col-title { padding-right: 0 !important; }
+.psi-grid.psi-nosort .tabulator-header .tabulator-col.tabulator-sortable:hover { background: var(--pg-head); cursor: default; }
+
+/* Rows */
+.psi-grid .tabulator-row { background: var(--pg-row); color: var(--pg-text); min-height: 24px; }
+.psi-grid .tabulator-row.tabulator-row-even { background: var(--pg-alt); }
+.psi-grid .tabulator-row .tabulator-cell { padding: 4px 8px; border-right: 1px solid var(--pg-line); border-bottom: 1px solid var(--pg-line); line-height: 1.385; }
+.psi-grid .tabulator-row.tabulator-selectable:hover,
+.psi-grid .tabulator-row:hover { background: var(--pg-hover) !important; }
+.psi-grid .tabulator-row .tabulator-cell.tabulator-frozen { background: inherit; }
+.psi-grid .tabulator-header .tabulator-col.tabulator-frozen.tabulator-frozen-left, .psi-grid .tabulator-row .tabulator-cell.tabulator-frozen.tabulator-frozen-left { border-right: 2px solid color-mix(in srgb, var(--pg-link) 40%, var(--pg-row)); }
+.psi-grid .tabulator-row a { color: var(--pg-link); font-weight: 600; text-decoration: none; }
+.psi-grid .tabulator-row a:hover { text-decoration: underline; }
+
+/* Group headings, group totals, grid totals and paging */
+.psi-grid .tabulator-row.tabulator-group { background: var(--pg-group); border-top: 1px solid var(--pg-line-strong); border-bottom: 1px solid var(--pg-line-strong); border-right: 0; color: var(--pg-text); font-weight: 700; padding: 5px 8px; }
+.psi-grid .tabulator-row.tabulator-group:hover { background: var(--pg-group) !important; }
+.psi-grid .tabulator-row.tabulator-group span { color: var(--pg-text-2); font-weight: 500; margin-left: 8px; }
+.psi-grid .tabulator-row.tabulator-calcs { font-weight: 700; }
+.psi-grid .tabulator-tableholder .tabulator-table .tabulator-row.tabulator-calcs.tabulator-calcs-bottom { background: var(--pg-hover) !important; color: var(--pg-text); border-top: 1px solid var(--pg-line-strong); }
+.psi-grid .tabulator-footer { background: var(--pg-alt); border-top: 1px solid var(--pg-line-strong); color: var(--pg-text-2); }
+.psi-grid .tabulator-footer .tabulator-calcs-holder { background: var(--pg-head) !important; border-top: 0; border-bottom: 1px solid var(--pg-line-strong); }
+.psi-grid .tabulator-footer .tabulator-calcs-holder .tabulator-row { background: var(--pg-head) !important; color: var(--pg-head-text); }
+.psi-grid .tabulator-footer .tabulator-calcs-holder .tabulator-row .tabulator-cell { border-right-color: var(--pg-head-line); border-bottom: 0; }
+.psi-grid .tabulator-footer .tabulator-paginator { color: inherit; } .psi-grid .tabulator-footer .tabulator-page { border: 1px solid var(--pg-line-strong); border-radius: 4px; background: var(--pg-row); color: var(--pg-link); margin: 0 2px; }
+.psi-grid .tabulator-footer .tabulator-page.active { background: var(--pg-link); color: var(--pg-row); border-color: var(--pg-link); }
+.psi-grid .tabulator-footer .tabulator-page-size { border: 1px solid var(--pg-line-strong); border-radius: 4px; height: 24px; background: var(--pg-row); color: var(--pg-text); }
+.psi-grid .tabulator-placeholder span { color: var(--pg-text-2) !important; font-size: 14px !important; font-weight: 500 !important; }
+
+/* Inner group levels: indented, lighter each time */
+.psi-grid .tabulator-row.tabulator-group.tabulator-group-level-1 { padding-left: 28px; background: color-mix(in srgb, var(--pg-link) 9%, var(--pg-row)); }
+.psi-grid .tabulator-row.tabulator-group.tabulator-group-level-2 { padding-left: 48px; background: color-mix(in srgb, var(--pg-link) 6%, var(--pg-row)); }
+.psi-grid .tabulator-row.tabulator-group:is(.tabulator-group-level-3, .tabulator-group-level-4, .tabulator-group-level-5) { padding-left: 68px; background: color-mix(in srgb, var(--pg-link) 4%, var(--pg-row)); }
+
+/* Ticked rows, and the icons of col.actions */
+.psi-grid .tabulator-row.tabulator-selected { background: color-mix(in srgb, var(--pg-link) 18%, var(--pg-row)) !important; }
+.psi-grid input[type="checkbox"] { width: 15px; height: 15px; margin: 0; vertical-align: middle; accent-color: var(--pg-link); cursor: pointer; }
+.psi-actions { display: flex; justify-content: center; gap: 4px; }
+.psi-actions button { width: 24px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--pg-link); cursor: pointer; }
+.psi-actions button:hover { background: var(--pg-link); color: var(--pg-row); }
+.psi-actions svg { display: block; width: 16px; height: 16px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Dialog: voucher / report pop-up and confirmations (PsiGrid.modal) */
+.psi-modal, .psi-modal *, .colchooser * { box-sizing: border-box; }
+.psi-modal { width: min(440px, calc(100vw - 24px)); padding: 0; border: 1px solid var(--qs-border, rgba(37,99,235,.16)); border-radius: 10px; overflow: hidden;
+    background: var(--qs-surface-raised, #fff); color: var(--qs-text, #1e293b); box-shadow: 0 16px 48px rgba(16,50,79,.35);
+    font-family: var(--qs-font, 'Segoe UI', system-ui, Arial, Helvetica, sans-serif); font-size: var(--qs-fs-md, 13px); }
+.psi-modal::backdrop { background: rgba(15,23,42,.45); }
+.psi-modal .hd { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 14px; background: var(--qs-grad-section, #2563eb); color: var(--qs-text-inv, #fff); }
+.psi-modal h2 { margin: 0; font-size: 14px; }
+.psi-modal .x { width: 28px; height: 28px; border: 0; border-radius: 6px; background: rgba(0,0,0,.2); color: inherit; cursor: pointer; }
+.psi-modal p { margin: 0; padding: 16px 14px; line-height: 1.5; }
+.psi-modal .ft { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--qs-border, rgba(37,99,235,.16)); }
+.psi-modal.page { width: min(1100px, calc(100vw - 24px)); }
+.psi-modal.page iframe { display: block; width: 100%; height: min(70vh, 720px); border: 0; background: #fff; }
+
+/* Pop-ups: column filter list and "Show / hide columns" */
+.tabulator-edit-list { background: var(--pg-row); border: 1px solid var(--pg-line-strong); }
+.tabulator-edit-list .tabulator-edit-list-item { color: var(--pg-text); }
+.tabulator-edit-list .tabulator-edit-list-item:hover { background: var(--pg-hover); color: var(--pg-text); }
+.tabulator-edit-list .tabulator-edit-list-item.active { background: var(--pg-head); color: var(--pg-head-text); }
+.colchooser {
+    position: absolute; z-index: 500; width: 250px; max-height: 360px; overflow: auto;
+    background: var(--pg-row); color: var(--pg-text); border: 1px solid var(--pg-line-strong); border-radius: 8px; box-shadow: 0 8px 24px rgba(16,50,79,.18);
+}
+.colchooser .hd { position: sticky; top: 0; background: var(--pg-head); color: var(--pg-head-text); font-weight: 600; font-size: 12px; padding: 5px 10px; display: flex; justify-content: space-between; }
+.colchooser .hd button { background: var(--pg-head-line); color: var(--pg-head-text); border: 0; border-radius: 4px; cursor: pointer; }
+.colchooser label { display: flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.colchooser label:hover { background: var(--pg-hover); }
+
+/* Status badges */
+.psi-grid .st { display: inline-block; padding: 0 8px; border-radius: 10px; font-size: 11.5px; font-weight: 600; line-height: 18px; }
+.psi-grid .st-open { background: #dbeafe; color: #1e40af; }
+.psi-grid .st-completed { background: #dcfce7; color: #166534; }
+.psi-grid .st-short-closed { background: #fef3c7; color: #92400e; }
+.psi-grid .st-cancelled { background: #fee2e2; color: #991b1b; }

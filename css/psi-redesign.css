@@ -1418,6 +1418,10 @@ html[data-theme="dark"] .qsx-page .ajax__tab_xp .ajax__tab_header {
 .qsx-header__actions span.error_msg:not(:empty) { color: var(--qs-danger) !important; }
 .qsx-header__actions span.alert_msg:not(:empty) { color: var(--qs-accent) !important; }
 .qsx-header__actions span.msg_Green:not(:empty) { color: var(--qs-success) !important; }
+/* Dark mode: tinted dark pill with light text instead of the solid white one */
+html[data-theme="dark"] .qsx-header__actions span.error_msg:not(:empty):not(#_a) { background: #35161d !important; border: 1px solid #7f2d3a !important; color: #fca5a5 !important; box-shadow: none; }
+html[data-theme="dark"] .qsx-header__actions span.msg_Green:not(:empty):not(#_a) { background: #10291d !important; border: 1px solid #1f6b43 !important; color: #86efac !important; box-shadow: none; }
+html[data-theme="dark"] .qsx-header__actions span.alert_msg:not(:empty):not(#_a) { background: #14233f !important; border: 1px solid #2f4f8a !important; color: #93c5fd !important; box-shadow: none; }
 
 /* Theme toggle */
 .qsx-theme-btn {

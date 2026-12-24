@@ -944,6 +944,7 @@ var HidUpv;
                         txtAddress.value = ""
                         lblStatus.innerText = "";
                         btnNew.style.display = "table-cell";
+                        btnNew.value = "New";   // supplier was cleared above, so there is nothing to View
                         BtnBarcodeprint.style.display = "none";
                         btnImportedInwPrint.style.display = "none";
                         postBackHiddenField(ctrlBasestr+"hid_SessionClear");

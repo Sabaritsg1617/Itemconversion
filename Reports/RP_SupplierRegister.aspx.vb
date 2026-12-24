@@ -192,5 +192,8 @@ Partial Class Reports_RP_SupplierRegister
                 gvwSupplierRegister.Selection.SetSelection(i, True)
             End If
         Next
+        btnselect.Text = If(gvwSupplierRegister.Selection.Count() > 0, "UnSelectAll", "SelectAll")
+        ' The button sits in its own panel (UpdatePanel2), so refresh the one holding the grid too
+        UpdatePanel1.Update()
     End Sub
 End Class

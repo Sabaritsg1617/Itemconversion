@@ -368,6 +368,82 @@ Public Class Item_ConversionService
 
                 Next
 
+
+                'Added
+                Dim DrOnItem() As Data.DataRow
+                DrOnItem = dt.Select("ActionType_ID='5'")
+                For inti = 0 To DrAddedI.Length - 1
+                    Dim strID As String, strDetID As String
+
+                    strData = dbac.fn_concat("ItemConversionDetailID_OnItem", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                    strData &= dbac.fn_concat("ItemConversionID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ItemConversionID, 1)
+                    strData &= dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, DrAddedI(inti)("ItemID"), 1)
+                    strData &= dbac.fn_concat("Quantity", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, DrAddedI(inti)("Qty"), 1)
+                    strData &= dbac.fn_concat("CostPrice", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, DrAddedI(inti)("Rate"), 1)
+                    strData &= dbac.fn_concat("Packing", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, DrAddedI(inti)("Packing"), 0)
+
+                    strResult = dbac.fn_sp_ExecuteScalar("USP_50004_IU_txItemConversion_OnItem", strData)
+
+                    Dim ItemConversionDetailID_onitem As Integer
+                    ItemConversionDetailID_onitem = Val(strResult)
+                    Dim DrOnItemQty As Double
+                    DrOnItemQty = DrAddedI(inti)("Qty")
+
+                    Dim intItemCount As Integer
+                    intItemCount = CInt(DrOnItemQty / DrDestinationIQty)
+                    'Dim intk As Integer = 1
+                    Dim intk As Integer = 0
+
+                    Dim dtSnoSummary As DataTable = CType(HttpContext.Current.Session("DT_ItemConversionSNoSummary" & "_" & Guidid), DataTable)
+                    Dim drOnItemSno() As DataRow
+                    drOnItemSno = dtSnoSummary.Select("ActiontypeID='5'")
+
+                    If drOnItemSno.Length > 0 Then
+                        Dim dSerialQty As Double = 0
+                        If strDetID = "" Then
+                            strDetID = 0
+                        End If
+                        For intj = 0 To drOnItemSno.Length - 1
+                            If DrAddedI(inti)("ItemId") = drOnItemSno(intj)("ItemID") Then
+                                strDetData = dbac.fn_concat("VoucherSerialID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, drOnItemSno(intj)("VoucherSerialID"), 1)
+                                strDetData &= dbac.fn_concat("VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ItemConversionID, 1)
+                                strDetData &= dbac.fn_concat("VoucherLineID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ItemConversionDetailID_onitem, 1)
+                                strDetData &= dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, drOnItemSno(intj)("ItemID"), 1)
+                                'strDetData &= dbac.fn_concat("ItemDestinationID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, arDestinationItemSrNoID(CStr(intk)).ToString, 1) 'arDestinationItemSrNoID(CStr(inti)).ToString
+
+                                If arDestinationItemSrNoID.Count > 0 Then
+                                    strDetData &= dbac.fn_concat("ItemDestinationID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, arDestinationItemSrNoID(CStr(intk)).ToString, 1)
+                                Else
+                                    strDetData &= dbac.fn_concat("ItemDestinationID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 0, 1)
+                                End If
+
+                                If (arDestinationItemSrNoID.Count > 0 And intk + 1 = arDestinationItemSrNoID.Count) Then
+                                    intk = 0
+                                Else
+                                    intk = intk + 1
+                                End If
+
+                                strDetData &= dbac.fn_concat("SerialNo", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, drOnItemSno(intj)("SerialNo"), 1)
+                                strDetData &= dbac.fn_concat("Quantity", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, drOnItemSno(intj)("Quantity"), 1)
+                                strDetData &= dbac.fn_concat("ModuleID", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, ModuleRights.ModuleEnumtype.ITEMCONVERSION, 1)
+                                strDetData &= dbac.fn_concat("EHSerialID", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, drOnItemSno(intj)("EHSerialID"), 1)
+                                strDetData &= dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("branchid"), 1)
+                                strDetData &= dbac.fn_concat("StockPointID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intStockPointID, 0)
+                                dSerialQty = dSerialQty + drOnItemSno(intj)("Quantity")
+                                strResult = dbac.fn_sp_ExecuteScalar("USP_50009_IU_txItemConversion_OnItem_SNos", strDetData)
+                            End If
+                        Next
+
+                        If (DrOnItemQty <> dSerialQty And Val(DrAddedI(inti)("SerialNoType")) <> 3 And Val(DrAddedI(inti)("SerialNoType")) <> 0) Then
+                            strretval = "Serial No Qty does not match for " & CStr(DrAddedI(inti)("PartNumber")) & "."
+                            lngSearchList.fn_Event_Log(ModuleRights.ModuleEnumtype.ITEMCONVERSION, "", "", 1, strretval)
+                            dbac.RollbackDBTransaction()
+                            Return strretval
+                        End If
+                    End If
+
+                Next
+
             End If
 
             If strResult1.IndexOf(":") >= 1 Then
@@ -777,6 +853,67 @@ Public Class Item_ConversionService
 
                         If (DrAddedIQty <> dSerialQty And Val(DrAddedI(inti)("SerialNoType")) <> 3 And Val(DrAddedI(inti)("SerialNoType")) <> 0) Then
                             strretval = "Serial No Qty does not match for " & CStr(DrAddedI(inti)("PartNumber")) & "."
+                            dbac.RollbackDBTransaction()
+                            Return strretval
+                        End If
+                    End If
+
+                Next
+
+
+                'OnItem
+                Dim DrOnItem() As Data.DataRow
+                DrOnItem = dt.Select("ActionType_ID='5'")
+                For inti = 0 To DrOnItem.Length - 1
+                    Dim strID As String, strDetID As String
+
+                    strData = dbac.fn_concat("ItemConversionDetailID_onItem", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, DrOnItem(inti)("ItemConversionDetailID"), 1)
+                    strData &= dbac.fn_concat("ItemConversionID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ItemConversionID, 1)
+                    strData &= dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, DrOnItem(inti)("ItemID"), 1)
+                    strData &= dbac.fn_concat("Quantity", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, DrOnItem(inti)("Qty"), 1)
+                    strData &= dbac.fn_concat("CostPrice", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, DrOnItem(inti)("Rate"), 1)
+                    strData &= dbac.fn_concat("Packing", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, DrOnItem(inti)("Packing"), 0)
+
+                    strResult = dbac.fn_sp_ExecuteScalar("USP_50004_IU_txItemConversion_OnItem", strData)
+
+                    Dim ItemConversionDetailID_OnItem As Integer
+                    ItemConversionDetailID_OnItem = Val(strResult)
+                    Dim DrOnItemQty As Double
+                    DrOnItemQty = DrOnItem(inti)("Qty")
+
+                    Dim intItemCount As Integer
+                    intItemCount = CInt(DrOnItemQty / DrDestinationIQty)
+                    Dim intk As Integer = 1
+
+                    Dim dtSnoSummary As DataTable = CType(HttpContext.Current.Session("DT_ItemConversionSNoSummary"), DataTable)
+                    Dim drDrOnItemSno() As DataRow
+                    drDrOnItemSno = dtSnoSummary.Select("ActiontypeID='5'")
+
+                    If drDrOnItemSno.Length > 0 Then
+                        Dim dSerialQty As Double = 0
+                        If strDetID = "" Then
+                            strDetID = 0
+                        End If
+                        For intj = 0 To drDrOnItemSno.Length - 1
+                            If DrOnItem(inti)("ItemId") = drDrOnItemSno(intj)("ItemID") Then
+                                strDetData = dbac.fn_concat("VoucherSerialID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, drDrOnItemSno(intj)("VoucherSerialID"), 1)
+                                strDetData &= dbac.fn_concat("VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ItemConversionID, 1)
+                                strDetData &= dbac.fn_concat("VoucherLineID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ItemConversionDetailID_OnItem, 1)
+                                strDetData &= dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, drDrOnItemSno(intj)("ItemID"), 1)
+                                strDetData &= dbac.fn_concat("ItemDestinationID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, arDestinationItemSrNoID(CStr(intk)).ToString, 1) 'arDestinationItemSrNoID(CStr(inti)).ToString
+                                strDetData &= dbac.fn_concat("SerialNo", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, drDrOnItemSno(intj)("SerialNo"), 1)
+                                strDetData &= dbac.fn_concat("Quantity", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, drDrOnItemSno(intj)("Quantity"), 1)
+                                strDetData &= dbac.fn_concat("ModuleID", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, ModuleRights.ModuleEnumtype.ITEMCONVERSION, 1)
+                                strDetData &= dbac.fn_concat("EHSerialID", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, drDrOnItemSno(intj)("EHSerialID"), 1)
+                                strDetData &= dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("branchid"), 1)
+                                strDetData &= dbac.fn_concat("StockPointID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intStockPointID, 0)
+                                dSerialQty = dSerialQty + drDrOnItemSno(intj)("Quantity")
+                                strResult = dbac.fn_sp_ExecuteScalar("USP_50009_IU_txItemConversion_OnItem_SNos", strDetData)
+                            End If
+                        Next
+
+                        If (DrOnItemQty <> dSerialQty And Val(DrOnItem(inti)("SerialNoType")) <> 3 And Val(DrOnItem(inti)("SerialNoType")) <> 0) Then
+                            strretval = "Serial No Qty does not match for " & CStr(DrOnItem(inti)("PartNumber")) & "."
                             dbac.RollbackDBTransaction()
                             Return strretval
                         End If

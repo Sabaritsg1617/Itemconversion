@@ -1433,8 +1433,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessQT_999f59ee-4461-4abe-9bd3-f8484428a081</SessionDtName>
-      <SessionDelIdName>SessQTID_999f59ee-4461-4abe-9bd3-f8484428a081</SessionDelIdName>
+      <SessionDtName>SessQT</SessionDtName>
+      <SessionDelIdName>SessQTID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QDetailId</KeyColumn>
       <DisHead>
@@ -1475,8 +1475,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>Quot_OthCharge_999f59ee-4461-4abe-9bd3-f8484428a081</SessionDtName>
-      <SessionDelIdName>Quot_OthChargeID_999f59ee-4461-4abe-9bd3-f8484428a081</SessionDelIdName>
+      <SessionDtName>Quot_OthCharge</SessionDtName>
+      <SessionDelIdName>Quot_OthChargeID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QuotationOtherID</KeyColumn>
       <DisHead>
@@ -4834,8 +4834,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessItemConversion</SessionDtName>
-      <SessionDelIdName>SessItemConversionID</SessionDelIdName>
+      <SessionDtName>SessItemConversion_48f6dfce-1f42-4f67-9ece-89f717e30329</SessionDtName>
+      <SessionDelIdName>SessItemConversionID_48f6dfce-1f42-4f67-9ece-89f717e30329</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>ItemConversionDetailID</KeyColumn>
       <DisHead>

@@ -144,10 +144,28 @@ Public Class Grid_ItemConversion
                         lblerrmsg.Text = "Add only one From Item"
                         Exit For
                     End If
+                    If GVIdeaGrid.Rows(intIndex).Cells(2).Text = "5" Then
+                        Cancel = False
+                        lblerrmsg.Text = "On Item Can not be used against From Item"
+                        Exit For
+                    End If
                 ElseIf ddACType.SelectedItem.Value = 2 Then
                     If GVIdeaGrid.Rows(intIndex).Cells(2).Text = "2" Then
                         Cancel = False
                         lblerrmsg.Text = "Add only one To Item"
+                    End If
+
+                    If GVIdeaGrid.Rows(intIndex).Cells(2).Text = "5" Then
+                        Cancel = False
+                        lblerrmsg.Text = "On Item Can not be used against To item"
+                    End If
+                End If
+
+                If ddACType.SelectedItem.Value = 5 Then
+                    If GVIdeaGrid.Rows(intIndex).Cells(2).Text = "1" Or GVIdeaGrid.Rows(intIndex).Cells(2).Text = "2" Then
+                        Cancel = False
+                        lblerrmsg.Text = "On Item Can not be used against From or To item "
+                        Exit For
                     End If
                 End If
             Next
@@ -333,6 +351,8 @@ Public Class Grid_ItemConversion
         lstACT = New ListItem("Detach", 3)
         ddACType.Items.Add(lstACT)
         lstACT = New ListItem("Attach", 4)
+        ddACType.Items.Add(lstACT)
+        lstACT = New ListItem("On Item", 5)
         ddACType.Items.Add(lstACT)
 
         ddACType.SelectedValue = 1

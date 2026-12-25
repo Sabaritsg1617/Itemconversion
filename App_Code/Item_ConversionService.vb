@@ -433,6 +433,9 @@ Public Class Item_ConversionService
                             ElseIf CInt(dtSerialDelete.Rows(inti)("ActionTypeID")) = 4 Then
                                 strparamdel = dbac.fn_concat("HSerialID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, dtSerialDelete.Rows(inti)("HSerialID"), 1)
                                 strparamdel &= dbac.fn_concat("TblName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "txItemConversion_Added_SerialNos", 0)
+                            ElseIf CInt(dtSerialDelete.Rows(inti)("ActionTypeID")) = 5 Then
+                                strparamdel = dbac.fn_concat("HSerialID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, dtSerialDelete.Rows(inti)("HSerialID"), 1)
+                                strparamdel &= dbac.fn_concat("TblName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "txItemConversion_OnItem_SerialNos", 0)
                             End If
                             If dtSerialDelete.Rows(inti)("HSerialID") <> 0 Then
                                 strResult = dbac.fn_sp_ExecuteScalar("Usp_00003_D_SerialHistory", strparamdel)

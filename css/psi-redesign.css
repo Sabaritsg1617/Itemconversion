@@ -3328,6 +3328,9 @@ html[data-theme="dark"] {
   --qs-focus-ring:      0 0 0 3px rgba(96,165,250,.25);
 }
 html[data-theme="dark"] body { background-image: none !important; }
+    html[data-theme="dark"] body .qsx-page table[id$="gvtotal"] .grd_head {
+        text-transform: none;
+    }
 
 /* ── Page heading: a card, not a blue bar ── */
 html[data-theme="dark"] body .qsx-header {
@@ -3658,3 +3661,67 @@ html[data-theme="dark"] .qtn-app div[id$="pnlGSTVerification"] input.btn:not(#_a
 .qtn-app div[id$="pnlGSTVerification"] td[class*="dxgvHeader"] :is(table, tr, td):not(#_a):not(#_b) { background: transparent !important; }
 /* the grid's status bar is always empty here */
 .qtn-app div[id$="pnlGSTVerification"] [class*="dxgvStatusBar"]:not(#_a):not(#_b) { display: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME — REPORT PAGES
+   Report grids are coloured in grid-theme.css (section 8). This covers what the
+   report pages paint light themselves: item-search box, option boxes, Export
+   buttons, tab panels, page-size box. Light mode is untouched.
+   (:not(#_a):not(#_b) only raises the specificity, to beat the pages' own rules.)
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* item / customer property search box (Part Number, Item Name, Property Group) */
+html[data-theme="dark"] body .qsx-page [bgcolor="#9dc7f6" i]:not(#_a):not(#_b),
+html[data-theme="dark"] body .qsx-page .qrg-property > table.bor_table > tbody > tr > td:not(#_a):not(#_b) { background: transparent !important; }
+html[data-theme="dark"] body .qsx-page tr:is(.grd_content, .grd_altcolrs):not(#_a):not(#_b) { background: #111a2c !important; }
+html[data-theme="dark"] body .qsx-page select[id$="lstitems"]:not(#_a):not(#_b) { background: #0e1626 !important; color: #e9edf7 !important; border-color: #2c3c63 !important; }
+/* option boxes inside the Filter card */
+html[data-theme="dark"] body .qsx-page :is(.stk-opts__box, .fa-opts__box, .ast-orderby__box, .bl-list > div):not(#_a):not(#_b) { background: #111a2c !important; border-color: #223052 !important; color: #e9edf7 !important; }
+html[data-theme="dark"] body .qsx-page .rbe-sort__title:not(#_a):not(#_b) { color: #60a5fa !important; }
+/* white Export / Clear buttons and drop-downs: outline style, like the list pages */
+html[data-theme="dark"] body .qsx-page :is([class*="-export"] .btn, .qrg-filter input[id$="btnClear"], [class*="dxbButton"]):not(#_a):not(#_b) { background: #131d31 !important; background-image: none !important; color: #7db0ff !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"] body .qsx-page [class*="dxbButton"] *:not(#_a):not(#_b) { color: #7db0ff !important; }
+html[data-theme="dark"] body .qsx-page :is([class*="-export"] .btn, .qrg-filter input[id$="btnClear"], [class*="dxbButton"]):hover:not(#_a):not(#_b) { background: #16223b !important; border-color: #60a5fa !important; }
+html[data-theme="dark"] body .qsx-page :is([class*="-export"], .qrg-tools, .qfu-tools) select:not(#_a):not(#_b) { background: #0e1626 !important; color: #e9edf7 !important; border: 1px solid #2c3c63 !important; color-scheme: dark; }
+/* tabs inside a grid's detail row */
+html[data-theme="dark"] body .qsx-page [class*="dxtc"]:is(.dxtc-content, [class*="dxtcContent"], [class*="dxtcPageContent"]):not(#_a):not(#_b) { background: #0e1626 !important; border-color: #223052 !important; color: #e9edf7 !important; }
+html[data-theme="dark"] body .qsx-page [class*="dxtc"] :is(li.dxtc-tab, li.dxtc-activeTab):not(#_a):not(#_b) { background: #131d31 !important; background-image: none !important; border-color: #223052 !important; }
+html[data-theme="dark"] body .qsx-page [class*="dxtc"] li.dxtc-tab:not(#_a):not(#_b) * { color: #a3aecb !important; }
+html[data-theme="dark"] body .qsx-page [class*="dxtc"] li.dxtc-tab:hover:not(#_a):not(#_b) { background: #16223b !important; }
+html[data-theme="dark"] body .qsx-page [class*="dxtc"] li.dxtc-activeTab:not(#_a):not(#_b) { background: #1d3a6b !important; }
+html[data-theme="dark"] body .qsx-page [class*="dxtc"] li.dxtc-activeTab:not(#_a):not(#_b) * { color: #fff !important; }
+/* page-size box in the grid's pager */
+html[data-theme="dark"] body .qsx-page :is([class*="dxgvPagerBottomPanel"], [class*="dxgvPagerTopPanel"]) :is(table[class*="dxeButtonEdit"], input[class*="dxeEditArea"], td[class*="dxeButtonEditButton"]):not(#_a):not(#_b) { background-color: #0b1220 !important; color: #e9edf7 !important; border-color: #2c3c63 !important; }
+/* status colours the reports set on a cell (red / blue / green), in readable dark shades */
+html[data-theme="dark"] body .qsx-page tr[class*="dxgvDataRow"]:not(#_a):not(#_b) > td:is([style^="color:red" i], [style*=";color:red" i]) { color: #fb7185 !important; }
+html[data-theme="dark"] body .qsx-page tr[class*="dxgvDataRow"]:not(#_a):not(#_b) > td:is([style^="color:blue" i], [style*=";color:blue" i]) { color: #7db0ff !important; }
+html[data-theme="dark"] body .qsx-page tr[class*="dxgvDataRow"]:not(#_a):not(#_b) > td:is([style^="color:green" i], [style*=";color:green" i]) { color: #34d399 !important; }
+/* popup windows; the page shown inside keeps its own white background */
+html[data-theme="dark"].qsx-report body [class*="dxpcLite"] :is(.dxpc-mainDiv, .dxpc-contentWrapper, .dxpc-content):not(#_a):not(#_b) { background: #0e1626 !important; color: #e9edf7 !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"].qsx-report body [class*="dxpcLite"] .dxpc-header:not(#_a):not(#_b) { background: #131d31 !important; background-image: none !important; border-color: #2c3c63 !important; }
+html[data-theme="dark"].qsx-report body [class*="dxpcLite"] iframe { background: #fff; }
+/* "Loading..." box */
+html[data-theme="dark"] body #processMessage:not(#_a):not(#_b) { background: #0e1626 !important; border-color: #2c3c63 !important; color: #e9edf7 !important; }
+/* Quotation Followup has its own card and heading bar */
+html[data-theme="dark"] body .qsx-page .qfu-card:not(#_a):not(#_b) { background: #0e1626 !important; border: 1px solid #223052; }
+html[data-theme="dark"] body .qsx-page .qfu-head:not(#_a):not(#_b) { background: #0e1626 !important; border-bottom: 1px solid #223052; }
+html[data-theme="dark"] body .qsx-page .qfu-hint { color: #a3aecb; }
+
+/* Report filters (colours only, no layout change): boxes lighter than the card with a clear outline, so they are easy to find
+   (Filter card, export drop-downs, and the filter row under the grid headings). */
+html[data-theme="dark"].qsx-report body .qsx-page :is(.qsx-filtercard, .qrg-filter, [class*="-export"], .qrg-tools, .qfu-tools) :is(input[type="text"], input:not([type]), select, textarea):not([disabled]):not(#_a):not(#_b) {
+  background-color: #1c2b4d !important; color: #fff !important; -webkit-text-fill-color: #fff;
+  border-color: #5f7dbd !important;
+}
+html[data-theme="dark"].qsx-report body .qsx-page :is(.qsx-filtercard, .qrg-filter, [class*="-export"], .qrg-tools, .qfu-tools) :is(input[type="text"], input:not([type]), select, textarea):not([disabled]):not(#_a):not(#_b):is(:hover, :focus) { border-color: #93c5fd !important; }
+html[data-theme="dark"].qsx-report body .qsx-page :is(.qsx-filtercard, .qrg-filter) :is(.qs-label, .lbl, .lbl_chk, .lbl_chk label):not(#_a):not(#_b) { color: #d5def2 !important; }
+/* grid filter row */
+html[data-theme="dark"].qsx-report body .qsx-page tr[class*="dxgvFilterRow"] :is(table[class*="dxeTextBox"] input, table[class*="dxeButtonEdit"]):not(#_a):not(#_b) {
+  background-color: #1c2b4d !important; color: #fff !important; border-color: #5f7dbd !important;
+}
+html[data-theme="dark"].qsx-report body .qsx-page tr[class*="dxgvFilterRow"] table[class*="dxeButtonEdit"] input:not(#_a):not(#_b) { background: transparent !important; color: #fff !important; }
+html[data-theme="dark"].qsx-report body .qsx-page tr[class*="dxgvFilterRow"] :is(table[class*="dxeTextBox"] input, table[class*="dxeButtonEdit"]):not(#_a):not(#_b):is(:hover, :focus, :focus-within) { border-color: #93c5fd !important; }
+/* filter boxes a few reports keep outside the Filter card */
+html[data-theme="dark"].qsx-report body .qsx-page :is(input, select).txtbox:not([disabled]):not(#_a):not(#_b) { background-color: #1c2b4d !important; color: #fff !important; border-color: #5f7dbd !important; }
+html[data-theme="dark"].qsx-report body .qsx-page :is(input, select).txtbox:not([disabled]):not(#_a):not(#_b):is(:hover, :focus) { border-color: #93c5fd !important; }
+/* suggestion list under Part Number / Item Name / Customer: same colour as its box */
+html[data-theme="dark"].qsx-report body .qsx-page select[id$="lstitems"] option:not(#_a):not(#_b) { background-color: #1c2b4d !important; color: #fff !important; }

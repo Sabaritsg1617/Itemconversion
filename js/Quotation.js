@@ -80,7 +80,6 @@
 //<<<------------------FOR TAB WORK @ VIGNESH--------------
   var Tabs;
   //var CboPropertyGroup;
-  var hidPropertyGroup;
   var tabtable;
 //------------------FOR TAB WORK @ VIGNESH-------------->>>
 
@@ -154,7 +153,6 @@
                        txtfollowupexeID = document.getElementById(pageCtrlBaseStr + "usrctrlFolExecutive_id");
 
                 //<<<------------------FOR TAB WORK @ VIGNESH--------------
-                       hidPropertyGroup = document.getElementById(ctrlBaseCtrlTab2 + "hidPropertyGroup");
                        Tabs = document.getElementById(ctrlBasestr + "Tabs");
                        tabtable = document.getElementById(ctrlBaseCtrlTab2 + "tabtable");
                 //------------------FOR TAB WORK @ VIGNESH-------------->>>
@@ -456,7 +454,6 @@ function fnCustomerAddress(result)
                  
                                   
                  var strparam="";
-                 var Properties_2 = 0;
 
                  switch(methodType)
                  {
@@ -533,42 +530,7 @@ function fnCustomerAddress(result)
 
                                 strparam = strparam + "^" + hidqtyoverride.value + "^" + hidSessionId.value;
                                
-                             //<<<------------------FOR TAB WORK @ VIGNESH--------------
-                                for (var prope = 1 ; prope <= 10; prope++) {
-                                    var cboDropdown = document.getElementById(ctrlBaseCtrlTab2 + "cboDropdowm" + prope);
-                                    var txtNumber = document.getElementById(ctrlBaseCtrlTab2 + "txtNumber" + prope);
-                                    var txtText = document.getElementById(ctrlBaseCtrlTab2 + "txtText" + prope);
-                                    var txtData = document.getElementById(ctrlBaseCtrlTab2 + "txtData" + prope);
-
-                                    if ((txtData.value != "") && (txtData.value != "undefined")) {
-
-                                        var strpropdata = txtData.value;
-                                        var arrdata = new Array();
-                                        arrdata = strpropdata.split("`");
-                                        var PropID = parseInt(arrdata[1]);
-
-
-
-                                        Properties_2++;
-
-                                        strparam += "^"
-                                        strparam += fnconcat("QuotationIDPropertyID", OleDbTypeInteger, "0", 1);
-                                        strparam += fnconcat("QuotationID", OleDbTypeInteger, "autonumid", 1);
-                                        strparam += fnconcat("PropertyID", OleDbTypeInteger, PropID, 1);
-
-                                        if (cboDropdown.length > 1) {
-                                            strparam += fnconcat("Value", OleDbTypeVarChar, cboDropdown.options[cboDropdown.selectedIndex].text, 0);
-                                        }
-                                        else if (txtNumber.value != "") {
-                                            strparam += fnconcat("Value", OleDbTypeVarChar, txtNumber.value, 0);
-                                        }
-                                        else if (txtText.text != "") {
-                                            strparam += fnconcat("Value", OleDbTypeVarChar, txtText.value, 0);
-                                        }
-
-                                    }
-                                }
-                             //------------------FOR TAB WORK @ VIGNESH-------------->>>
+                                strparam += FormProperty.getData();
                                
                                return strparam 
                                break;
@@ -649,49 +611,7 @@ function fnCustomerAddress(result)
                                 strparam += fnconcat("Expiredate", OleDbTypeDBDate, txtexpDate.value, 0);
 
                                 strparam = strparam + "^" + hidqtyoverride.value + "^" + txt_QuotationNo.value +"^" + hidSessionId.value ;
-                             //<<<------------------FOR TAB WORK @ VIGNESH--------------
-
-                                for (var prope = 1 ; prope <= 10; prope++) {
-                                    var cboDropdown = document.getElementById(ctrlBaseCtrlTab2 + "cboDropdowm" + prope);
-                                    var txtNumber = document.getElementById(ctrlBaseCtrlTab2 + "txtNumber" + prope);
-                                    var txtText = document.getElementById(ctrlBaseCtrlTab2 + "txtText" + prope);
-                                    var txtData = document.getElementById(ctrlBaseCtrlTab2 + "txtData" + prope);
-                                    var hid_Pmode = document.getElementById(ctrlBaseCtrlTab2 + "hid_Pmode" + prope);
-
-                                    if ((txtData.value != "") && (txtData.value != "undefined")) {
-
-                                        var strpropdata = txtData.value;
-                                        var arrdata = new Array();
-                                        arrdata = strpropdata.split("`");
-                                        var PropID = parseInt(arrdata[1]);
-
-                                        var strhmode = hid_Pmode.value;
-                                        var arrhmode = new Array();
-                                        arrhmode = strhmode.split("`")
-
-                                        if (arrhmode[1] != "N") {
-
-                                            Properties_2++;
-
-                                            strparam += "^"
-                                            strparam += fnconcat("QuotationPropertyID", OleDbTypeInteger, arrhmode[0], 1);
-                                            strparam += fnconcat("QuotationID", OleDbTypeInteger, hid_QNo.value, 1);
-                                            strparam += fnconcat("PropertyID", OleDbTypeInteger, PropID, 1);
-
-                                            if (cboDropdown.length > 1) {
-                                                strparam += fnconcat("Value", OleDbTypeVarChar, cboDropdown.options[cboDropdown.selectedIndex].text, 0);
-                                            }
-                                            else if (txtNumber.value != "") {
-                                                strparam += fnconcat("Value", OleDbTypeVarChar, txtNumber.value, 0);
-                                            }
-                                            else if (txtText.text != "") {
-                                                strparam += fnconcat("Value", OleDbTypeVarChar, txtText.value, 0);
-                                            }
-
-                                        }
-                                    }
-                                }
-                             //------------------FOR TAB WORK @ VIGNESH-------------->>>
+                                strparam += FormProperty.getData();
                                 
                                return strparam
                                break;
@@ -997,12 +917,9 @@ function fnCustomerAddress(result)
 
                       //CboPropertyGroup.value = "-1";
                     Tabs.style.display = "table-cell";
-                      //hidPropertyGroup.value = "Testing Property";
                     // 'tabtable' was removed by the Quotation redesign; guard so Reset (fnclear) doesn't throw.
                     if (tabtable) tabtable.style.display = "none";
-                    hid_propertyData = document.getElementById(ctrlBasestr + "hid_propertyData");
-                    hid_propertyData.value = "";
-                    LoadProperties();
+                    FormProperty.clear();
                     var hidIndexValue = document.getElementById(ctrlBasestr + "hidIndexValue");
                     hidIndexValue.value = 0;
 
@@ -1365,324 +1282,6 @@ function fnExecutiveAssign(result)
       postBackHiddenField(ctrlBasestr + "hidValueChange");
   }
 
-  function LoadProperties() {
-      //
-      fnElements()
-
-      QuotationService.fnGetProperties(hidPropertyGroup.value, fnGetPropertiesResult);
-  }
-
-  function fnGetPropertiesResult(result) {
-      //
-      var res = result;
-      var arrprop = new Array();
-      var cboDropdown;
-      var txtNumber;
-      var txtText;
-      var lblName;
-      var txtData;
-      var divdd;
-      var divnum;
-      var divtxt;
-      var hid_Pmode;
-
-      PropertyResult = result;
-
-      arrprop = res.split("#");
-
-      hid_propertyData = document.getElementById(ctrlBasestr + "hid_propertyData");
-
-      for (var prope = 1 ; prope <= 10; prope++) {
-          cboDropdown = document.getElementById(ctrlBaseCtrlTab2 + "cboDropdowm" + prope);
-          txtNumber = document.getElementById(ctrlBaseCtrlTab2 + "txtNumber" + prope);
-          txtText = document.getElementById(ctrlBaseCtrlTab2 + "txtText" + prope);
-          lblName = document.getElementById(ctrlBaseCtrlTab2 + "lblName" + prope);
-          txtData = document.getElementById(ctrlBaseCtrlTab2 + "txtData" + prope);
-          lblDetail = document.getElementById(ctrlBaseCtrlTab2 + "lblDetail" + prope);
-          hid_Pmode = document.getElementById(ctrlBaseCtrlTab2 + "hid_Pmode" + prope);
-          pnlProperty = document.getElementById(ctrlBaseCtrlTab2 + "pnlProperty" + prope);
-          pnlspace = document.getElementById(ctrlBaseCtrlTab2 + "pnlspace" + prope);
-
-          lblDetail.innerText = "";
-          lblName.innerText = "";
-          cboDropdown.style.visibility = "hidden";
-          txtNumber.style.visibility = "hidden";
-          txtText.style.visibility = "hidden";
-          pnlProperty.style.display = "none";
-          pnlspace.style.display = "none";
-          RemoveAllFromlist(cboDropdown);
-          txtData.value = "";
-          txtNumber.value = "";
-          txtText.value = "";
-          hid_Pmode.value = "";
-
-
-      }
-
-      fnElements()
-
-      //if (CboPropertyGroup.value != -1) {
-      if (hidPropertyGroup.value != -1) {
-          for (var prope = 1 ; prope <= arrprop.length; prope++) {
-              cboDropdown = document.getElementById(ctrlBaseCtrlTab2 + "cboDropdowm" + prope);
-              txtNumber = document.getElementById(ctrlBaseCtrlTab2 + "txtNumber" + prope);
-              txtText = document.getElementById(ctrlBaseCtrlTab2 + "txtText" + prope);
-              lblName = document.getElementById(ctrlBaseCtrlTab2 + "lblName" + prope);
-              txtData = document.getElementById(ctrlBaseCtrlTab2 + "txtData" + prope);
-              lblDetail = document.getElementById(ctrlBaseCtrlTab2 + "lblDetail" + prope);
-              hid_Pmode = document.getElementById(ctrlBaseCtrlTab2 + "hid_Pmode" + prope);
-              pnlProperty = document.getElementById(ctrlBaseCtrlTab2 + "pnlProperty" + prope);
-              pnlspace = document.getElementById(ctrlBaseCtrlTab2 + "pnlspace" + prope);
-
-
-
-              cboDropdown.style.visibility = "visible";
-              txtNumber.style.visibility = "visible";
-              txtText.style.visibility = "visible";
-              pnlProperty.style.display = "table-cell";
-              pnlspace.style.display = "table-cell";
-
-              var arrdet = new Array();
-              var strdet = arrprop[prope - 1];
-              arrdet = strdet.split("^");
-              lblName.innerText = arrdet[0];
-              txtData.value = arrdet[2];
-
-
-
-              hid_Pmode.value = "0`I"
-
-
-
-              divdd = document.getElementById(ctrlBaseCtrlTab2 + "divdd" + prope);
-              divnum = document.getElementById(ctrlBaseCtrlTab2 + "divnum" + prope);
-              divtxt = document.getElementById(ctrlBaseCtrlTab2 + "divtxt" + prope);
-
-
-
-              switch (arrdet[1]) {
-                  case "1":
-
-                      divdd.style.display = "none";
-                      divdd.width = 0;
-                      divnum.style.display = "none";
-                      divnum.width = 0;
-                      divtxt.style.display = "table-cell";
-
-
-                      var arrdtdd = new Array();
-                      var strdtdd = arrdet[2];
-
-                      arrdtdd = strdtdd.split("`");
-                      strdtdd = arrdtdd[0];
-
-                      txtText.maxLength = parseInt(strdtdd);
-                      lblDetail.innerText = "[" + strdtdd + "]";
-                      if (hid_propertyData.value != "") {
-                          var propdata = hid_propertyData.value;
-                          var arrpropid = new Array();
-                          arrpropid = propdata.split("`");
-                          for (var i = 0; i <= arrpropid.length - 1; i++) {
-                              var arrgpropid = new Array();
-                              var strgpropid = arrpropid[i];
-                              arrgpropid = strgpropid.split("~")
-                              if (arrdtdd[1] == arrgpropid[1]) {
-                                  txtText.value = arrgpropid[2];
-                                  hid_Pmode.value = arrgpropid[0] + "`N";
-                                  break;
-                              }
-
-                          }
-
-                      }
-
-
-                      break;
-                  case "2":
-
-                      divdd.style.display = "table-cell";
-                      divnum.style.display = "none";
-                      divnum.width = 0;
-                      divtxt.style.display = "none";
-                      divtxt.width = 0;
-
-                      var arrdtdd = new Array();
-                      var strdtdd = arrdet[2];
-
-                      arrdtdd = strdtdd.split("`");
-                      strdtdd = arrdtdd[0];
-                      var strpropid = arrdtdd[1];
-                      var arrdtdd = new Array();
-                      arrdtdd = strdtdd.split(",")
-
-                      RemoveAllFromlist(cboDropdown);
-                      AddItem(cboDropdown, "Select", "-1");
-
-                      for (intcnt = 0; intcnt <= arrdtdd.length - 1; intcnt++) {
-                          var dditems = new Array();
-                          var strdditems = arrdtdd[intcnt];
-                          dditems = strdditems.split("?");
-                          AddItem(cboDropdown, dditems[1], dditems[1]);
-                      }
-
-                      lblDetail.innerText = "[...]"
-
-                      if (hid_propertyData.value != "") {
-                          var propdata = hid_propertyData.value;
-                          var arrpropid = new Array();
-                          arrpropid = propdata.split("`");
-                          for (var i = 0; i <= arrpropid.length - 1; i++) {
-                              var arrgpropid = new Array();
-                              var strgpropid = arrpropid[i];
-                              arrgpropid = strgpropid.split("~")
-                              if (strpropid == arrgpropid[1]) {
-                                  cboDropdown.value = arrgpropid[2];
-                                  hid_Pmode.value = arrgpropid[0] + "`N";
-                                  break;
-                              }
-
-                          }
-
-                      }
-
-
-                      break;
-                  case "3":
-
-                      divdd.style.display = "none";
-                      divdd.width = 0;
-                      divnum.style.display = "table-cell";
-                      divtxt.style.display = "none";
-                      divtxt.width = 0;
-
-                      var arrdtdd = new Array();
-                      var strdtdd = arrdet[2];
-
-                      arrdtdd = strdtdd.split("`");
-                      strdtdd = arrdtdd[0];
-                      var strpropid = arrdtdd[1];
-
-
-                      var arrdtdd = new Array();
-                      arrdtdd = strdtdd.split(",")
-                      strdtdd = "";
-
-
-                      for (intcnt = 1; intcnt <= parseInt(arrdtdd[0]) ; intcnt++) {
-
-
-                          if (intcnt == (parseInt(arrdtdd[0]) - parseInt(arrdtdd[1])) + 1) {
-                              strdtdd += "."
-                          }
-                          strdtdd += "9";
-
-                      }
-
-                      txtNumber.maxLength = parseInt(arrdtdd[0]) + 1;
-                      lblDetail.innerText = "[Format " + strdtdd + "]";
-
-                      if (hid_propertyData.value != "") {
-                          var propdata = hid_propertyData.value;
-                          var arrpropid = new Array();
-                          arrpropid = propdata.split("`");
-                          for (var i = 0; i <= arrpropid.length - 1; i++) {
-                              var arrgpropid = new Array();
-                              var strgpropid = arrpropid[i];
-                              arrgpropid = strgpropid.split("~")
-                              if (strpropid == arrgpropid[1]) {
-                                  txtNumber.value = arrgpropid[2];
-                                  hid_Pmode.value = arrgpropid[0] + "`N";
-                                  break;
-                              }
-
-                          }
-
-                      }
-
-
-
-                      break;
-              }
-
-
-          }
-      }
-  }
-
-  function PropertiesOnChange(pcount) {
-      //
-      hid_Pmode = document.getElementById(ctrlBaseCtrlTab2 + "hid_Pmode" + pcount);
-      if (hid_Pmode != "") {
-          var strpmode = hid_Pmode.value;
-          var arrpmode = new Array();
-          arrpmode = strpmode.split("`");
-
-          if (arrpmode[1] == "N") {
-              hid_Pmode.value = arrpmode[0] + "`U";
-          }
-      }
-
-      var res = PropertyResult;
-      var arrprop = new Array();
-      var cboDropdown;
-      var txtNumber;
-      var txtText;
-
-      arrprop = res.split("#");
-
-
-      fnElements()
-
-
-
-      if (hidPropertyGroup.value != "-1" && PropertyResult != "") {
-
-
-          for (var prope = 1 ; prope <= arrprop.length; prope++) {
-              cboDropdown = document.getElementById(ctrlBaseCtrlTab2 + "cboDropdowm" + prope);
-              txtNumber = document.getElementById(ctrlBaseCtrlTab2 + "txtNumber" + prope);
-              txtText = document.getElementById(ctrlBaseCtrlTab2 + "txtText" + prope);
-
-
-              var arrdet = new Array();
-              var strdet = arrprop[prope - 1];
-              arrdet = strdet.split("^");
-
-              switch (arrdet[1]) {
-                  case "1":
-                      if (trimAll(txtText.value) != "") {
-                          //                        txtDisplayName.value += "_" + arrdet[0] + "_" + txtText.value
-                          //txtDisplayName.value += "_" + txtText.value
-                      }
-
-
-
-                      break;
-                  case "2":
-
-                      if (cboDropdown.value != "-1") {
-                          //                        txtDisplayName.value += "_" + arrdet[0] + "_" + cboDropdown.value
-                          //                          txtDisplayName.value += "_" + cboDropdown.value
-                      }
-
-
-                      break;
-                  case "3":
-
-                      if (trimAll(txtNumber.value) != "") {
-                          //                       txtDisplayName.value += "_" + arrdet[0] + "_" + txtNumber.value
-                          //                        txtDisplayName.value += "_" + txtNumber.value
-                      }
-
-                      break;
-              }
-
-
-          }
-          //var dis = txtDisplayName.value 
-          //txtDisplayName.value = dis.substring(1,100);
-      }
-  }
 //------------------FOR TAB WORK @ VIGNESH-------------->>>
 
   function fnManageImage() {

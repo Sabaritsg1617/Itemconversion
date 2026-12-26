@@ -52,6 +52,8 @@
     /* Select Item tick boxes; a ticked row turns light blue. */
     .srch-item table.srch-grid input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
     .srch-item table.srch-grid tr:has(input[type="checkbox"]:checked) td { background: #dbeafe !important; }
+    /* Dark mode: the text is light, so a ticked row needs a dark blue background. */
+    html[data-theme="dark"] .srch-item table.srch-grid tr:has(input[type="checkbox"]:checked) td { background: #1d3a6b !important; }
     .srch-item table.srch-grid td:has(> input[type="checkbox"]),
     .srch-item table.srch-grid td:has(> span > input[type="checkbox"]) { text-align: center; }
     /* Any entry boxes in the grid */

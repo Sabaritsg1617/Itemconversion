@@ -55,7 +55,7 @@ Partial Class Usr_Ctrl_IdeaGrid_Service
                     Session("tagNm") = "GD_SpareIssue"
                     Dim grdspriss As New Grid_SpareIssues
                     intGenInterface = CType(grdspriss, ITIdeaGRIDEvents)
-                    Page.RegisterStartupScript("SpareIssue", "  <script language='JavaScript' src='../js/Grid_SpareIssue.js' type='text/javascript' ></script>")
+                    Page.RegisterStartupScript("SpareIssue", "  <script language='JavaScript' src='../js/Grid_SpareIssue.js?v=1.1' type='text/javascript' ></script>")
                 Case GridIndex.SPARERETURN
                     Session("tagNm") = "GD_SpareReturn"
                     Dim grdsprret As New Grid_SpareReturn

@@ -187,7 +187,7 @@
 
         <usrctrl:Footer ID="usrctrlFooter" runat="server"></usrctrl:Footer>
     </form>
-    <script type="text/javascript" src="../js/search-list.js?v=8"></script>
+    <script type="text/javascript" src="../js/search-list.js?v=9"></script>
     <script type="text/javascript">
         // Mr.Perfect helper: when opened from the chat "without image" command
         // (?chatImgNo=1), also show the Image/Bill Attached filter dropdown as "No".

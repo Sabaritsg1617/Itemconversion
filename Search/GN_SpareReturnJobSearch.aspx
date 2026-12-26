@@ -9,7 +9,7 @@
 <body>
     <form id="form1" runat="server">
     <div>
-     <table class=main_tbl_wht align=center  border=0>
+     <table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
 				<tr>
 					<td colspan="3" align =center><usrctrl:header id="GRID" runat="server"></usrctrl:header></td>
 				</tr>

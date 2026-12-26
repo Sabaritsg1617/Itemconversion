@@ -191,7 +191,7 @@
                                     btnCancel.style.display = "none";
                                     btnOk.style.display = "none";
                                     strParam = txtPartnumberid.value + ',' + Itemcode[2];
-                                    SearchList.fn_GetItemStock(strParam, fnReturnItemStock);
+                                    SearchList.fn_GetItemStock(strParam, fnReturnItemStock, function () { fnReturnItemStock(null); });
                                 }
                             }
                         }
@@ -289,7 +289,7 @@
                 fnElements();
                 lblItemStock.innerText ="";
                 var stritemdet = result;
-                var stritems = stritemdet.split["^"];
+                var stritems = stritemdet ? stritemdet.split("^") : [];
                 for (i = 0; i <= stritems.length - 1; i++) 
                 {
                     lblItemStock.innerText = lblItemStock.innerText + "\n" + stritems[i];

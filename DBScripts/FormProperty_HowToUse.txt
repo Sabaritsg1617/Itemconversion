@@ -1,0 +1,43 @@
+FORM PROPERTY ON ANY FORM
+=========================
+Switched on in the database. The form itself needs no code.
+
+ONCE PER DATABASE, BEFORE PUBLISHING THE CODE
+  Run DBScripts/FormPropertyValues.sql.
+
+TO SWITCH IT ON FOR A FORM
+  1. Set the switch. The module id is the form's number in ModuleRights.ModuleEnumtype (130 = Sales Order):
+
+       UPDATE zModules SET FormProperty = 1 WHERE ModuleID = 130
+
+  2. Masters > Module Form Property: assign a property group to the form (saved in table mFormProperty).
+     Both 1 and 2 are needed: with only one of them the form looks as before.
+  3. User Rights: tick "Form Property" for the users. Without it they see the fields but cannot change them.
+
+  To switch it off, set FormProperty back to 0. Saved values are kept.
+
+WHAT THE USER SEES
+  Forms with Add / Update / Delete in the blue page header: two tabs, "<form name> Details" and "Property Details".
+  Older layouts: a Property Details section at the end of the form.
+  Values load with the record, and are saved by Add and Update, emptied by Reset and deleted by Delete.
+
+HOW IT WORKS
+  Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2 and Ver1.1   the Add / Update / Delete bar, starts it
+  App_Code/FormPropertyAuto.vb                      reads the switch, module id and record id
+  js/FormPropertyAuto.js                            draws the fields, follows Add / Update / Delete / Reset
+  App_Code/FormPropertyValuesService.vb             saves and deletes the values (table txFormPropertyValues)
+
+  The values are saved right after the form reports success, not in the form's own transaction.
+  If that second save fails, the record stays saved and the user is told to enter the properties again.
+
+WHAT A FORM MUST HAVE
+  - no tabs or <usrctrl:FormProperty> of its own in the .aspx: those would show whatever the switch says
+  - one of the two bars above
+  - a page level "dbac" object with ModuleId set in Page_Load (dbac.ModuleId = ModuleRights.ModuleEnumtype.XXX)
+  - the record opened as ?id=...
+  - fnAdd returning "id:number". Forms that return only 1 cannot save properties on Add: the user is told
+    to open the record and use Update.
+
+QUOTATION
+  Has its own Property Details tab, table and SPs (Usr_Ctrl/FormPropertyFields.ascx placed in the page).
+  It does not follow the switch, so quotations saved earlier are not affected.

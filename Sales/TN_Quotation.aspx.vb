@@ -262,27 +262,10 @@ Partial Class Sales_TN_Quotation
             astrData.Add("")
             astrNme.Add("GstBillType")
 
-            '' <<<------------------FOR TAB WORK @ VIGNESH--------------
-            Dim strparam As String = ""
-            strparam = dbac.fn_concat("ID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ModuleRights.ModuleEnumtype.QUOTATION, 0)
-            astrSql.Add("USP_50117_S_FormPropertyGroup")
-            astrData.Add(strparam)
-            astrNme.Add("PropertyGroup")
-
-            strparam = dbac.fn_concat("CustomerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, hidQNo.Value, 0)
-            astrSql.Add("USP_50116_S_txQuotations_Properties_2")
-            astrData.Add(strparam)
-            astrNme.Add("QuotationProperties")
-            '' ------------------FOR TAB WORK @ VIGNESH-------------->>>
-
             ds = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
 
             If Not ds Is Nothing Then
                 sb_Rights()
-
-                If ds.Tables("PropertyGroup").Rows.Count > 0 Then
-                    hidPropertyGroup.Value = ds.Tables("PropertyGroup").Rows(0)("PropertyGroup") '' ---------------FOR TAB WORK @ VIGNESH--------------
-                End If
 
                 hidGSTApplicable.Value = ds.Tables("GSTApplicable").Rows(0)("GSTApplicable")
 
@@ -556,20 +539,12 @@ Partial Class Sales_TN_Quotation
                         btnnew.Style.Add("display", "none")
                     End If
 
-                    '' <<<------------------FOR TAB WORK @ VIGNESH--------------
-                    hid_propertyData.Value = ""
-                    Dim dr As Data.DataRow
-                    For Each dr In ds.Tables("QuotationProperties").Rows
-                        hid_propertyData.Value &= "`" & dr("QuotationPropertyID")
-                        hid_propertyData.Value &= "~" & dr("PropertyID")
-                        hid_propertyData.Value &= "~" & dr("Value")
-                    Next
-                    If ds.Tables("QuotationProperties").Rows.Count > 0 Then
-                        hid_propertyData.Value = Right(hid_propertyData.Value, Len(hid_propertyData.Value) - 1)
-                    End If
                 End If
-                Me.ClientScript.RegisterStartupScript(Me.GetType, "LoadProperty", "<script language='javascript'>LoadProperties();</script>")
-                '' ------------------FOR TAB WORK @ VIGNESH-------------->>>
+
+                ' Shared Form Property control. A saved quotation shows its values only when it was opened for edit.
+                Dim lngPropertyRef As Long = 0
+                If hidQNo.Value <> "0" And Session("Quotationflag") <> Nothing Then lngPropertyRef = CLng(hidQNo.Value)
+                FormProperty1.LoadFor(dbac.ModuleId, lngPropertyRef, hidFormTabRights.Value = "1")
 
             End If
         Catch ex As Exception
@@ -619,7 +594,7 @@ Partial Class Sales_TN_Quotation
                 hidqtyoverride.Value = "0"
             End If
 
-            If (arRights(9).ToLower = "y") Then
+            If FormPropertyStore.HasRight(strRights) Then
                 hidFormTabRights.Value = "1"
             Else
                 hidFormTabRights.Value = "0"
@@ -785,19 +760,6 @@ Partial Class Sales_TN_Quotation
             usrctrlFolExecutive.UsrCtrl_AcceptChanges()
             uplfollowexe.Update()
 
-            '' <<<------------------FOR TAB WORK @ VIGNESH--------------
-            Dim strparam As String = ""
-            Dim dsPropertyGroup As DataSet
-            strparam = dbac.fn_concat("ID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ModuleRights.ModuleEnumtype.QUOTATION, 0)
-
-            dsPropertyGroup = dbac.fn_sp_DataSetTblNm("USP_50117_S_FormPropertyGroup", strparam, "PropertyGroup")
-
-            If Not dsPropertyGroup Is Nothing Then
-                If dsPropertyGroup.Tables("PropertyGroup").Rows.Count > 0 Then
-                    hidPropertyGroup.Value = dsPropertyGroup.Tables("PropertyGroup").Rows(0)("PropertyGroup")
-                End If
-            End If
-            '' ------------------FOR TAB WORK @ VIGNESH-------------->>>
 
             txtexpDate.Text = ""
             '  Uplexpdate.Update()

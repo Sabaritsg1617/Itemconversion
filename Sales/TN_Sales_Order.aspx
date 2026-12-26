@@ -7,6 +7,7 @@
 <%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx" %>
 <%@ Register TagPrefix="usrctrl" TagName="UsrCtrlOtherCharges" Src="~/Usr_Ctrl/IdeaGRID_OtherCharges.ascx"  %>
 <%@ Register TagPrefix="usrctrl" TagName="GConsolidateItem" Src="~/Usr_Ctrl/IdeaGrid_Purchase.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="FormProperty" Src="~/Usr_Ctrl/FormPropertyFields.ascx" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
     <br />

@@ -515,6 +515,18 @@
                                                 <asp:TextBox ID="txtNarration" TabIndex="45" runat="server" CssClass="txtbox" Width="230" MaxLength="1000" Height="40px" TextMode="MultiLine"></asp:TextBox>
                                             </div>
                                         </div>
+                                                                                <div class="qs-form-row">
+                                            <div class="qs-form-row__label"><span class="qs-label">Form JJ</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <div class="qsx-igrp">
+                                                    <asp:CheckBox ID="chkFormJJ" runat="server" CssClass="lbl_chk" ToolTip="Form JJ" TabIndex="45"></asp:CheckBox>
+                                                    <asp:TextBox ID="txtFormJJ" TabIndex="46" runat="server" CssClass="txtbox" MaxLength="50" Width="150"></asp:TextBox>
+                                                    <div id="div2" runat="server">
+                                                        <input id="btnFormJJ" class="btn" onclick="fnFormJJPrint();" type="button" value="Print Form JJ" runat="Server" tabindex="47" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <!--End Right-->
                                 </div>
@@ -527,29 +539,7 @@
                     </tr>
                     <tr>
                         <td>
-                            <table border="0" cellpadding="0" cellspacing="0" width="370" align="center" class="bor_table">
-                                <tr>
-                                    <td height="10" colspan="3"></td>
-                                </tr>
-                                <tr>
-                                    <td width="20"></td>
-                                    <td width="100">
-                                        <asp:CheckBox ID="chkFormJJ" runat="server" CssClass="lbl_chk" Text="Form JJ" TabIndex="45"></asp:CheckBox>
-                                    </td>
-                                    <td width="120">
-                                        <asp:TextBox ID="txtFormJJ" TabIndex="46" runat="server" CssClass="txtbox" MaxLength="50"
-                                            Width="100"></asp:TextBox>
-                                    </td>
-                                    <td width="140">
-                                        <div id="div2" runat="server">
-                                            <input id="btnFormJJ" class="btn" width="110px" onclick="fnFormJJPrint();" type="button"
-                                                value="Print Form JJ" runat="Server" tabindex="47" />
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td height="5" colspan="3"></td>
-                                </tr>
+                            <table class="hiddencol">
                                 <tr class="hiddencol">
                                     <td width="20"></td>
                                     <td width="100">

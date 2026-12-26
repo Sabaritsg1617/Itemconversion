@@ -1253,7 +1253,7 @@
     </Filters>
     <Queries>
       <kq>
-        SELECT     tmjobs.JobID,tmjobs.Date
+        SELECT distinct tmjobs.JobID,tmjobs.Date
         FROM  tmjobs
         LEFT Join tmMachineReceipts mMR
         ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
@@ -1331,7 +1331,7 @@
     </Filters>
     <Queries>
       <kq>
-        SELECT     tmjobs.JobID,tmjobs.Date
+        SELECT distinct tmjobs.JobID,tmjobs.Date
         FROM  tmjobs
         LEFT Join tmMachineReceipts mMR
         ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
@@ -1479,7 +1479,7 @@
     </Filters>
     <Queries>
       <kq>
-        SELECT     tmjobs.JobID,tmjobs.Date
+        SELECT distinct tmjobs.JobID,tmjobs.Date
         FROM  tmjobs
         LEFT Join tmMachineReceipts mMR
         ON mMR.MachineReceiptID=tmjobs.MachineReceiptID

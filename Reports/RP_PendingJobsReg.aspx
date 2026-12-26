@@ -9,7 +9,7 @@
 <script language='javascript' src="../js/calendar1.js" type="text/javascript" ></script>
 <script language='javascript' src="../js/RP_DateCompare.js" type="text/javascript" ></script>
 <script language='javascript' src="../js/ideavalidation.js" type="text/javascript" ></script>
-<script language='javascript' src="../js/RP_TextListSearch.js" type="text/javascript" ></script>
+<script language='javascript' src="../js/RP_TextListSearch.js?v=1.1" type="text/javascript" ></script>
 
     <!-- Redesign: qsx header, Filter card laid out like the old page, Report card shown only while a
          report is loaded. Original markup: RP_PendingJobsReg.aspx.bak_predesign. All control IDs unchanged. -->    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />

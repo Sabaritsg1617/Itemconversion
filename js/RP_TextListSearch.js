@@ -84,8 +84,9 @@
           hidCustomer=document.getElementById(pageCtrlBaseStr+"hidCustomer");
           hidCustomerID =document.getElementById(pageCtrlBaseStr+"hidCustomerID");
           
-          hidCustomer.value=usrctrlCustomer.value;
-          hidCustomerID.value=usrctrlCustomerID.value;
+            hidCustomer.value = usrctrlCustomer.value;
+            if (hidCustomerID != null)
+                hidCustomerID.value=usrctrlCustomerID.value;
         
         }
          
@@ -111,8 +112,9 @@
         function fncustomerAssign(result)
         {
             var strCustomerid= result.split(":");
-            hidCustomerID =document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_id");
-            txt_Customer=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch");
+            var hid_customerid = document.getElementById(pageCtrlBaseStr + "usrctrlCustomer_id");
+            var txt_Customer = document.getElementById(pageCtrlBaseStr + "usrctrlCustomer_txtsearch");
+
          
             hid_customerid.value=strCustomerid[0];
             txt_Customer.value=strCustomerid[1];

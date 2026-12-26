@@ -426,7 +426,8 @@
                         var curr_min = d.getMinutes();
                         txtTime.value=(curr_hour +":"+curr_min);
                         txt_Customerid=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_id");
-                        txt_Customerid.value="";
+                    txt_Customerid.value = "";
+                    fnSetCustomerButton();
                         document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch").disabled=false;
                         document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_id").disabled=false;
                         document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_lstitems").disabled=false;
@@ -532,18 +533,38 @@
   {
      if(flag==1)
      window.open("../General/GN_CustomerPopup.aspx?pathflag=1"); 
-     if(flag==2)
-      window.open("../Masters/Customer.aspx?popup=1&custname=" + document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch").value );
+      if (flag == 2)
+      {
+          // View opens the selected customer; New opens a blank customer with the typed name.
+          if (fnIsCustomerSelected())
+              window.open("../Masters/Customer.aspx?id=" + trimAll(document.getElementById(pageCtrlBaseStr + "usrctrlCustomer_id").value) + "&PopID=1");
+          else
+              window.open("../Masters/Customer.aspx?popup=1&custname=" + document.getElementById(pageCtrlBaseStr + "usrctrlCustomer_txtsearch").value);
+      }
      if(flag==3)
      window.open("../Masters/Item.aspx?popup=1"); 
   }
-  
+function fnIsCustomerSelected() {
+    var strid = trimAll(document.getElementById(pageCtrlBaseStr + "usrctrlCustomer_id").value);
+    return (strid != "" && strid != "0");
+}
+
+function fnSetCustomerButton() {
+    var btnCustomer = document.getElementById(pageCtrlBaseStr + "btnnew");
+    if (btnCustomer != null)
+        btnCustomer.value = fnIsCustomerSelected() ? "View" : "New";
+}
+
+// The search box calls this before it clears the old customer ID, so wait until that is done.
+function fnCustomerValidate() {
+    self.setTimeout(fnSetCustomerButton, 0);
+}
   function fncustomerAssign(result)
   {
     var strCustomerid= result.split(":");
-    hid_customerid=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_id");
+      var hid_customerid = document.getElementById(pageCtrlBaseStr + "usrctrlCustomer_id");
     txt_Customer=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch");
-    hid_cid.value=strCustomerid[0];
+      hid_customerid.value = strCustomerid[0];
     txt_Customer.value=strCustomerid[1];
     fncustomerselected();
   }
@@ -551,7 +572,8 @@
   
   function fncustomerselected()
 {
-        fnElements();
+      fnElements();
+      fnSetCustomerButton();
         var CustomerID = document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_id").value;
   
    

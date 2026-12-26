@@ -57,6 +57,8 @@
     .srch-chk table.srch-grid tr.grd_altcolrs:hover td { background: var(--row-hover) !important; }
     .srch-chk table.srch-grid tr.grd_head td, .srch-chk table.srch-grid tr.grd_head th { text-align: center; }
     .srch-chk table.srch-grid tr:has(input[type="checkbox"]:checked) td { background: #dbeafe !important; }
+    /* Dark mode: the text is light, so a ticked row needs a dark blue background. */
+    html[data-theme="dark"] .srch-chk table.srch-grid tr:has(input[type="checkbox"]:checked) td { background: #1d3a6b !important; }
     .srch-chk table.srch-grid input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
 </style>
 

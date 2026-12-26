@@ -10,7 +10,7 @@
     <script language='javascript' src="../js/calendar-en.js" type="text/javascript"></script>
     <script language='javascript' src="../js/calendar-setup.js" type="text/javascript"></script>
     <script language='javascript' src="../js/UsrCtrl.js" type="text/javascript"></script>
-    <script language='javascript' src="../js/MRN.js?v=1.3" type="text/javascript"></script>
+    <script language='javascript' src="../js/MRN.js?v=1.4" type="text/javascript"></script>
 
     <!-- Redesign: same look as Manufacture/TN_GoodsReceivedNote.aspx and Purchase/TN_DC_Purchase.aspx
          (blue header with the action bar + Last no., Header Details / Line Items / Other Details cards).
@@ -238,7 +238,7 @@
                                                 <div class="qs-form-row__ctrl">
                                                     <div class="qsx-igrp">
                                                         <div class="qsx-sl">
-                                                            <usrctrl:SearchList ID="usrctrlCustomer" UsrCtrlListWidth="450" TabIndex="5" runat="server" UsrCtrlEnabled="true" WebFunctionName="fnCustomers" WebServiceName="SearchList" ItemSelectedJsFn="fncustomerselected();" DelayTime="250" ListHeight="170" UsrCtrlWidth="289" MaxLength="50"></usrctrl:SearchList>
+                                                            <usrctrl:SearchList ID="usrctrlCustomer" UsrCtrlListWidth="450" TabIndex="5" runat="server" UsrCtrlEnabled="true" WebFunctionName="fnCustomers" WebServiceName="SearchList" ItemSelectedJsFn="fncustomerselected();" ValidateJsFn="fnCustomerValidate();" DelayTime="250" ListHeight="170" UsrCtrlWidth="289" MaxLength="50"></usrctrl:SearchList>
                                                         </div>
                                                         <input id="btnSearch" class="btn" onclick="fnCustomerSearch(1);" type="button" value="..." runat="server" />
                                                         <input id="btnnew" class="btn" onclick="fnCustomerSearch(2);" type="button" value="New" runat="server" />

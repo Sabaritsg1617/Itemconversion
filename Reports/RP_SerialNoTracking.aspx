@@ -37,7 +37,9 @@
         .qtn-app .qfu-grid [class*="dxgvTitlePanel"] { background: #e8f1fb !important; background-image: none !important;
             color: #10324f !important; font-weight: 700; font-size: 14px; padding: 8px 10px !important;
             border-bottom: 1px solid #c9d7e5 !important; text-align: center; }
-        .qtn-app .snt-grid .lbl_dis { display: inline-block; min-height: 26px; line-height: 26px; font-weight: 600; color: #1d3b5a; width: auto !important; }
+        .qtn-app .snt-grid .lbl_dis { display: block; box-sizing: border-box; width: 200px !important; height: 26px; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font: 400 11px/24px "Segoe UI", system-ui, Arial, Helvetica, sans-serif !important; color: #1e293b !important; background: rgba(255,255,255,.98) !important; border: 1px solid rgba(37,99,235,.16) !important; border-radius: 6px; }
+html[data-theme="dark"] .qtn-app .snt-grid .lbl_dis { color: #fff !important; background: #1c2b4d !important; border-color: #5f7dbd !important; }
     </style>
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
     </asp:ScriptManager>
@@ -100,7 +102,7 @@
                                 </ContentTemplate>
                             </asp:UpdatePanel>
                         </div>
-                        <span class="qs-label">Part No :</span>
+                        <span class="qs-label">Part No </span>
                         <div>
                             <asp:UpdatePanel ID="upnllblpartno" runat="server" UpdateMode="Conditional">
                                 <ContentTemplate>

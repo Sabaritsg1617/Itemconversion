@@ -4051,8 +4051,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessDC</SessionDtName>
-      <SessionDelIdName>SessDCID</SessionDelIdName>
+      <SessionDtName>SessDC_e15232a2-df0b-4750-b2ac-c31202e3018a</SessionDtName>
+      <SessionDelIdName>SessDCID_e15232a2-df0b-4750-b2ac-c31202e3018a</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>DCPurDetailId</KeyColumn>
       <DisHead>

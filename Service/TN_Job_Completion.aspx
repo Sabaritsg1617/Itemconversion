@@ -105,6 +105,9 @@
         }
         .qtn-app .qsx-jctotals table[id$="gvtotal"] td { padding: 6px 12px !important; border: none !important; border-top: 1px solid #e6eef6 !important; background: #fff !important; color: #1d3b5a !important; }
         .qtn-app .qsx-jctotals table[id$="gvtotal"] tr:last-child td { font-weight: 700; background: #eff6ff !important; }
+         html[data-theme="dark"] body .qtn-app .qsx-jctotals table[id$="gvtotal"] tr:last-child td { background: #16223b !important; color: #e9edf7 !important; }
+        /* Dark mode: Total Amount row needs a dark background, its text is already light. */
+        html[data-theme="dark"] body .qtn-app .qsx-jctotals table[id$="gvtotal"] tr:last-child td { background: #16223b !important; color: #e9edf7 !important; }
         /* Cancel Completion: red outline button at the right of the card. */
         .qtn-app .qsx-jctotals input[id$="btnCanclCompletion"] {
             height: 28px; padding: 0 16px; border-radius: 6px; cursor: pointer; width: auto !important;

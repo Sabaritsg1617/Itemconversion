@@ -42,7 +42,7 @@
         .qtn-app .qsx-headcard .qs-form-row__ctrl > textarea { width: 100% !important; }
         .qtn-app .qsx-igrp { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
         .qtn-app .qsx-igrp > input[id$="txtDate"],
-        .qtn-app .qsx-igrp > input[id$="txtDueDate"] { flex: 1 1 auto; width: auto !important; min-width: 0; }
+       .qtn-app .qsx-igrp > input[id$="txtDueDate"] { flex: 0 0 150px; width: 150px !important; }
         /* divdt is shown/hidden from VB (display table-cell / none); only fix its position. */
         .qtn-app .qsx-igrp > div { flex: 0 0 auto; position: static !important; }
         .qtn-app .qsx-headcard button#btnreqdt,
@@ -53,6 +53,7 @@
         .qtn-app .qsx-headcard .qsx-sl input[id*="txtsearch"] { width: 100% !important; box-sizing: border-box; }
         /* Short Close / Cancelled checkboxes (shown/hidden from VB/JS) on one line. */
         .qtn-app .qsx-checks { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+                .qtn-app .qs-form-row:has([id$="divShortClose"][style*="none"]):has([id$="divCancelled"][style*="none"]) { display: none; }
         /* Request status (Open / Completed / Short Close / Cancelled) as a pill next to the title. */
         .qtn-app .qsx-header span[id$="lblStatus"]:not(:empty) {
             margin-left: 10px; padding: 3px 10px; border-radius: 20px; font-size: 12px;
@@ -102,6 +103,26 @@
         .qtn-app .grd_head,
         .qtn-app td.grd_head,
         .qtn-app th.grd_head { background: #2563eb !important; background-image: none !important; }
+        html body .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDate"],
+        html body .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDueDate"] {
+            height: 26px !important; padding: 0 8px !important; margin: 0 !important; box-sizing: border-box;
+            font: 400 11px "Segoe UI", system-ui, Arial, Helvetica, sans-serif !important; border-radius: 6px !important;
+        }
+        html:not([data-theme="dark"]) body .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDate"],
+        html:not([data-theme="dark"]) body .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDueDate"] {
+            background: rgba(22,163,74,.08) !important; color: #475569 !important; border: 1px solid rgba(37,99,235,.10) !important;
+        }
+        .qtn-app .qsx-headcard button#btnreqdt,
+        .qtn-app .qsx-headcard button#btnduedate { height: 26px !important; margin: 0 !important; display: block; }
+
+        /* Request By list: opens above the Requested Items card, in line with its box. */
+        .qtn-app .qsx-headcard:has(.qsx-sl) { position: relative; z-index: 31; }
+        html body .qtn-app .qsx-headcard .qsx-sl select[id$="lstitems"] {
+            margin: 2px 0 0 !important; padding: 4px 0 !important; border-radius: 6px !important; outline: none;
+            font: 400 11px "Segoe UI", system-ui, Arial, Helvetica, sans-serif !important; box-shadow: 0 8px 24px rgba(2,20,60,.18);
+        }
+        html body .qtn-app .qsx-headcard .qsx-sl select[id$="lstitems"] option { padding: 4px 8px !important; }
+        html:not([data-theme="dark"]) body .qtn-app .qsx-headcard .qsx-sl select[id$="lstitems"] { background: #fff !important; color: #1e293b !important; border: 1px solid rgba(37,99,235,.35) !important; }
     </style>
 
     <div>

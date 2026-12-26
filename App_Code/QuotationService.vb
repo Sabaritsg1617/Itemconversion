@@ -37,6 +37,7 @@ Public Class QuotationService
             Dim dblOtherTaxValue As Double = "0.00"
             Dim intGST As Integer
             Dim intGSTBillType As Integer
+            Dim strFormProperty As String = FormPropertyStore.TakeFrom(strparam)
             Dim qtysplit() As String = strparam.Split("^")
             strparam = qtysplit(0)
             Guidid = qtysplit(2)
@@ -116,11 +117,7 @@ Public Class QuotationService
             ardata.Add(strparam)
             arsql.Add("SP_01201_IU_Quotation")
 
-            For intCnt = 3 To qtysplit.Length - 1
-                strparam = qtysplit(intCnt)
-                ardata.Add(strparam)
-                arsql.Add("USP_50116_IU_txQuotations_Properties_2")
-            Next
+            FormPropertyStore.AddSave(arsql, ardata, ModuleRights.ModuleEnumtype.QUOTATION, "autonumid", strFormProperty)
 
             If Not dtother Is Nothing Then
                 For intj = 0 To dvOther.Length - 1
@@ -372,6 +369,7 @@ Public Class QuotationService
             If strparam = "" Then
                 Return ""
             End If
+            Dim strFormProperty As String = FormPropertyStore.TakeFrom(strparam)
             Dim qtysplit() As String = strparam.Split("^")
             strparam = qtysplit(0)
             Guidid = qtysplit(3)
@@ -640,11 +638,7 @@ Public Class QuotationService
             ardata.Add(strparam)
             arsql.Add("SP_01201_IU_Quotation")
 
-            For intCnt = 4 To qtysplit.Length - 1
-                strparam = qtysplit(intCnt)
-                ardata.Add(strparam)
-                arsql.Add("USP_50116_IU_txQuotations_Properties_2")
-            Next
+            FormPropertyStore.AddSave(arsql, ardata, ModuleRights.ModuleEnumtype.QUOTATION, strTraID, strFormProperty)
 
             strResult = dbac.fn_sp_Execute(arsql, ardata)
 
@@ -1008,35 +1002,4 @@ Public Class QuotationService
         ret = cv.ConvertDtToStr(ds.Tables("ag"), "Name", "CustomerID")
         Return ret
     End Function
-    '' <<<------------------FOR TAB WORK @ VIGNESH--------------
-    <WebMethod(EnableSession:=True)> _
-    Public Overridable Overloads Function fnGetProperties(ByVal strGroup As String) As String
-
-        Dim arSql As New ArrayList
-        Dim arData As New ArrayList
-        Dim ds As New DataSet
-        Dim dr As DataRow
-        Dim strData As String = ""
-
-        arSql.Add("USP_50097_S_aFormProperties_Data")
-        arData.Add("@PropertyGroup" & "$" & DBAccess.DBAccess.EnumDbtype.DbTypeVarChar & "$" & strGroup)
-
-        ds = dbac.fn_sp_DataSet(arSql, arData)
-
-        If Not ds Is Nothing Then
-
-            If ds.Tables(0).Rows.Count > 0 Then
-
-                For Each dr In ds.Tables(0).Rows
-                    strData &= "#" & dr(0) & "^" & dr(1) & "^" & dr(2)
-                Next
-                strData = Right(strData, Len(strData) - 1)
-            End If
-
-
-        End If
-
-        Return strData
-    End Function
-    ''------------------FOR TAB WORK @ VIGNESH-------------->>>
 End Class

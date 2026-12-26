@@ -17,7 +17,7 @@
 
     <script language='javascript' src="../js/calendar-setup.js"></script>
 
-    <script language='javascript' src="../js/Item_Conversion.js?v=1.6"></script>
+    <script language='javascript' src="../js/Item_Conversion.js?v=1.7"></script>
 
     <script language='javascript' src="../js/UsrCtrl.js"></script>
 

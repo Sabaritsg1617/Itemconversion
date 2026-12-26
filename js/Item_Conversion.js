@@ -325,6 +325,9 @@ function fnGridItemValidation() {
     var ToItem = false;
     var ToItemQty = 0;
 
+
+    var OnItem = false;
+    var OnItemQty = 0;
     if (gv_ID != null) {
         if (gv_ID.rows.length > 0) {
 
@@ -337,8 +340,14 @@ function fnGridItemValidation() {
                     ToItem = true;
                     ToItemQty = gv_ID.rows[i].cells[7].innerText;
                 }
-            }
 
+                if (gv_ID.rows[i].cells[2].innerText == "5") {
+                    OnItem = true;
+                    OnItemQty = gv_ID.rows[i].cells[7].innerText;
+                }
+            }
+            if (OnItem == false)
+            { 
             if (FromItem == false)
                 strDataerrmsg += "From Item \n";
 
@@ -351,14 +360,14 @@ function fnGridItemValidation() {
                 for (i = 0; i < gv_ID.rows.length; i++) {
                     if (gv_ID.rows[i].cells[2].innerText == "3") {
                         if ((parseFloat(FromItemQty)) - (parseFloat(gv_ID.rows[i].cells[7].innerText)) == 0) {
-                            
+
                         }
                         else {
 
                             var resultOfMod
                             resultOfMod = (parseFloat(gv_ID.rows[i].cells[7].innerText)) % parseFloat(FromItemQty)
                             if (resultOfMod != 0) {
-                                strDataerrmsg += "Part Number : " + gv_ID.rows[i].cells[3].innerText +"From Item & Detach Quantity should be Equal \n";
+                                strDataerrmsg += "Part Number : " + gv_ID.rows[i].cells[3].innerText + "From Item & Detach Quantity should be Equal \n";
                             }
                         }
                     }
@@ -378,6 +387,7 @@ function fnGridItemValidation() {
                     }
                 }
             }
+        }
         }
     }
 
